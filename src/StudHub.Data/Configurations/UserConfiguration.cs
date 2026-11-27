@@ -22,6 +22,8 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
 
         builder.Property(x => x.Role).HasConversion<string>().HasMaxLength(16);
 
+        builder.Property(x => x.MustChangePassword).HasDefaultValue(false);
+
         builder.HasMany(x => x.Projects)
             .WithOne(x => x.Author)
             .HasForeignKey(x => x.AuthorId)

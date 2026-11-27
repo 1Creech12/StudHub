@@ -24,8 +24,11 @@ package "StudHub.Data" {
   [AppDbContext] as DbContext
   [Configurations] as Configs
   [PasswordHasher] as Hasher
+  [AccountService] as Accounts
   [Migrations] as Migrations
   DbContext --> Configs
+  Accounts --> DbContext
+  Accounts --> Hasher
 }
 
 database "MySQL 8.0" as MySQL

@@ -28,6 +28,7 @@ class User {
   +string? Bio
   +DateTime CreatedAt
   +bool IsBlocked
+  +bool MustChangePassword
 }
 
 class Project {

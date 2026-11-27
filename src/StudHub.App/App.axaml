@@ -9,6 +9,9 @@
     <DataTemplate DataType="vm:ShowcaseViewModel">
       <views:ShowcaseView />
     </DataTemplate>
+    <DataTemplate DataType="vm:LoginViewModel">
+      <views:LoginView />
+    </DataTemplate>
   </Application.DataTemplates>
 
   <Application.Styles>

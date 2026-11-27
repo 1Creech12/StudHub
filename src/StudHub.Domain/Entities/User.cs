@@ -23,6 +23,12 @@ public class User
 
     public bool IsBlocked { get; set; }
 
+    /// <summary>
+    /// true — пароль выдал администратор, при первом входе пользователь обязан его сменить.
+    /// Самостоятельной регистрации нет: аккаунт создаёт только администратор.
+    /// </summary>
+    public bool MustChangePassword { get; set; }
+
     public ICollection<Project> Projects { get; set; } = new List<Project>();
 
     public ICollection<Review> Reviews { get; set; } = new List<Review>();

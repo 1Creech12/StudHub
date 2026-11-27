@@ -26,15 +26,28 @@
                    Margin="8,8,8,20" />
 
         <StackPanel DockPanel.Dock="Top" Spacing="4">
-          <Button Classes="nav" Content="Витрина" />
+          <Button Classes="nav" Content="Витрина" Command="{Binding ShowShowcaseCommand}" />
           <Button Classes="nav" Content="Мои проекты" IsVisible="{Binding IsAuthenticated}" />
           <Button Classes="nav" Content="Профиль" IsVisible="{Binding IsAuthenticated}" />
           <Button Classes="nav" Content="Администрирование" IsVisible="{Binding IsAdmin}" />
         </StackPanel>
 
-        <Button DockPanel.Dock="Bottom"
-                Classes="nav"
-                Content="Войти" />
+        <StackPanel DockPanel.Dock="Bottom" Spacing="4">
+          <TextBlock Text="{Binding CurrentUser.Name}"
+                     Classes="muted"
+                     Margin="12,0,12,4"
+                     IsVisible="{Binding IsAuthenticated}" />
+          <Button DockPanel.Dock="Bottom"
+                  Classes="nav"
+                  Content="Войти"
+                  Command="{Binding ShowLoginCommand}"
+                  IsVisible="{Binding !IsAuthenticated}" />
+          <Button DockPanel.Dock="Bottom"
+                  Classes="nav"
+                  Content="Выйти"
+                  Command="{Binding SignOutCommand}"
+                  IsVisible="{Binding IsAuthenticated}" />
+        </StackPanel>
       </DockPanel>
     </Border>
 

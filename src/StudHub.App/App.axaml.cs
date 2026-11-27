@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using StudHub.App.Services;
 using StudHub.App.ViewModels;
 
 namespace StudHub.App;
@@ -18,7 +19,7 @@ public partial class App : Application
         {
             desktop.MainWindow = new MainWindow
             {
-                DataContext = new MainWindowViewModel()
+                DataContext = new MainWindowViewModel(new DatabaseService(), new SessionService())
             };
         }
 

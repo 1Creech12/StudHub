@@ -1,0 +1,59 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:StudHub.App.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="700"
+             x:Class="StudHub.App.Views.LoginView"
+             x:DataType="vm:LoginViewModel">
+
+  <Border Classes="card"
+          Width="380"
+          HorizontalAlignment="Center"
+          VerticalAlignment="Center"
+          Padding="28">
+
+    <StackPanel Spacing="16">
+
+      <StackPanel Spacing="4">
+        <TextBlock Text="Вход в StudHub" Classes="h1" />
+        <TextBlock Text="Логин и пароль выдаёт администратор."
+                   Classes="muted"
+                   TextWrapping="Wrap" />
+      </StackPanel>
+
+      <StackPanel Spacing="6">
+        <TextBlock Text="Логин" Classes="muted" FontSize="12" />
+        <TextBox Text="{Binding Login}" Watermark="ivan.petrov" />
+      </StackPanel>
+
+      <StackPanel Spacing="6">
+        <TextBlock Text="Пароль" Classes="muted" FontSize="12" />
+        <TextBox Text="{Binding Password}"
+                 PasswordChar="●"
+                 Watermark="••••••••" />
+      </StackPanel>
+
+      <TextBlock Text="{Binding Error}"
+                 IsVisible="{Binding Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                 Foreground="#F85149"
+                 TextWrapping="Wrap" />
+
+      <Button Content="Войти"
+              Command="{Binding SignInCommand}"
+              IsDefault="True"
+              IsEnabled="{Binding !IsBusy}"
+              HorizontalAlignment="Stretch"
+              HorizontalContentAlignment="Center"
+              Padding="12,10"
+              Background="{DynamicResource AccentBrush}"
+              Foreground="White"
+              CornerRadius="6" />
+
+      <TextBlock Text="Забыли пароль? Обратитесь к администратору — он выдаст новый."
+                 Classes="muted"
+                 FontSize="12"
+                 TextWrapping="Wrap" />
+    </StackPanel>
+  </Border>
+</UserControl>
