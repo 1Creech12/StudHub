@@ -1,0 +1,23 @@
+# Нормализация переводов строк и бинарных файлов.
+* text=auto eol=lf
+
+*.sln text eol=crlf
+*.csproj text eol=crlf
+*.props text eol=crlf
+*.targets text eol=crlf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.zip binary
+*.7z binary
+
+# Diff для C#
+*.cs diff=csharp

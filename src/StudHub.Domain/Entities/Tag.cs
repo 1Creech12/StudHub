@@ -1,0 +1,12 @@
+namespace StudHub.Domain.Entities;
+
+public class Tag
+{
+    public int Id { get; set; }
+
+    public string Name { get; set; } = string.Empty;
+
+    public string Slug { get; set; } = string.Empty;
+
+    public ICollection<ProjectTag> ProjectTags { get; set; } = new List<ProjectTag>();
+}

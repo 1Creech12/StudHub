@@ -1,0 +1,30 @@
+# MySQL 8.0 для локальной разработки StudHub.
+# Запуск: docker compose up -d
+# Остановка: docker compose down
+# Полное удаление данных: docker compose down -v
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: studhub-mysql
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-studhub}
+      MYSQL_USER: ${MYSQL_USER:-studhub}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-studhub}
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - studhub-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-root}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  studhub-mysql-data:

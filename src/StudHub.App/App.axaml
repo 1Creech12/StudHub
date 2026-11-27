@@ -1,0 +1,19 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:StudHub.App.ViewModels"
+             xmlns:views="using:StudHub.App.Views"
+             x:Class="StudHub.App.App"
+             RequestedThemeVariant="Dark">
+
+  <Application.DataTemplates>
+    <DataTemplate DataType="vm:ShowcaseViewModel">
+      <views:ShowcaseView />
+    </DataTemplate>
+  </Application.DataTemplates>
+
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://StudHub.App/Styles/Theme.axaml" />
+  </Application.Styles>
+
+</Application>
