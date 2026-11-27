@@ -24,7 +24,7 @@ rectangle StudHub {
   usecase "Скрыть отзыв или комментарий" as UC11
   usecase "Удалить проект" as UC12
   usecase "Сменить роль пользователя" as UC13
-  usecase "Создать аккаунт пользователя" as UC14
+  usecase "Создать аккаунт пользователя\n(расширение сверх ТЗ)" as UC14
 }
 
 Guest --> UC1
