@@ -8,11 +8,14 @@ MySQL 8.0 в Docker. Схема создаётся **миграциями EF Cor
 Из корня репозитория:
 
 ```powershell
-pwsh db/scripts/setup.ps1
+powershell -ExecutionPolicy Bypass -File db\scripts\setup.ps1
 ```
 
 Скрипт поднимает контейнер, ждёт готовности MySQL, применяет миграции и создаёт первого админа.
 Повторный запуск безопасен.
+
+> Если установлен PowerShell 7, команду можно сократить до `pwsh db/scripts/setup.ps1`.
+> В обычном Windows PowerShell 5.1 используйте вариант с `-ExecutionPolicy Bypass`.
 
 ## Запуск вручную
 
@@ -65,7 +68,7 @@ docker exec -i studhub-mysql mysql -ustudhub -pstudhub studhub < db/seed/01_admi
 ## Резервная копия
 
 ```powershell
-pwsh db/scripts/backup.ps1
+powershell -ExecutionPolicy Bypass -File db\scripts\backup.ps1
 ```
 
 Дампы кладутся в `db/backups/` и не коммитятся.
@@ -73,7 +76,7 @@ pwsh db/scripts/backup.ps1
 Восстановление:
 
 ```powershell
-pwsh db/scripts/restore.ps1 -File db/backups/studhub-2026-11-29.sql
+powershell -ExecutionPolicy Bypass -File db\scripts\restore.ps1 -File db\backups\studhub-2026-11-29.sql
 ```
 
 ## Что ещё лежит в папке

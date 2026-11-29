@@ -1,5 +1,6 @@
 ﻿# Полная подготовка базы StudHub: контейнер, миграции, первый администратор.
-# Запуск из корня репозитория: pwsh db/scripts/setup.ps1
+# Запуск из корня репозитория:
+#   powershell -ExecutionPolicy Bypass -File db\scripts\setup.ps1
 # Повторный запуск безопасен: миграции идемпотентны, сид проверяет наличие админа.
 
 param(
@@ -17,24 +18,27 @@ function Write-Step([string]$text) {
 }
 
 Write-Step "Проверка Docker"
-try {
-    docker info --format "{{.ServerVersion}}" | Out-Null
-} catch {
+docker info --format "{{.ServerVersion}}" 2>$null | Out-Null
+if ($LASTEXITCODE -ne 0) {
     throw "Docker не запущен. Откройте Docker Desktop и дождитесь статуса Engine running."
 }
 
 Write-Step "Файл окружения"
-if (-not (Test-Path "db/.env")) {
-    Copy-Item "db/.env.example" "db/.env"
-    Write-Host "Создан db/.env из db/.env.example"
+if (-not (Test-Path "db\.env")) {
+    Copy-Item "db\.env.example" "db\.env"
+    Write-Host "Создан db\.env из db\.env.example"
 } else {
-    Write-Host "db/.env уже существует"
+    Write-Host "db\.env уже существует"
 }
 
 Write-Step "Запуск MySQL 8.0"
-docker compose -f db/docker-compose.yml up -d
+docker compose -f db\docker-compose.yml up -d
+if ($LASTEXITCODE -ne 0) {
+    throw "Не удалось запустить контейнер. Проверьте: docker compose -f db\docker-compose.yml up -d"
+}
 
 Write-Step "Ожидание готовности MySQL"
+$health = ""
 $deadline = (Get-Date).AddMinutes(3)
 do {
     Start-Sleep -Seconds 3
@@ -48,17 +52,28 @@ if ($health -ne "healthy") {
 
 Write-Step "Инструменты .NET"
 dotnet tool restore
+if ($LASTEXITCODE -ne 0) {
+    throw "dotnet tool restore завершился с ошибкой."
+}
 
 Write-Step "Миграции EF Core"
-dotnet ef database update --project src/StudHub.Data --startup-project src/StudHub.App
+dotnet ef database update --project src\StudHub.Data --startup-project src\StudHub.App
+if ($LASTEXITCODE -ne 0) {
+    throw "Миграции не применились."
+}
 
 if (-not $SkipSeed) {
     Write-Step "Первый администратор"
-    $sql = Get-Content "db/seed/01_admin.sql" -Raw -Encoding UTF8
-    $sql | docker exec -i studhub-mysql mysql --default-character-set=utf8mb4 -ustudhub -pstudhub studhub
+
+    # Перенаправление делает cmd, поэтому UTF-8 из файла доходит до mysql без искажений.
+    cmd /c "docker exec -i studhub-mysql mysql --default-character-set=utf8mb4 -ustudhub -pstudhub studhub < db\seed\01_admin.sql"
+    if ($LASTEXITCODE -ne 0) {
+        throw "Не удалось применить db\seed\01_admin.sql"
+    }
+
     Write-Host "Логин: admin    Пароль: admin12345"
 }
 
 Write-Step "Готово"
 Write-Host "База studhub доступна на localhost:3306"
-Write-Host "Запуск приложения: dotnet run --project src/StudHub.App"
+Write-Host "Запуск приложения: dotnet run --project src\StudHub.App"

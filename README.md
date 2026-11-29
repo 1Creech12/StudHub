@@ -124,7 +124,7 @@ cp db/.env.example db/.env
 ### 3. База данных, миграции и админ — одной командой
 
 ```powershell
-pwsh db/scripts/setup.ps1
+powershell -ExecutionPolicy Bypass -File db\scripts\setup.ps1
 ```
 
 Скрипт сам поднимет MySQL, дождётся готовности, применит миграции и создаст первого админа
