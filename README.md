@@ -53,7 +53,8 @@ StudHub/
 │   ├── docker-compose.yml        MySQL 8 для локальной разработки
 │   ├── README.md                 запуск, миграции, бэкапы
 │   ├── seed/01_admin.sql         первый администратор
-│   ├── scripts/                  backup.ps1, restore.ps1
+│   ├── schema.sql                DDL из миграций (для чтения)
+│   ├── scripts/                  setup.ps1, backup.ps1, restore.ps1
 │   └── backups/                  дампы (не коммитятся)
 ├── docs/
 │   ├── concept.md                концепция проекта
@@ -120,42 +121,31 @@ cd StudHub
 cp db/.env.example db/.env
 ```
 
-### 3. База данных
+### 3. База данных, миграции и админ — одной командой
+
+```powershell
+pwsh db/scripts/setup.ps1
+```
+
+Скрипт сам поднимет MySQL, дождётся готовности, применит миграции и создаст первого админа
+(`admin` / `admin12345`). Повторный запуск безопасен.
+
+### Вручную (если скрипт не подходит)
 
 ```bash
 docker compose -f db/docker-compose.yml up -d
-```
-
-MySQL будет доступен на `localhost:3306`, база `studhub`, пользователь `studhub` / `studhub`.
-Подробнее — `db/README.md`.
-
-### 4. Миграции
-
-```bash
-dotnet tool restore   # ставит dotnet-ef нужной версии из .config/dotnet-tools.json
-dotnet ef migrations add InitialCreate --project src/StudHub.Data --startup-project src/StudHub.App
+dotnet tool restore
 dotnet ef database update --project src/StudHub.Data --startup-project src/StudHub.App
-```
-
-### 5. Первый администратор
-
-```bash
-# Windows
 Get-Content db/seed/01_admin.sql | docker exec -i studhub-mysql mysql -ustudhub -pstudhub studhub
-
-# Linux / macOS
-docker exec -i studhub-mysql mysql -ustudhub -pstudhub studhub < db/seed/01_admin.sql
 ```
 
-Логин `admin`, пароль `admin12345`. Дальше аккаунты создаёт админ уже из приложения.
-
-### 6. Запуск
+### 4. Запуск
 
 ```bash
 dotnet run --project src/StudHub.App
 ```
 
-### 7. Тесты
+### 5. Тесты
 
 ```bash
 dotnet test

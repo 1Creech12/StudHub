@@ -3,7 +3,18 @@
 MySQL 8.0 в Docker. Схема создаётся **миграциями EF Core** — SQL-файлы руками не накатываем,
 иначе миграции разойдутся с базой.
 
-## Запуск
+## Быстрый старт
+
+Из корня репозитория:
+
+```powershell
+pwsh db/scripts/setup.ps1
+```
+
+Скрипт поднимает контейнер, ждёт готовности MySQL, применяет миграции и создаёт первого админа.
+Повторный запуск безопасен.
+
+## Запуск вручную
 
 ```bash
 # из корня репозитория
@@ -19,7 +30,7 @@ docker compose -f db/docker-compose.yml up -d
 | Пароль | `studhub` |
 | root-пароль | `root` |
 
-Значения меняются в `.env` (см. `.env.example`).
+Значения меняются в `db/.env` (см. `db/.env.example`).
 
 ## Миграции
 
@@ -63,6 +74,23 @@ pwsh db/scripts/backup.ps1
 
 ```powershell
 pwsh db/scripts/restore.ps1 -File db/backups/studhub-2026-11-29.sql
+```
+
+## Что ещё лежит в папке
+
+| Файл | Назначение |
+|---|---|
+| `docker-compose.yml` | MySQL 8.0, healthcheck, volume |
+| `schema.sql` | DDL, сгенерированный из миграций — для чтения и показа преподавателю |
+| `seed/01_admin.sql` | первый администратор |
+| `scripts/setup.ps1` | всё сразу: контейнер + миграции + сид |
+| `scripts/backup.ps1` | дамп `mysqldump` в `backups/` |
+| `scripts/restore.ps1` | восстановление из дампа |
+
+`schema.sql` не выполняется вручную: источник истины — миграции. Обновить файл:
+
+```bash
+dotnet ef migrations script --project src/StudHub.Data --startup-project src/StudHub.App --output db/schema.sql --idempotent
 ```
 
 ## Полезное

@@ -1,4 +1,4 @@
-# Восстановление базы из дампа.
+﻿# Восстановление базы из дампа.
 # Запуск из корня репозитория: pwsh db/scripts/restore.ps1 -File db/backups/studhub-2026-11-29.sql
 
 param(
