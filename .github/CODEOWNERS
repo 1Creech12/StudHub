@@ -1,13 +1,17 @@
 # Замените логины на реальные GitHub-аккаунты команды.
 # Формат: <путь> <владелец> [<владелец> ...]
+#
+# Сейчас указан владелец репозитория, чтобы файл был валидным:
+# несуществующие логины GitHub игнорирует и не назначает ревьюеров.
+# Распределение для команды из трёх человек — в комментариях ниже.
 
-*                       @team-lead
+*                       @TaynoDerny
 
-/src/StudHub.App/       @dev-client
-/src/StudHub.Domain/    @dev-backend
-/src/StudHub.Data/      @dev-backend
-/db/                    @dev-backend
-/tests/                 @dev-qa
-/docs/                  @dev-qa
-/uml/                   @dev-qa
-/design/                @dev-qa
+/src/StudHub.App/       @TaynoDerny   # клиент, Avalonia
+/src/StudHub.Domain/    @TaynoDerny   # ядро: сущности и формулы
+/src/StudHub.Data/      @TaynoDerny   # EF Core, MySQL, аккаунты
+/db/                    @TaynoDerny   # Docker, миграции, бэкапы
+/tests/                 @TaynoDerny   # тесты
+/docs/                  @TaynoDerny   # документация
+/uml/                   @TaynoDerny   # диаграммы
+/design/                @TaynoDerny   # макеты

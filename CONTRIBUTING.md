@@ -15,7 +15,7 @@
 ## Первый запуск
 
 ```bash
-git clone https://github.com/<логин>/StudHub.git
+git clone https://github.com/TaynoDerny/StudHub.git
 cd StudHub
 cp db/.env.example db/.env
 docker compose -f db/docker-compose.yml up -d

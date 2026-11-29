@@ -134,7 +134,7 @@ docker compose version
 ## Запуск проекта
 
 ```powershell
-git clone https://github.com/<логин>/StudHub.git
+git clone https://github.com/TaynoDerny/StudHub.git
 cd StudHub
 copy db\.env.example db\.env
 powershell -ExecutionPolicy Bypass -File db\scripts\setup.ps1
