@@ -26,18 +26,20 @@
 ```
 StudHub/
 ├── .github/
-│   └── workflows/ci.yml          сборка и тесты на каждый push/PR
+│   ├── workflows/ci.yml          сборка и тесты на каждый push/PR
+│   ├── CODEOWNERS                кто отвечает за какие папки
+│   └── PULL_REQUEST_TEMPLATE.md  чек-лист перед мержем
 ├── src/
-│   ├── StudHub.Domain/           сущности, enum'ы, RatingCalculator, SlugGenerator
+│   ├── StudHub.Domain/           [ядро] сущности, enum'ы, RatingCalculator, SlugGenerator
 │   │   ├── Entities/             User, Project, Review, Comment, Tag, ...
 │   │   ├── Enums/                UserRole, ReviewCriterion
-│   │   └── Services/             RatingCalculator, ValidationRules, SlugGenerator
-│   ├── StudHub.Data/             EF Core: контекст, конфигурации, миграции
+│   │   └── Services/             RatingCalculator, ValidationRules, SlugGenerator, CredentialsGenerator
+│   ├── StudHub.Data/             [сервер] EF Core: контекст, конфигурации, миграции
 │   │   ├── Configurations/       IEntityTypeConfiguration для каждой таблицы
 │   │   ├── Migrations/           миграции (создаются командой dotnet ef)
 │   │   ├── Security/             PasswordHasher (BCrypt)
 │   │   └── Services/             AccountService — вход, создание аккаунтов, роли
-│   └── StudHub.App/              Avalonia-клиент
+│   └── StudHub.App/              [клиент] Avalonia 11
 │       ├── Views/                XAML-экраны
 │       ├── ViewModels/           MVVM-модели экранов
 │       ├── Services/             SessionService, DatabaseService
@@ -45,14 +47,23 @@ StudHub/
 │       └── Assets/               иконки, изображения, шрифты
 ├── tests/
 │   └── StudHub.Tests/            xUnit-тесты
-│       └── Domain/               тесты RatingCalculator, SlugGenerator
+│       ├── Domain/               рейтинг, slug, валидация, генерация доступа
+│       └── Data/                 AccountService на EF Core InMemory
+├── db/                           всё про MySQL
+│   ├── docker-compose.yml        MySQL 8 для локальной разработки
+│   ├── README.md                 запуск, миграции, бэкапы
+│   ├── seed/01_admin.sql         первый администратор
+│   ├── scripts/                  backup.ps1, restore.ps1
+│   └── backups/                  дампы (не коммитятся)
 ├── docs/
 │   ├── concept.md                концепция проекта
-│   └── architecture.md           описание слоёв и решений
-├── uml/                          use-case, class, component, sequence
+│   ├── architecture.md           описание слоёв и решений
+│   ├── requirements.md           ТЗ
+│   └── requirements-deviations.md  отличия от ТЗ
+├── uml/                          use-case, class, component
 ├── design/
 │   └── links.md                  ссылки на макеты
-├── docker-compose.yml            MySQL 8 для локальной разработки
+├── CONTRIBUTING.md               правила работы команды
 ├── Directory.Build.props         общие настройки сборки
 ├── .editorconfig                 стиль кода
 ├── .gitignore
@@ -62,16 +73,15 @@ StudHub/
 ### Про «клиент и сервер»
 
 В ТЗ (раздел 5.1) приложение **двухзвенное**: клиент Avalonia работает с MySQL напрямую через EF Core.
-Отдельного серверного приложения нет, поэтому папки `server/` в структуре тоже нет.
-
-Роли распределены так:
+Отдельного серверного приложения нет — поэтому проекты лежат по слоям, а не в папках `client/` и
+`server/`. Так же делают в обычных .NET-решениях: `src/` + тесты + инфраструктура.
 
 | Часть | Где находится |
 |---|---|
 | Клиент | `src/StudHub.App` |
 | Домен и бизнес-правила | `src/StudHub.Domain` |
 | «Серверная» часть: доступ к БД, SQL, транзакции | `src/StudHub.Data` |
-| Хранилище | MySQL 8.0 (`docker-compose.yml`) |
+| База данных, Docker, бэкапы | `db/` |
 
 Если позже понадобится трёхзвенная схема, добавляется `src/StudHub.Api` (ASP.NET Core) — клиент переключается с `DatabaseService` на HTTP-клиент, остальные слои не меняются.
 
@@ -107,32 +117,45 @@ StudHub/
 ```bash
 git clone https://github.com/<ваш-логин>/StudHub.git
 cd StudHub
-cp .env.example .env
+cp db/.env.example db/.env
 ```
 
 ### 3. База данных
 
 ```bash
-docker compose up -d
+docker compose -f db/docker-compose.yml up -d
 ```
 
 MySQL будет доступен на `localhost:3306`, база `studhub`, пользователь `studhub` / `studhub`.
+Подробнее — `db/README.md`.
 
 ### 4. Миграции
 
 ```bash
-dotnet tool install --global dotnet-ef   # один раз
+dotnet tool restore   # ставит dotnet-ef нужной версии из .config/dotnet-tools.json
 dotnet ef migrations add InitialCreate --project src/StudHub.Data --startup-project src/StudHub.App
 dotnet ef database update --project src/StudHub.Data --startup-project src/StudHub.App
 ```
 
-### 5. Запуск
+### 5. Первый администратор
+
+```bash
+# Windows
+Get-Content db/seed/01_admin.sql | docker exec -i studhub-mysql mysql -ustudhub -pstudhub studhub
+
+# Linux / macOS
+docker exec -i studhub-mysql mysql -ustudhub -pstudhub studhub < db/seed/01_admin.sql
+```
+
+Логин `admin`, пароль `admin12345`. Дальше аккаунты создаёт админ уже из приложения.
+
+### 6. Запуск
 
 ```bash
 dotnet run --project src/StudHub.App
 ```
 
-### 6. Тесты
+### 7. Тесты
 
 ```bash
 dotnet test
@@ -192,6 +215,8 @@ chore: обновлён .gitignore
 - решение из 4 проектов, зависимости направлены `App → Data → Domain`;
 - доменные сущности по разделам 3–4 ТЗ и расчёт рейтинга;
 - `AppDbContext` с конфигурациями таблиц и ограничениями;
+- миграция `InitialCreate` — схема MySQL готова к `dotnet ef database update`;
+- папка `db/`: docker-compose, сид первого админа, скрипты бэкапа и восстановления;
 - `AccountService`: вход, создание аккаунтов админом, смена ролей, сброс пароля, блокировка;
 - хеширование паролей BCrypt, генерация логина и временного пароля;
 - экран входа (без формы регистрации) и каркас окна с боковой навигацией;

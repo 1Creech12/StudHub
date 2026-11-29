@@ -1,0 +1,13 @@
+# Замените логины на реальные GitHub-аккаунты команды.
+# Формат: <путь> <владелец> [<владелец> ...]
+
+*                       @team-lead
+
+/src/StudHub.App/       @dev-client
+/src/StudHub.Domain/    @dev-backend
+/src/StudHub.Data/      @dev-backend
+/db/                    @dev-backend
+/tests/                 @dev-qa
+/docs/                  @dev-qa
+/uml/                   @dev-qa
+/design/                @dev-qa

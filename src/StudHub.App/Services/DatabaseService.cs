@@ -23,7 +23,7 @@ public class DatabaseService
     public AppDbContext CreateContext()
     {
         var options = new DbContextOptionsBuilder<AppDbContext>()
-            .UseMySql(_connectionString, ServerVersion.AutoDetect(_connectionString))
+            .UseMySql(_connectionString, new MySqlServerVersion(new Version(8, 0, 36)))
             .Options;
 
         return new AppDbContext(options);

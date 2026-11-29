@@ -19,7 +19,7 @@ public class AppDbContextFactory : IDesignTimeDbContextFactory<AppDbContext>
             Environment.GetEnvironmentVariable("STUDHUB_CONNECTION") ?? DefaultConnection;
 
         var options = new DbContextOptionsBuilder<AppDbContext>()
-            .UseMySql(connectionString, ServerVersion.AutoDetect(connectionString))
+            .UseMySql(connectionString, new MySqlServerVersion(new Version(8, 0, 36)))
             .Options;
 
         return new AppDbContext(options);
