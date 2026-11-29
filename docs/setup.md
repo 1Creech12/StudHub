@@ -1,4 +1,4 @@
-# Установка окружения с нуля
+﻿# Установка окружения с нуля
 
 Инструкция для нового разработчика: что поставить, в каком порядке и что делать, если что-то
 не заводится. Проверено на Windows 11 + Docker Desktop 4.100.
@@ -134,7 +134,7 @@ docker compose version
 ## Запуск проекта
 
 ```powershell
-git clone https://github.com/TaynoDerny/StudHub.git
+git clone https://github.com/1Creech12/StudHub.git
 cd StudHub
 copy db\.env.example db\.env
 powershell -ExecutionPolicy Bypass -File db\scripts\setup.ps1

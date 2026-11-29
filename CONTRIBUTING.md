@@ -1,4 +1,4 @@
-# Как работаем
+﻿# Как работаем
 
 Репозиторий на троих. Ниже — договорённости, чтобы не мешать друг другу.
 
@@ -15,7 +15,7 @@
 ## Первый запуск
 
 ```bash
-git clone https://github.com/TaynoDerny/StudHub.git
+git clone https://github.com/1Creech12/StudHub.git
 cd StudHub
 cp db/.env.example db/.env
 docker compose -f db/docker-compose.yml up -d

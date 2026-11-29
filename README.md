@@ -1,11 +1,19 @@
 # StudHub
 
-[![CI](https://github.com/TaynoDerny/StudHub/actions/workflows/ci.yml/badge.svg)](https://github.com/TaynoDerny/StudHub/actions/workflows/ci.yml)
+[![CI](https://github.com/1Creech12/StudHub/actions/workflows/ci.yml/badge.svg)](https://github.com/1Creech12/StudHub/actions/workflows/ci.yml)
 
 Витрина студенческих проектов с отзывами и рейтингом.
 Десктопное приложение на **C# 12 / .NET 8 / Avalonia UI 11**, данные — **MySQL 8.0** через **EF Core 8**.
 
 > Источник требований: `ТЗ_—_Платформа_отзывов_о_студенческих_проектах.md` (версия 1.0).
+
+## Команда
+
+| Участник | Роль | GitHub |
+|---|---|---|
+| Онацкий Александр | Scrum Master, дизайнер, разработчик | [@1Creech12](https://github.com/1Creech12) |
+| Балябин Кирилл | Product Owner, главный разработчик | [@TaynoDerny](https://github.com/TaynoDerny) |
+| Замятин Владимир | Архитектор, аналитик, разработчик | [@Ministark](https://github.com/Ministark) |
 
 ---
 
@@ -163,7 +171,7 @@ docker compose version
 ### 2. Клонирование и настройка
 
 ```bash
-git clone https://github.com/TaynoDerny/StudHub.git
+git clone https://github.com/1Creech12/StudHub.git
 cd StudHub
 cp db/.env.example db/.env
 ```
@@ -202,41 +210,31 @@ dotnet test
 
 ## Репозиторий на GitHub
 
-Проект опубликован: <https://github.com/TaynoDerny/StudHub>.
+Командный репозиторий: <https://github.com/1Creech12/StudHub> (приватный, доступ по приглашению).
 
 ```bash
 git remote -v
-# origin  https://github.com/TaynoDerny/StudHub.git (fetch)
-# origin  https://github.com/TaynoDerny/StudHub.git (push)
+# origin  https://github.com/1Creech12/StudHub.git (fetch)
+# origin  https://github.com/1Creech12/StudHub.git (push)
 ```
 
-### Как подключить клонированный проект к своему репозиторию
-
-Если репозиторий форкается или переносится в другой аккаунт:
+### Как подключиться к работе над проектом
 
 ```bash
-# 1. Инициализация локального репозитория (если ещё не сделана)
-git init
-git add .
-git commit -m "chore: инициализация структуры StudHub"
-
-# 2. Создание репозитория на GitHub и привязка
-#    вариант А — через GitHub CLI
-gh repo create StudHub --public --source=. --remote=origin --push
-
-#    вариант Б — вручную: создайте пустой репозиторий на github.com,
-#    затем выполните
-git remote add origin https://github.com/<ваш-логин>/StudHub.git
-git branch -M main
-git push -u origin main
+git clone https://github.com/1Creech12/StudHub.git
+cd StudHub
 ```
 
-Проверка:
+Права на push выдаёт владелец репозитория: Settings → Collaborators → Add people → роль **Write**.
+Без приглашения можно работать через форк и Pull Request:
 
 ```bash
-git remote -v
-git log --oneline
+gh repo fork 1Creech12/StudHub --clone
+git remote add upstream https://github.com/1Creech12/StudHub.git
 ```
+
+Перед началом работы — `git pull --rebase origin main`, дальше ветка `feature/...` по
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### Ветки и коммиты
 
