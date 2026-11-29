@@ -57,6 +57,7 @@ StudHub/
 │   ├── scripts/                  setup.ps1, backup.ps1, restore.ps1
 │   └── backups/                  дампы (не коммитятся)
 ├── docs/
+│   ├── setup.md                  установка окружения (WSL, Docker, ошибки)
 │   ├── concept.md                концепция проекта
 │   ├── architecture.md           описание слоёв и решений
 │   ├── requirements.md           ТЗ
@@ -102,6 +103,50 @@ StudHub/
 | `ResetPasswordAsync(...)` | Новый временный пароль |
 | `ChangeRoleAsync(...)` | Смена роли, только админ |
 | `SetBlockedAsync(...)` | Блокировка и разблокировка |
+
+---
+
+## Что в какой папке
+
+У каждой папки свой README — открывайте тот, который нужен.
+
+| Папка | README | О чём |
+|---|---|---|
+| `src/` | [src/README.md](src/README.md) | проекты решения и направление зависимостей |
+| `src/StudHub.App/` | [README](src/StudHub.App/README.md) | клиент Avalonia: экраны, ViewModel, тема |
+| `src/StudHub.Domain/` | [README](src/StudHub.Domain/README.md) | сущности, формулы рейтинга, валидация |
+| `src/StudHub.Data/` | [README](src/StudHub.Data/README.md) | EF Core, миграции, аккаунты |
+| `tests/` | [README](tests/README.md) | что покрыто и как запускать тесты |
+| `db/` | [README](db/README.md) | Docker, миграции, бэкапы, первый админ |
+| `docs/` | [README](docs/README.md) | установка, концепция, архитектура, ТЗ |
+| `uml/` | [README](uml/README.md) | диаграммы PlantUML |
+| `design/` | [README](design/README.md) | макеты и палитра |
+| `.github/` | [README](.github/README.md) | CI, CODEOWNERS, шаблон PR |
+
+---
+
+## Установка окружения
+
+Полная инструкция для нового разработчика — [docs/setup.md](docs/setup.md).
+Там пошагово: .NET, WSL 2, Docker Desktop, проверка и таблица типичных ошибок.
+
+Короткая версия для Windows:
+
+```powershell
+# 1. PowerShell от администратора
+wsl --install --no-distribution
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
+
+# 2. Перезагрузить компьютер
+
+# 3. Установить Docker Desktop: Per-user + WSL 2, без Windows Containers
+
+# 4. Проверить
+docker --version
+docker compose version
+```
+
+> Без перезагрузки Docker выдаёт `virtualization-not-detected` — это самая частая проблема.
 
 ---
 
