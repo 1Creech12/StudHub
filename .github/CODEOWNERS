@@ -1,17 +1,21 @@
-# Замените логины на реальные GitHub-аккаунты команды.
+# Владельцы кода: кто получает запрос на ревью при изменении файла.
 # Формат: <путь> <владелец> [<владелец> ...]
 #
-# Сейчас указан владелец репозитория, чтобы файл был валидным:
-# несуществующие логины GitHub игнорирует и не назначает ревьюеров.
-# Распределение для команды из трёх человек — в комментариях ниже.
+# Распределение по ролям из README:
+#   1Creech12      — Scrum Master, дизайн, клиент
+#   TaynoDerny     — Product Owner, главный разработчик, данные и БД
+#   VolodyPRO2008  — архитектор, аналитик, домен и тесты
+#
+# Все три логина — участники репозитория. Если кто-то выйдет из проекта,
+# его логин нужно убрать отсюда, иначе GitHub не сможет назначить ревьюера.
 
-*                       @TaynoDerny
+*                       @1Creech12 @TaynoDerny
 
-/src/StudHub.App/       @TaynoDerny   # клиент, Avalonia
-/src/StudHub.Domain/    @TaynoDerny   # ядро: сущности и формулы
-/src/StudHub.Data/      @TaynoDerny   # EF Core, MySQL, аккаунты
-/db/                    @TaynoDerny   # Docker, миграции, бэкапы
-/tests/                 @TaynoDerny   # тесты
-/docs/                  @TaynoDerny   # документация
-/uml/                   @TaynoDerny   # диаграммы
-/design/                @TaynoDerny   # макеты
+/src/StudHub.App/       @1Creech12
+/src/StudHub.Domain/    @VolodyPRO2008
+/src/StudHub.Data/      @TaynoDerny
+/db/                    @TaynoDerny
+/tests/                 @VolodyPRO2008 @TaynoDerny
+/docs/                  @1Creech12 @VolodyPRO2008
+/uml/                   @VolodyPRO2008
+/design/                @1Creech12

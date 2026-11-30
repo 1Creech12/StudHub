@@ -2,6 +2,8 @@
 
 Заполняется по мере готовности дизайна.
 
+**Основной файл макетов (все экраны):** <https://www.figma.com/design/XipkSlJqhn7PcryeSsdB2D/StudHub?node-id=0-1&t=7BdSDjCgUoDuJ0zS-1>
+
 | Экран | Ссылка | Статус |
 |---|---|---|
 | Витрина | — | в работе |
