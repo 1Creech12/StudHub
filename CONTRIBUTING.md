@@ -6,9 +6,9 @@
 
 | Разработчик | Зона | Папки |
 |---|---|---|
-| 1 | Клиент, UI, тема | `src/StudHub.App` |
-| 2 | Домен и БД | `src/StudHub.Domain`, `src/StudHub.Data`, `db/` |
-| 3 | Тесты, документация, UML | `tests/`, `docs/`, `uml/`, `design/` |
+| Александр (`@1Creech12`) | Клиент, UI, тема | `src/StudHub.App`, `design/` |
+| Кирилл (`@TaynoDerny`) | Домен, данные, БД | `src/StudHub.Domain`, `src/StudHub.Data`, `db/` |
+| Владимир (`@VolodyPRO2008`) | Тесты, документация, UML | `tests/`, `docs/`, `uml/` |
 
 Роли — про ответственность, а не про запрет. Менять чужой код можно, но через Pull Request.
 
@@ -28,20 +28,47 @@ dotnet run --project src/StudHub.App
 ## Ветки
 
 ```
-main              стабильная, напрямую не пушим
-feature/<тема>    новая функциональность
-fix/<тема>        исправление
-docs/<тема>       документация
-test/<тема>       тесты
+main                  стабильная, напрямую не пушим
+dev/1creech12         личная ветка Александра
+dev/taynoderny        личная ветка Кирилла
+dev/volodypro2008     личная ветка Владимира
+feature/<тема>        отдельная задача, если нужна изоляция
+fix/<тема>            исправление
 ```
 
-Пример: `feature/project-card`, `fix/rating-hidden-reviews`.
+Три личные ветки уже созданы в репозитории — по одной на человека. В них удобно пушить
+незаконченную работу: `main` остаётся рабочей, а прогресс виден всем.
+
+**Ежедневный цикл:**
 
 ```bash
-git switch main
-git pull
-git switch -c feature/project-card
+git switch dev/taynoderny     # своя ветка
+git pull                      # забрать свои же изменения с другой машины
+# ... работа ...
+git add -A
+git commit -m "feat: карточка проекта"
+git push
 ```
+
+**Как попасть в `main`:** Pull Request из своей ветки в `main`, зелёный CI, ревью второго
+участника, merge. Напрямую в `main` не пушим — это правило, а не технический запрет.
+
+**Если `main` ушёл вперёд**, свою ветку обновляем так:
+
+```bash
+git switch dev/taynoderny
+git merge main
+git push
+```
+
+Для одной крупной задачи можно ответвиться от личной ветки:
+
+```bash
+git switch dev/taynoderny
+git switch -c feature/admin-panel
+```
+
+После мержа PR ветку задачи удаляем, личная ветка остаётся навсегда.
 
 ## Коммиты
 

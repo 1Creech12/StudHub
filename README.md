@@ -131,7 +131,7 @@ StudHub/
 | `docs/` | [README](docs/README.md) | установка, концепция, архитектура, ТЗ |
 | `uml/` | [README](uml/README.md) | диаграммы PlantUML |
 | `design/` | [README](design/README.md) | макеты и палитра |
-| `.github/` | [README](.github/README.md) | CI, CODEOWNERS, шаблон PR |
+| `.github/` | [CODEOWNERS](.github/CODEOWNERS) | CI, владельцы кода, шаблон PR |
 
 ---
 
