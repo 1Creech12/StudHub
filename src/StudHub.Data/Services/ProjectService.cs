@@ -57,7 +57,9 @@ public class ProjectService
                 .OrderByDescending(p => p.Rating).ThenByDescending(p => p.Id),
 
             SortMode.RatingLow => projects
-                .OrderBy(p => p.Rating).ThenByDescending(p => p.Id),
+                .OrderBy(p => p.ReviewsCount == 0)   // сначала те, у кого есть отзывы
+                .ThenBy(p => p.Rating)
+                .ThenByDescending(p => p.Id),
 
             SortMode.ReviewsHigh => projects
                 .OrderByDescending(p => p.ReviewsCount).ThenByDescending(p => p.Id),
