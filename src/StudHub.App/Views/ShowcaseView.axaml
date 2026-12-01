@@ -14,23 +14,15 @@
             BorderBrush="{DynamicResource StrokeBrush}"
             BorderThickness="0,0,0,1"
             Padding="28,0">
-      <Grid ColumnDefinitions="*,Auto">
-        <StackPanel VerticalAlignment="Center" Spacing="2">
-          <TextBlock Text="Витрина проектов"
-                     FontSize="16"
-                     FontWeight="SemiBold" />
-          <TextBlock Text="{Binding Subtitle}"
-                     FontSize="11.5"
-                     Foreground="{DynamicResource MutedBrush}"
-                     TextTrimming="CharacterEllipsis" />
-        </StackPanel>
-
-        <Button Grid.Column="1"
-                Classes="ghost"
-                Content="Обновить"
-                Command="{Binding RefreshCommand}"
-                VerticalAlignment="Center" />
-      </Grid>
+      <StackPanel VerticalAlignment="Center" Spacing="2">
+        <TextBlock Text="Витрина проектов"
+                   FontSize="16"
+                   FontWeight="SemiBold" />
+        <TextBlock Text="{Binding Subtitle}"
+                   FontSize="11.5"
+                   Foreground="{DynamicResource MutedBrush}"
+                   TextTrimming="CharacterEllipsis" />
+      </StackPanel>
     </Border>
 
     <!-- ===== Содержимое ===== -->
@@ -263,6 +255,15 @@
             </DataTemplate>
           </ItemsControl.ItemTemplate>
         </ItemsControl>
+
+        <!-- Постраничная загрузка -->
+        <Button Classes="ghost"
+                Content="Показать ещё"
+                Command="{Binding LoadMoreCommand}"
+                IsVisible="{Binding HasMore}"
+                IsEnabled="{Binding !IsLoading}"
+                HorizontalAlignment="Center"
+                Margin="0,2,0,6" />
 
         <!-- Пусто -->
         <Border IsVisible="{Binding IsEmpty}"
