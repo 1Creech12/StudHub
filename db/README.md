@@ -89,6 +89,7 @@ powershell -ExecutionPolicy Bypass -File db\scripts\restore.ps1 -File db\backups
 | `scripts/setup.ps1` | всё сразу: контейнер + миграции + сид |
 | `scripts/backup.ps1` | дамп `mysqldump` в `backups/` |
 | `scripts/restore.ps1` | восстановление из дампа |
+| `sqlserver/schema.sql` | та же схема на T-SQL для SQL Server — только ради ER-диаграммы в SSMS |
 
 `schema.sql` не выполняется вручную: источник истины — миграции. Обновить файл:
 
@@ -111,3 +112,15 @@ docker compose -f db/docker-compose.yml down
 # остановить и удалить данные
 docker compose -f db/docker-compose.yml down -v
 ```
+
+## ER-диаграмма в SQL Server Management Studio
+
+Приложение работает на MySQL, но диаграмму для отчёта удобнее рисовать в SSMS.
+
+1. Открыть `db/sqlserver/schema.sql` в SSMS, подключиться к локальному серверу, нажать **Execute**.
+   Скрипт сам создаст базу `StudHub` и все таблицы со связями.
+2. В обозревателе объектов: `StudHub` → **Database Diagrams** → **New Database Diagram**.
+3. В окне добавления выбрать все таблицы (`Ctrl+A`) → **Add**.
+
+SSMS сам расставит таблицы и нарисует связи по внешним ключам. Диаграмму можно сохранить
+и скопировать в отчёт как изображение.
