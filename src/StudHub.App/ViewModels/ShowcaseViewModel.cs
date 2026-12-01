@@ -4,17 +4,20 @@ using CommunityToolkit.Mvvm.Input;
 using Microsoft.EntityFrameworkCore;
 using StudHub.App.Services;
 using StudHub.Data;
-using StudHub.Domain.Entities;
+using StudHub.Data.Services;
+using StudHub.Domain.Models;
 
 namespace StudHub.App.ViewModels;
 
 /// <summary>
-/// Витрина: поиск, фильтр по тегу и четыре сортировки (ФТ-6 – ФТ-8).
-/// Сначала показываем демо-набор, затем пытаемся заменить его данными из БД.
+/// Витрина: поиск, фильтр по тегу, четыре сортировки (ФТ-6 – ФТ-8)
+/// и постраничная загрузка кнопкой «Показать ещё».
+/// Данные берёт из <see cref="ProjectService"/>, а пока база недоступна
+/// показывает демо-набор, чтобы экран не пустовал.
 /// </summary>
 public partial class ShowcaseViewModel : ViewModelBase
 {
-    private const int PageSize = 24;
+    private const int DemoPageSize = 6;
     private static readonly TimeSpan NewPeriod = TimeSpan.FromDays(14);
 
     private readonly DatabaseService? _database;
@@ -22,7 +25,9 @@ public partial class ShowcaseViewModel : ViewModelBase
     private readonly IReadOnlyList<DemoProject> _demoProjects;
     private readonly List<ProjectCardViewModel> _demoFavorites = new();
 
+    private int _page = 1;
     private int _totalCount;
+    private int _demoVisibleCount = DemoPageSize;
     private bool _favoritesSeeded;
 
     [ObservableProperty]
@@ -36,6 +41,9 @@ public partial class ShowcaseViewModel : ViewModelBase
 
     [ObservableProperty]
     private bool _isLoading;
+
+    [ObservableProperty]
+    private bool _hasMore;
 
     [ObservableProperty]
     private bool _isDemo;
@@ -77,13 +85,13 @@ public partial class ShowcaseViewModel : ViewModelBase
 
     public bool IsEmpty => !IsLoading && Projects.Count == 0;
 
-    public string FoundText => $"Найдено {Projects.Count}";
+    public string FoundText => $"Найдено {_totalCount}";
 
     public string Subtitle => IsDemo
         ? "Демонстрационные данные — база недоступна"
         : $"{_totalCount} {ProjectWord(_totalCount)} от студентов и преподавателей";
 
-    /// <summary>Пробует загрузить настоящую витрину. Ошибка не роняет экран.</summary>
+    /// <summary>Первый экран витрины. Ошибка не роняет приложение.</summary>
     public async Task InitializeAsync()
     {
         if (_database is null)
@@ -95,24 +103,20 @@ public partial class ShowcaseViewModel : ViewModelBase
         {
             IsLoading = true;
 
-            await using var context = _database.CreateContext();
-
-            var page = await LoadPageAsync(context);
-            var tags = await context.Tags
-                .AsNoTracking()
-                .Select(tag => tag.Name)
-                .OrderBy(name => name)
-                .ToListAsync();
+            var result = await FetchPageAsync(1);
+            var tags = await FetchTagsAsync();
 
             IsDemo = false;
-            _totalCount = page.Total;
+            _page = 1;
+            _totalCount = result.Total;
+            HasMore = result.HasMore;
 
             // Демо-избранное не должно переезжать в настоящую витрину.
             RemoveDemoFavorites();
 
             SelectedTag = null;
             BuildTags(tags);
-            ReplaceProjects(page.Items);
+            ReplaceProjects(result.Items);
         }
         catch
         {
@@ -126,12 +130,12 @@ public partial class ShowcaseViewModel : ViewModelBase
         }
     }
 
-    /// <summary>Перечитывает страницу после смены поиска, тега или сортировки.</summary>
+    /// <summary>Первая страница после смены поиска, тега или сортировки.</summary>
     public async Task ReloadAsync()
     {
         if (IsDemo || _database is null)
         {
-            ApplyDemoFilter();
+            ApplyDemoFilter(resetPaging: true);
             return;
         }
 
@@ -139,12 +143,12 @@ public partial class ShowcaseViewModel : ViewModelBase
         {
             IsLoading = true;
 
-            await using var context = _database.CreateContext();
+            var result = await FetchPageAsync(1);
 
-            var page = await LoadPageAsync(context);
-
-            _totalCount = page.Total;
-            ReplaceProjects(page.Items);
+            _page = 1;
+            _totalCount = result.Total;
+            HasMore = result.HasMore;
+            ReplaceProjects(result.Items);
         }
         catch
         {
@@ -159,83 +163,103 @@ public partial class ShowcaseViewModel : ViewModelBase
         }
     }
 
+    /// <summary>Догружает следующую страницу и добавляет её к текущей сетке.</summary>
     [RelayCommand]
-    private Task RefreshAsync() => InitializeAsync();
-
-    /// <summary>Одна страница витрины с учётом поиска, тега и сортировки.</summary>
-    private async Task<(IReadOnlyList<ProjectCardViewModel> Items, int Total)> LoadPageAsync(
-        AppDbContext context)
+    private async Task LoadMoreAsync()
     {
-        IQueryable<Project> query = context.Projects
-            .AsNoTracking()
-            .Where(project => !project.IsDeleted);
-
-        if (!string.IsNullOrWhiteSpace(SearchText))
+        if (IsLoading || !HasMore)
         {
-            var text = SearchText.Trim();
-            query = query.Where(project =>
-                project.Title.Contains(text) ||
-                project.ShortDescription.Contains(text));
+            return;
         }
 
-        if (!string.IsNullOrWhiteSpace(SelectedTag))
+        if (IsDemo)
         {
-            var tag = SelectedTag;
-            query = query.Where(project =>
-                project.ProjectTags.Any(link => link.Tag.Name == tag));
+            _demoVisibleCount += DemoPageSize;
+            ApplyDemoFilter();
+            return;
         }
 
-        query = SelectedSort.Value switch
+        try
         {
-            SortMode.RatingHigh => query
-                .OrderByDescending(project => project.Rating)
-                .ThenByDescending(project => project.CreatedAt),
+            IsLoading = true;
 
-            SortMode.RatingLow => query
-                .OrderBy(project => project.Rating)
-                .ThenByDescending(project => project.CreatedAt),
+            var result = await FetchPageAsync(_page + 1);
 
-            SortMode.ReviewsHigh => query
-                .OrderByDescending(project => project.ReviewsCount)
-                .ThenByDescending(project => project.CreatedAt),
-
-            _ => query
-                .OrderByDescending(project => project.CreatedAt)
-        };
-
-        var total = await query.CountAsync();
-
-        var rows = await query
-            .Take(PageSize)
-            .Select(project => new ProjectSummary
-            {
-                Id = project.Id,
-                Title = project.Title,
-                ShortDescription = project.ShortDescription,
-                CoverImage = project.CoverImage,
-                Tags = project.ProjectTags.Select(link => link.Tag.Name).ToList(),
-                Rating = project.Rating,
-                ReviewsCount = project.ReviewsCount,
-                AuthorAvatarUrl = project.Author.AvatarUrl,
-                AuthorName = project.Author.Name,
-                IsVerified = project.IsVerified,
-                CreatedAt = project.CreatedAt
-            })
-            .ToListAsync();
-
-        var cards = rows
-            .Select(summary => CreateCard(summary))
-            .ToList();
-
-        return (cards, total);
+            _page++;
+            _totalCount = result.Total;
+            HasMore = result.HasMore;
+            AppendProjects(result.Items);
+        }
+        catch
+        {
+            HasMore = false;
+            Error = "Не удалось загрузить следующую страницу.";
+        }
+        finally
+        {
+            IsLoading = false;
+            RefreshState();
+        }
     }
 
-    private ProjectCardViewModel CreateCard(ProjectSummary summary)
+    private async Task<(IReadOnlyList<ProjectCardViewModel> Items, int Total, bool HasMore)>
+        FetchPageAsync(int pageNumber)
     {
-        var isNew = summary.CreatedAt != default &&
-                    DateTime.UtcNow - summary.CreatedAt <= NewPeriod;
+        await using var context = _database!.CreateContext();
+        var service = new ProjectService(context);
 
-        var viewModel = ProjectCardViewModel.FromModel(summary, isNew, ToggleFavorite);
+        var page = await service.GetPageAsync(new ProjectQuery
+        {
+            SearchText = SearchText,
+            SelectedTag = SelectedTag,
+            Sort = SelectedSort.Value,
+            Page = pageNumber
+        });
+
+        var created = await LoadCreatedAtAsync(context, page.Items);
+        var items = page.Items.Select(card => CreateCard(card, created)).ToList();
+
+        return (items, page.TotalCount, page.HasMore);
+    }
+
+    private async Task<IReadOnlyList<string>> FetchTagsAsync()
+    {
+        await using var context = _database!.CreateContext();
+        var service = new ProjectService(context);
+
+        return await service.GetTagsAsync();
+    }
+
+    /// <summary>
+    /// Даты создания для бейджа «Новое». <see cref="ProjectCard"/> их не
+    /// содержит, поэтому берём только id и дату — без полной загрузки проекта.
+    /// </summary>
+    private static async Task<IReadOnlyDictionary<int, DateTime>> LoadCreatedAtAsync(
+        AppDbContext context,
+        IReadOnlyList<ProjectCard> cards)
+    {
+        var ids = cards.Select(card => card.Id).ToList();
+
+        if (ids.Count == 0)
+        {
+            return new Dictionary<int, DateTime>();
+        }
+
+        return await context.Projects
+            .AsNoTracking()
+            .Where(project => ids.Contains(project.Id))
+            .Select(project => new { project.Id, project.CreatedAt })
+            .ToDictionaryAsync(row => row.Id, row => row.CreatedAt);
+    }
+
+    private ProjectCardViewModel CreateCard(
+        ProjectCard card,
+        IReadOnlyDictionary<int, DateTime> created)
+    {
+        var isNew = created.TryGetValue(card.Id, out var at) &&
+                    DateTime.UtcNow - at <= NewPeriod;
+
+        var viewModel = ProjectCardViewModel.FromModel(card, isNew, ToggleFavorite);
         viewModel.IsFavorite = _favorites.Any(favorite => favorite.Id == viewModel.Id);
 
         return viewModel;
@@ -244,12 +268,17 @@ public partial class ShowcaseViewModel : ViewModelBase
     private void LoadDemo()
     {
         IsDemo = true;
-        ApplyDemoFilter();
+        ApplyDemoFilter(resetPaging: true);
         SeedFavorites();
     }
 
-    private void ApplyDemoFilter()
+    private void ApplyDemoFilter(bool resetPaging = false)
     {
+        if (resetPaging)
+        {
+            _demoVisibleCount = DemoPageSize;
+        }
+
         IEnumerable<DemoProject> query = _demoProjects;
 
         if (!string.IsNullOrWhiteSpace(SearchText))
@@ -284,16 +313,19 @@ public partial class ShowcaseViewModel : ViewModelBase
                 .OrderByDescending(project => project.Card.Id)
         };
 
+        var filtered = query.ToList();
+
         Projects.Clear();
 
-        foreach (var demo in query)
+        foreach (var demo in filtered.Take(_demoVisibleCount))
         {
             var viewModel = ProjectCardViewModel.FromModel(demo.Card, demo.IsNew, ToggleFavorite);
             viewModel.IsFavorite = _favorites.Any(favorite => favorite.Id == viewModel.Id);
             Projects.Add(viewModel);
         }
 
-        _totalCount = _demoProjects.Count;
+        _totalCount = filtered.Count;
+        HasMore = _demoVisibleCount < filtered.Count;
         RefreshState();
     }
 
@@ -331,6 +363,16 @@ public partial class ShowcaseViewModel : ViewModelBase
     {
         Projects.Clear();
 
+        foreach (var card in cards)
+        {
+            Projects.Add(card);
+        }
+
+        RefreshState();
+    }
+
+    private void AppendProjects(IEnumerable<ProjectCardViewModel> cards)
+    {
         foreach (var card in cards)
         {
             Projects.Add(card);

@@ -227,7 +227,7 @@
                      IsVisible="{Binding IsWorkspaceVisible}"
                      FontSize="11"
                      Foreground="{DynamicResource DimBrush}" />
-          <TextBlock Text="⌘K поиск"
+          <TextBlock Text="Поиск"
                      IsVisible="{Binding IsWorkspaceVisible}"
                      FontSize="11"
                      Foreground="{DynamicResource DimBrush}" />

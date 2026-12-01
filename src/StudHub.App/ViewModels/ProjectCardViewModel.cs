@@ -5,12 +5,13 @@ using Avalonia.Media.Imaging;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using StudHub.App.Services;
+using StudHub.Domain.Models;
 
 namespace StudHub.App.ViewModels;
 
 /// <summary>
 /// Карточка проекта в сетке витрины (ФТ-6). Данные приходят из
-/// <see cref="ProjectSummary"/>, а вычисляемые свойства задают поведение
+/// <see cref="ProjectCard"/>, а вычисляемые свойства задают поведение
 /// для пустых значений: градиент вместо обложки, буква вместо аватара,
 /// «нет оценок» вместо нулевого рейтинга.
 /// </summary>
@@ -178,9 +179,9 @@ public partial class ProjectCardViewModel : ViewModelBase
         _authorAvatarBitmap = null;
     }
 
-    /// <summary>Превращает данные витрины в модель экрана.</summary>
+    /// <summary>Превращает доменную карточку в модель экрана.</summary>
     public static ProjectCardViewModel FromModel(
-        ProjectSummary card,
+        ProjectCard card,
         bool isNew,
         Action<ProjectCardViewModel>? toggleFavorite = null)
     {

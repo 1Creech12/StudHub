@@ -1,3 +1,5 @@
+using StudHub.Domain.Models;
+
 namespace StudHub.App.ViewModels;
 
 /// <summary>Один пункт выпадающего списка сортировки.</summary>

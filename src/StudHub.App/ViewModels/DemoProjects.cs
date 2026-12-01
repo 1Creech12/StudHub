@@ -1,7 +1,9 @@
+using StudHub.Domain.Models;
+
 namespace StudHub.App.ViewModels;
 
 /// <summary>Демо-карточка вместе с флагом «Новое».</summary>
-internal sealed record DemoProject(ProjectSummary Card, bool IsNew);
+internal sealed record DemoProject(ProjectCard Card, bool IsNew);
 
 /// <summary>
 /// Данные для показа интерфейса, пока база недоступна. Набор специально
@@ -13,7 +15,7 @@ internal static class DemoProjects
     public static IReadOnlyList<DemoProject> Create() => new List<DemoProject>
     {
         new(
-            new ProjectSummary
+            new ProjectCard
             {
                 Id = 1,
                 Title = "Avalonia-клиент для расписания",
@@ -27,7 +29,7 @@ internal static class DemoProjects
             false),
 
         new(
-            new ProjectSummary
+            new ProjectCard
             {
                 Id = 2,
                 Title = "Telegram-бот для столовой",
@@ -40,7 +42,7 @@ internal static class DemoProjects
             false),
 
         new(
-            new ProjectSummary
+            new ProjectCard
             {
                 Id = 3,
                 Title = "Визуализация данных вуза",
@@ -52,7 +54,7 @@ internal static class DemoProjects
             false),
 
         new(
-            new ProjectSummary
+            new ProjectCard
             {
                 Id = 4,
                 Title = "Помощник для дедлайнов",
@@ -66,7 +68,7 @@ internal static class DemoProjects
             true),
 
         new(
-            new ProjectSummary
+            new ProjectCard
             {
                 Id = 5,
                 Title = "Генератор учебных карточек",
@@ -79,7 +81,7 @@ internal static class DemoProjects
             false),
 
         new(
-            new ProjectSummary
+            new ProjectCard
             {
                 Id = 6,
                 Title = "Игра «Код-квиз»",
@@ -92,7 +94,7 @@ internal static class DemoProjects
             false),
 
         new(
-            new ProjectSummary
+            new ProjectCard
             {
                 Id = 7,
                 Title = "Сервис распознавания конспектов",
@@ -105,7 +107,7 @@ internal static class DemoProjects
             true),
 
         new(
-            new ProjectSummary
+            new ProjectCard
             {
                 Id = 8,
                 Title = "Курсовой по базам данных",
