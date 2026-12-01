@@ -22,7 +22,7 @@
 | Компонент | Технология |
 |---|---|
 | Язык и платформа | C# 12, .NET 8 |
-| Интерфейс | Avalonia UI 11, CommunityToolkit.Mvvm |
+| Интерфейс | Avalonia UI 12, CommunityToolkit.Mvvm |
 | Доступ к данным | EF Core 8 + Pomelo MySQL |
 | База данных | MySQL 8.0 |
 | Markdown | Markdown.Avalonia |

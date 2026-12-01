@@ -1,0 +1,52 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:StudHub.App.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="992" d:DesignHeight="710"
+             x:Class="StudHub.App.Views.MyProjectsView"
+             x:DataType="vm:MyProjectsViewModel">
+
+  <Grid RowDefinitions="64,*">
+
+    <Border Grid.Row="0"
+            BorderBrush="{DynamicResource StrokeBrush}"
+            BorderThickness="0,0,0,1"
+            Padding="28,0">
+      <StackPanel VerticalAlignment="Center" Spacing="2">
+        <TextBlock Text="Мои проекты"
+                   FontSize="16"
+                   FontWeight="SemiBold" />
+        <TextBlock Text="Работы, которые вы опубликовали"
+                   FontSize="11.5"
+                   Foreground="{DynamicResource MutedBrush}" />
+      </StackPanel>
+    </Border>
+
+    <Border Grid.Row="1"
+            Background="{DynamicResource PanelBrush}"
+            BorderBrush="{DynamicResource StrokeBrush}"
+            BorderThickness="1"
+            CornerRadius="6"
+            Padding="40"
+            Margin="28,22"
+            VerticalAlignment="Top">
+      <StackPanel Spacing="10" HorizontalAlignment="Center">
+        <TextBlock Text="Пока пусто"
+                   FontSize="16"
+                   FontWeight="SemiBold"
+                   HorizontalAlignment="Center" />
+        <TextBlock Text="Опубликуйте первый проект — он появится здесь."
+                   FontSize="12"
+                   Foreground="{DynamicResource MutedBrush}"
+                   HorizontalAlignment="Center" />
+        <Button Classes="primary"
+                Content="Перейти на витрину"
+                Command="{Binding GoToShowcaseCommand}"
+                HorizontalAlignment="Center"
+                Margin="0,6,0,0" />
+      </StackPanel>
+    </Border>
+
+  </Grid>
+</UserControl>
