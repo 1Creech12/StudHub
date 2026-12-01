@@ -1,6 +1,6 @@
 # StudHub.App — клиент
 
-Десктопное приложение на Avalonia UI 11. Тёмная тема, MVVM через CommunityToolkit.Mvvm.
+Десктопное приложение на Avalonia UI 12. Тёмная тема, MVVM через CommunityToolkit.Mvvm.
 
 ## Структура
 

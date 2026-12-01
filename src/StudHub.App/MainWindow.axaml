@@ -10,48 +10,234 @@
         Width="1280" Height="800"
         MinWidth="1024" MinHeight="700">
 
-  <Grid ColumnDefinitions="232,*">
+  <Grid RowDefinitions="*,26" ColumnDefinitions="Auto,*">
 
-    <!-- Боковое меню (раздел 6.3 ТЗ) -->
-    <Border Grid.Column="0"
+    <!-- ===== Боковое меню: на экране входа его нет ===== -->
+    <Border Grid.Row="0" Grid.Column="0"
+            Width="232"
+            IsVisible="{Binding IsSidebarVisible}"
             Background="{DynamicResource PanelBrush}"
             BorderBrush="{DynamicResource StrokeBrush}"
-            BorderThickness="0,0,1,0"
-            Padding="12">
-      <DockPanel>
+            BorderThickness="0,0,1,0">
+      <DockPanel Margin="10,14,10,12">
+
+        <!-- Логотип -->
+        <StackPanel DockPanel.Dock="Top"
+                    Orientation="Horizontal"
+                    Spacing="9"
+                    Margin="10,6,10,18">
+          <Image Source="avares://StudHub.App/Assets/icons/studhub-mark.png"
+                 Width="24" Height="24" />
+          <TextBlock Text="StudHub"
+                     FontSize="15"
+                     FontWeight="Bold"
+                     VerticalAlignment="Center" />
+        </StackPanel>
+
+        <!-- Навигация -->
         <TextBlock DockPanel.Dock="Top"
-                   Text="StudHub"
-                   FontSize="20"
-                   FontWeight="Bold"
-                   Margin="8,8,8,20" />
+                   Classes="navlabel"
+                   Text="Обзор"
+                   Margin="12,0,12,6" />
 
-        <StackPanel DockPanel.Dock="Top" Spacing="4">
-          <Button Classes="nav" Content="Витрина" Command="{Binding ShowShowcaseCommand}" />
-          <Button Classes="nav" Content="Мои проекты" IsVisible="{Binding IsAuthenticated}" />
-          <Button Classes="nav" Content="Профиль" IsVisible="{Binding IsAuthenticated}" />
-          <Button Classes="nav" Content="Администрирование" IsVisible="{Binding IsAdmin}" />
+        <StackPanel DockPanel.Dock="Top" Spacing="2">
+          <Button Classes="nav"
+                  Classes.active="{Binding IsShowcaseActive}"
+                  Command="{Binding ShowShowcaseCommand}">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Path Data="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"
+                    Width="16" Height="16"
+                    Stretch="Uniform"
+                    VerticalAlignment="Center"
+                    Stroke="{Binding $parent[Button].Foreground}"
+                    StrokeThickness="1.6" />
+              <TextBlock Text="Витрина"
+                         FontSize="13"
+                         VerticalAlignment="Center"
+                         Foreground="{Binding $parent[Button].Foreground}" />
+            </StackPanel>
+          </Button>
+
+          <Button Classes="nav"
+                  Classes.active="{Binding IsMyProjectsActive}"
+                  Command="{Binding ShowMyProjectsCommand}">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Path Data="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                    Width="16" Height="16"
+                    Stretch="Uniform"
+                    VerticalAlignment="Center"
+                    Stroke="{Binding $parent[Button].Foreground}"
+                    StrokeThickness="1.6" />
+              <TextBlock Text="Мои проекты"
+                         FontSize="13"
+                         VerticalAlignment="Center"
+                         Foreground="{Binding $parent[Button].Foreground}" />
+            </StackPanel>
+          </Button>
         </StackPanel>
 
-        <StackPanel DockPanel.Dock="Bottom" Spacing="4">
-          <TextBlock Text="{Binding CurrentUser.Name}"
-                     Classes="muted"
-                     Margin="12,0,12,4"
-                     IsVisible="{Binding IsAuthenticated}" />
-          <Button DockPanel.Dock="Bottom"
-                  Classes="nav"
-                  Content="Войти"
-                  Command="{Binding ShowLoginCommand}"
-                  IsVisible="{Binding !IsAuthenticated}" />
-          <Button DockPanel.Dock="Bottom"
-                  Classes="nav"
-                  Content="Выйти"
-                  Command="{Binding SignOutCommand}"
-                  IsVisible="{Binding IsAuthenticated}" />
-        </StackPanel>
+        <!-- Профиль внизу -->
+        <Border DockPanel.Dock="Bottom"
+                BorderBrush="{DynamicResource Border2Brush}"
+                BorderThickness="0,1,0,0"
+                Padding="6,12,6,0"
+                IsVisible="{Binding IsAuthenticated}">
+          <Grid ColumnDefinitions="30,*,Auto" ColumnSpacing="9">
+            <Border Width="30" Height="30"
+                    CornerRadius="15"
+                    ClipToBounds="True"
+                    Background="{Binding CurrentUser.AvatarBrush}"
+                    VerticalAlignment="Center">
+              <Panel>
+                <TextBlock Text="{Binding CurrentUser.Initial}"
+                           FontSize="11"
+                           FontWeight="Bold"
+                           Foreground="White"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center" />
+                <Image Source="{Binding CurrentUser.AvatarUrl, Converter={StaticResource UrlToBitmap}}"
+                       IsVisible="{Binding CurrentUser.HasAvatar}"
+                       Stretch="UniformToFill" />
+              </Panel>
+            </Border>
+
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+              <TextBlock Text="{Binding CurrentUser.Name}"
+                         FontSize="12.5"
+                         FontWeight="SemiBold"
+                         TextTrimming="CharacterEllipsis" />
+              <TextBlock Text="{Binding CurrentUser.GroupName}"
+                         IsVisible="{Binding CurrentUser.HasGroup}"
+                         FontSize="11"
+                         Foreground="{DynamicResource MutedBrush}"
+                         TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+
+            <Button Grid.Column="2"
+                    Classes="icon"
+                    Command="{Binding SignOutCommand}"
+                    ToolTip.Tip="Выйти"
+                    VerticalAlignment="Center">
+              <Path Data="M15 12H4 M9 7l-5 5 5 5 M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"
+                    Width="15" Height="15"
+                    Stretch="Uniform"
+                    Stroke="{Binding $parent[Button].Foreground}"
+                    StrokeThickness="1.6" />
+            </Button>
+          </Grid>
+        </Border>
+
+        <Button DockPanel.Dock="Bottom"
+                Classes="primary"
+                Content="Войти"
+                Command="{Binding ShowLoginCommand}"
+                IsVisible="{Binding !IsAuthenticated}"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Center"
+                Margin="4,8,4,0" />
+
+        <!-- Избранное: заполняет остаток высоты -->
+        <ScrollViewer IsVisible="{Binding HasFavorites}"
+                      VerticalScrollBarVisibility="Auto"
+                      Margin="0,18,0,8">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="navlabel"
+                       Text="Избранное"
+                       Margin="12,0,12,6" />
+
+            <ItemsControl ItemsSource="{Binding Favorites}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:ProjectCardViewModel">
+                  <Button Classes="fav" ToolTip.Tip="{Binding Title}">
+                    <Grid ColumnDefinitions="24,*" ColumnSpacing="8">
+                      <!-- Аватар создателя; если его нет — кружок с буквой. -->
+                      <Border Width="24" Height="24"
+                              CornerRadius="12"
+                              ClipToBounds="True"
+                              Background="{Binding AvatarBrush}">
+                        <Panel>
+                          <TextBlock Text="{Binding AuthorInitial}"
+                                     FontSize="10"
+                                     FontWeight="Bold"
+                                     Foreground="White"
+                                     HorizontalAlignment="Center"
+                                     VerticalAlignment="Center" />
+                          <Image Source="{Binding AuthorAvatarUrl, Converter={StaticResource UrlToBitmap}}"
+                                 IsVisible="{Binding HasAuthorAvatar}"
+                                 Stretch="UniformToFill" />
+                        </Panel>
+                      </Border>
+                      <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Title}"
+                                   FontSize="12"
+                                   TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{Binding ScoreText}"
+                                   FontSize="10.5"
+                                   Foreground="{DynamicResource MutedBrush}" />
+                      </StackPanel>
+                    </Grid>
+                  </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </ScrollViewer>
+
       </DockPanel>
     </Border>
 
-    <!-- Текущий экран -->
-    <ContentControl Grid.Column="1" Content="{Binding CurrentPage}" />
+    <!-- ===== Текущий экран ===== -->
+    <ContentControl Grid.Row="0" Grid.Column="1"
+                    Content="{Binding CurrentPage}" />
+
+    <!-- ===== Статус-бар ===== -->
+    <Border Grid.Row="1" Grid.ColumnSpan="2"
+            Background="{DynamicResource PanelBrush}"
+            BorderBrush="{DynamicResource StrokeBrush}"
+            BorderThickness="0,1,0,0">
+      <Grid ColumnDefinitions="Auto,*,Auto" Margin="14,0">
+
+        <StackPanel Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+          <Ellipse Width="7" Height="7"
+                   Fill="{DynamicResource GreenBrush}"
+                   IsVisible="{Binding IsOnline}" />
+          <TextBlock Text="Онлайн"
+                     FontSize="11"
+                     Foreground="{DynamicResource MutedBrush}"
+                     IsVisible="{Binding IsOnline}" />
+
+          <Ellipse Width="7" Height="7"
+                   Fill="{DynamicResource DimBrush}"
+                   IsVisible="{Binding !IsOnline}" />
+          <TextBlock Text="Офлайн"
+                     FontSize="11"
+                     Foreground="{DynamicResource MutedBrush}"
+                     IsVisible="{Binding !IsOnline}" />
+
+          <TextBlock Text="·"
+                     FontSize="11"
+                     Foreground="{DynamicResource DimBrush}" />
+          <TextBlock Text="{Binding CurrentSectionName}"
+                     FontSize="11"
+                     Foreground="{DynamicResource MutedBrush}" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+          <TextBlock Text="Сохранено 12:42"
+                     IsVisible="{Binding IsWorkspaceVisible}"
+                     FontSize="11"
+                     Foreground="{DynamicResource DimBrush}" />
+          <TextBlock Text="⌘K поиск"
+                     IsVisible="{Binding IsWorkspaceVisible}"
+                     FontSize="11"
+                     Foreground="{DynamicResource DimBrush}" />
+          <TextBlock Text="{Binding AppVersion}"
+                     FontSize="11"
+                     Foreground="{DynamicResource MutedBrush}" />
+        </StackPanel>
+
+      </Grid>
+    </Border>
+
   </Grid>
 </Window>
