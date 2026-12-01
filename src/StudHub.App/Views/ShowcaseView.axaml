@@ -3,75 +3,289 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:StudHub.App.ViewModels"
-             mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="700"
+             mc:Ignorable="d" d:DesignWidth="992" d:DesignHeight="710"
              x:Class="StudHub.App.Views.ShowcaseView"
              x:DataType="vm:ShowcaseViewModel">
 
-  <DockPanel Margin="24">
+  <Grid RowDefinitions="64,*">
 
-    <!-- Шапка: поиск и сортировка (ФТ-7, ФТ-8) -->
-    <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,16">
-      <TextBox Grid.Column="0"
-               Watermark="Поиск по названию и описанию"
-               Text="{Binding SearchText}" />
-      <ComboBox Grid.Column="1"
-                Width="180"
-                Margin="12,0,0,0"
-                ItemsSource="{Binding SortModes}"
-                SelectedItem="{Binding SortMode}" />
-    </Grid>
+    <!-- ===== Шапка раздела ===== -->
+    <Border Grid.Row="0"
+            BorderBrush="{DynamicResource StrokeBrush}"
+            BorderThickness="0,0,0,1"
+            Padding="28,0">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel VerticalAlignment="Center" Spacing="2">
+          <TextBlock Text="Витрина проектов"
+                     FontSize="16"
+                     FontWeight="SemiBold" />
+          <TextBlock Text="{Binding Subtitle}"
+                     FontSize="11.5"
+                     Foreground="{DynamicResource MutedBrush}"
+                     TextTrimming="CharacterEllipsis" />
+        </StackPanel>
 
-    <!-- Фильтр-чипы по тегам -->
-    <ItemsControl DockPanel.Dock="Top"
-                  ItemsSource="{Binding Tags}"
-                  Margin="0,0,0,16">
-      <ItemsControl.ItemsPanel>
-        <ItemsPanelTemplate>
-          <WrapPanel />
-        </ItemsPanelTemplate>
-      </ItemsControl.ItemsPanel>
-      <ItemsControl.ItemTemplate>
-        <DataTemplate x:DataType="x:String">
-          <Button Content="{Binding}" Margin="0,0,8,8" CornerRadius="999" Padding="12,4" />
-        </DataTemplate>
-      </ItemsControl.ItemTemplate>
-    </ItemsControl>
+        <Button Grid.Column="1"
+                Classes="ghost"
+                Content="Обновить"
+                Command="{Binding RefreshCommand}"
+                VerticalAlignment="Center" />
+      </Grid>
+    </Border>
 
-    <!-- Сетка карточек (ФТ-6) -->
-    <ScrollViewer>
-      <StackPanel Spacing="12">
-        <ItemsControl ItemsSource="{Binding Projects}">
+    <!-- ===== Содержимое ===== -->
+    <ScrollViewer Grid.Row="1">
+      <StackPanel Margin="28,22,28,28" Spacing="18">
+
+        <!-- Поиск и сортировка -->
+        <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="10">
+          <TextBox Width="420"
+                   Height="34"
+                   Text="{Binding SearchText}"
+                   PlaceholderText="Поиск по названию и описанию" />
+
+          <ComboBox Grid.Column="1"
+                    Width="230"
+                    Height="34"
+                    ItemsSource="{Binding SortOptions}"
+                    SelectedItem="{Binding SelectedSort}">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:SortOption">
+                <TextBlock Text="{Binding Label}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+
+          <TextBlock Grid.Column="3"
+                     Text="{Binding FoundText}"
+                     FontSize="11.5"
+                     Foreground="{DynamicResource MutedBrush}"
+                     VerticalAlignment="Center" />
+        </Grid>
+
+        <!-- Фильтр по тегам -->
+        <ItemsControl ItemsSource="{Binding Tags}">
           <ItemsControl.ItemsPanel>
             <ItemsPanelTemplate>
               <WrapPanel />
             </ItemsPanelTemplate>
           </ItemsControl.ItemsPanel>
           <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:TagChip">
+              <Button Classes="chip"
+                      Classes.active="{Binding IsSelected}"
+                      Content="{Binding Name}"
+                      Command="{Binding SelectCommand}"
+                      Margin="0,0,8,8" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <!-- Сетка карточек -->
+        <ItemsControl ItemsSource="{Binding Projects}" Margin="0,0,-18,-18">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <UniformGrid Columns="3" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
             <DataTemplate x:DataType="vm:ProjectCardViewModel">
-              <Border Classes="card" Width="280" Height="200" Margin="0,0,12,12">
-                <StackPanel Spacing="8">
-                  <TextBlock Text="{Binding Title}" FontSize="16" FontWeight="SemiBold" />
-                  <TextBlock Text="{Binding ShortDescription}"
-                             Classes="muted"
-                             TextWrapping="Wrap"
-                             MaxHeight="60" />
-                  <TextBlock Text="{Binding AuthorName}" Classes="muted" />
-                  <StackPanel Orientation="Horizontal" Spacing="8">
-                    <TextBlock Text="{Binding Rating, StringFormat='★ {0:0.00}'}" />
-                    <TextBlock Text="{Binding ReviewsCount, StringFormat='({0} отзывов)'}"
-                               Classes="muted" />
-                  </StackPanel>
-                </StackPanel>
+              <Border Classes="pcard" Height="252" Margin="0,0,18,18">
+                <Grid RowDefinitions="116,*">
+
+                  <!-- Обложка или градиент -->
+                  <Panel Grid.Row="0" ClipToBounds="True">
+                    <Border Background="{Binding CoverBrush}"
+                            IsVisible="{Binding !HasCover}" />
+                    <TextBlock Text="{Binding CoverLetter}"
+                               IsVisible="{Binding !HasCover}"
+                               FontSize="76"
+                               FontWeight="Bold"
+                               Foreground="#22FFFFFF"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Bottom"
+                               Margin="0,0,12,-16" />
+                    <Image Source="{Binding CoverImage, Converter={StaticResource BytesToBitmap}}"
+                           IsVisible="{Binding HasCover}"
+                           Stretch="UniformToFill" />
+
+                    <!-- Проверено -->
+                    <Border Classes="badge green"
+                            IsVisible="{Binding IsVerified}"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top"
+                            Margin="10">
+                      <StackPanel Orientation="Horizontal" Spacing="4">
+                        <Path Data="M5 12l4 4 8-8"
+                              Width="11" Height="11"
+                              Stretch="Uniform"
+                              Stroke="{DynamicResource GreenTextBrush}"
+                              StrokeThickness="2" />
+                        <TextBlock Text="Проверено"
+                                   FontSize="10"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource GreenTextBrush}" />
+                      </StackPanel>
+                    </Border>
+
+                    <!-- Новое -->
+                    <Border Classes="badge blue"
+                            IsVisible="{Binding IsNew}"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            Margin="10">
+                      <TextBlock Text="Новое"
+                                 FontSize="10"
+                                 FontWeight="SemiBold"
+                                 Foreground="#79C0FF" />
+                    </Border>
+                  </Panel>
+
+                  <!-- Текст -->
+                  <Grid Grid.Row="1"
+                        RowDefinitions="Auto,Auto,Auto,*,Auto"
+                        Margin="12,10,12,11">
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                      <TextBlock Text="{Binding Title}"
+                                 FontSize="13.5"
+                                 FontWeight="SemiBold"
+                                 TextTrimming="CharacterEllipsis"
+                                 VerticalAlignment="Center" />
+                      <Button Grid.Column="1"
+                              Classes="star"
+                              Command="{Binding ToggleFavoriteCommand}"
+                              ToolTip.Tip="В избранное">
+                        <Panel>
+                          <Path Data="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.2l5.9-.9z"
+                                Width="14" Height="14"
+                                Stretch="Uniform"
+                                Fill="{DynamicResource StarBrush}"
+                                IsVisible="{Binding IsFavorite}" />
+                          <Path Data="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.2l5.9-.9z"
+                                Width="14" Height="14"
+                                Stretch="Uniform"
+                                Fill="Transparent"
+                                Stroke="{DynamicResource DimBrush}"
+                                StrokeThickness="1.6"
+                                IsVisible="{Binding !IsFavorite}" />
+                        </Panel>
+                      </Button>
+                    </Grid>
+
+                    <TextBlock Grid.Row="1"
+                               Text="{Binding ShortDescription}"
+                               FontSize="11.5"
+                               Foreground="{DynamicResource MutedBrush}"
+                               TextWrapping="Wrap"
+                               MaxHeight="32"
+                               Margin="0,4,0,0" />
+
+                    <!-- Теги: пустой список — строки нет -->
+                    <ItemsControl Grid.Row="2"
+                                  ItemsSource="{Binding Tags}"
+                                  IsVisible="{Binding HasTags}"
+                                  MaxHeight="24"
+                                  ClipToBounds="True"
+                                  Margin="0,6,0,0">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <WrapPanel />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                          <Border Classes="tag">
+                            <TextBlock Text="{Binding}"
+                                       FontSize="10.5"
+                                       Foreground="#9FB0C3" />
+                          </Border>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- Оценка и автор -->
+                    <Grid Grid.Row="4" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                      <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                        <TextBlock Text="★"
+                                   FontSize="12"
+                                   Foreground="{DynamicResource StarBrush}"
+                                   IsVisible="{Binding HasRating}" />
+                        <TextBlock Text="{Binding RatingText}"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"
+                                   IsVisible="{Binding HasRating}" />
+                        <TextBlock Text="{Binding ReviewsText}"
+                                   FontSize="11"
+                                   Foreground="{DynamicResource MutedBrush}"
+                                   IsVisible="{Binding HasReviews}" />
+                        <TextBlock Text="нет оценок"
+                                   FontSize="11"
+                                   Foreground="{DynamicResource MutedBrush}"
+                                   IsVisible="{Binding !HasScore}" />
+                      </StackPanel>
+
+                      <StackPanel Grid.Column="1"
+                                  Orientation="Horizontal"
+                                  Spacing="5"
+                                  VerticalAlignment="Center">
+                        <Border Width="20" Height="20"
+                                CornerRadius="10"
+                                ClipToBounds="True"
+                                Background="{Binding AvatarBrush}"
+                                IsVisible="{Binding !HasAuthorAvatar}">
+                          <TextBlock Text="{Binding AuthorInitial}"
+                                     FontSize="8"
+                                     FontWeight="Bold"
+                                     Foreground="White"
+                                     HorizontalAlignment="Center"
+                                     VerticalAlignment="Center" />
+                        </Border>
+                        <Border Width="20" Height="20"
+                                CornerRadius="10"
+                                ClipToBounds="True"
+                                IsVisible="{Binding HasAuthorAvatar}">
+                          <Image Source="{Binding AuthorAvatarUrl, Converter={StaticResource UrlToBitmap}}"
+                                 Stretch="UniformToFill" />
+                        </Border>
+                        <TextBlock Text="{Binding AuthorName}"
+                                   FontSize="11"
+                                   Foreground="{DynamicResource MutedBrush}"
+                                   MaxWidth="110"
+                                   TextTrimming="CharacterEllipsis"
+                                   VerticalAlignment="Center" />
+                      </StackPanel>
+                    </Grid>
+
+                  </Grid>
+                </Grid>
               </Border>
             </DataTemplate>
           </ItemsControl.ItemTemplate>
         </ItemsControl>
 
-        <TextBlock Classes="muted"
-                   HorizontalAlignment="Center"
-                   Margin="0,48,0,0"
-                   Text="Проекты появятся здесь после подключения к базе данных." />
+        <!-- Пусто -->
+        <Border IsVisible="{Binding IsEmpty}"
+                Background="{DynamicResource PanelBrush}"
+                BorderBrush="{DynamicResource StrokeBrush}"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="28"
+                Margin="0,4,0,0">
+          <StackPanel Spacing="6" HorizontalAlignment="Center">
+            <TextBlock Text="Ничего не нашлось"
+                       FontSize="14"
+                       FontWeight="SemiBold"
+                       HorizontalAlignment="Center" />
+            <TextBlock Text="Измените запрос или выберите другой тег."
+                       FontSize="12"
+                       Foreground="{DynamicResource MutedBrush}"
+                       HorizontalAlignment="Center" />
+          </StackPanel>
+        </Border>
+
       </StackPanel>
     </ScrollViewer>
-  </DockPanel>
+
+  </Grid>
 </UserControl>

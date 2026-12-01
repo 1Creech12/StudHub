@@ -2,12 +2,30 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:StudHub.App.ViewModels"
              xmlns:views="using:StudHub.App.Views"
+             xmlns:conv="using:StudHub.App.Converters"
              x:Class="StudHub.App.App"
              RequestedThemeVariant="Dark">
+
+  <Application.Resources>
+    <!-- Акцент Fluent = синий StudHub, иначе меню и выбор красятся в фиолетовый. -->
+    <Color x:Key="SystemAccentColor">#2F81F7</Color>
+    <Color x:Key="SystemAccentColorLight1">#58A6FF</Color>
+    <Color x:Key="SystemAccentColorLight2">#79C0FF</Color>
+    <Color x:Key="SystemAccentColorLight3">#A5D6FF</Color>
+    <Color x:Key="SystemAccentColorDark1">#1F6FEB</Color>
+    <Color x:Key="SystemAccentColorDark2">#1158C7</Color>
+    <Color x:Key="SystemAccentColorDark3">#0D419D</Color>
+
+    <conv:BytesToBitmapConverter x:Key="BytesToBitmap" />
+    <conv:UrlToBitmapConverter x:Key="UrlToBitmap" />
+  </Application.Resources>
 
   <Application.DataTemplates>
     <DataTemplate DataType="vm:ShowcaseViewModel">
       <views:ShowcaseView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:MyProjectsViewModel">
+      <views:MyProjectsView />
     </DataTemplate>
     <DataTemplate DataType="vm:LoginViewModel">
       <views:LoginView />

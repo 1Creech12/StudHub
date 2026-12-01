@@ -24,14 +24,14 @@
 
       <StackPanel Spacing="6">
         <TextBlock Text="Логин" Classes="muted" FontSize="12" />
-        <TextBox Text="{Binding Login}" Watermark="ivan.petrov" />
+        <TextBox Text="{Binding Login}" PlaceholderText="ivan.petrov" />
       </StackPanel>
 
       <StackPanel Spacing="6">
         <TextBlock Text="Пароль" Classes="muted" FontSize="12" />
         <TextBox Text="{Binding Password}"
                  PasswordChar="●"
-                 Watermark="••••••••" />
+                 PlaceholderText="••••••••" />
       </StackPanel>
 
       <TextBlock Text="{Binding Error}"
