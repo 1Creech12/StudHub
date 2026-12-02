@@ -8,52 +8,123 @@
              x:DataType="vm:LoginViewModel">
 
   <Border Classes="card"
-          Width="380"
+          Width="480"
           HorizontalAlignment="Center"
           VerticalAlignment="Center"
-          Padding="28">
+          Padding="34,32,34,30"
+          CornerRadius="12">
 
-    <StackPanel Spacing="16">
+    <StackPanel>
 
-      <StackPanel Spacing="4">
-        <TextBlock Text="Вход в StudHub" Classes="h1" />
-        <TextBlock Text="Логин и пароль выдаёт администратор."
-                   Classes="muted"
-                   TextWrapping="Wrap" />
+      <!-- Логотип и название -->
+      <StackPanel Orientation="Horizontal"
+                  Spacing="10"
+                  HorizontalAlignment="Center">
+        <Image Source="avares://StudHub.App/Assets/icons/studhub-mark.png"
+               Width="32" Height="32" />
+        <TextBlock Text="StudHub"
+                   FontSize="20"
+                   FontWeight="Bold"
+                   VerticalAlignment="Center" />
       </StackPanel>
 
-      <StackPanel Spacing="6">
-        <TextBlock Text="Логин" Classes="muted" FontSize="12" />
-        <TextBox Text="{Binding Login}" PlaceholderText="ivan.petrov" />
-      </StackPanel>
+      <!-- Заголовок -->
+      <TextBlock Text="Вход"
+                 FontSize="22"
+                 FontWeight="SemiBold"
+                 HorizontalAlignment="Center"
+                 Margin="0,20,0,0" />
 
-      <StackPanel Spacing="6">
-        <TextBlock Text="Пароль" Classes="muted" FontSize="12" />
+      <TextBlock Text="Войдите, чтобы публиковать проекты и оставлять отзывы"
+                 Classes="muted"
+                 FontSize="13"
+                 TextWrapping="Wrap"
+                 TextAlignment="Center"
+                 MaxWidth="360"
+                 HorizontalAlignment="Center"
+                 Margin="0,8,0,0" />
+
+      <!-- Логин -->
+      <TextBlock Text="Логин"
+                 FontSize="13"
+                 Margin="0,22,0,6" />
+
+      <TextBox Text="{Binding Login}"
+               Height="40"
+               FontSize="13.5"
+               Padding="12,0"
+               PlaceholderText="ivan" />
+
+      <!-- Пароль -->
+      <TextBlock Text="Пароль"
+                 FontSize="13"
+                 Margin="0,16,0,6" />
+
+      <Grid>
         <TextBox Text="{Binding Password}"
-                 PasswordChar="●"
+                 PasswordChar="{Binding PasswordChar}"
+                 Height="40"
+                 FontSize="13.5"
+                 Padding="12,0,40,0"
                  PlaceholderText="••••••••" />
-      </StackPanel>
 
+        <Button Classes="icon"
+                Command="{Binding TogglePasswordVisibilityCommand}"
+                ToolTip.Tip="Показать пароль"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                Margin="0,0,6,0">
+          <Panel>
+            <!-- Глаз открыт -->
+            <Path Data="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0"
+                  Width="16" Height="16"
+                  Stretch="Uniform"
+                  Stroke="{DynamicResource MutedBrush}"
+                  StrokeThickness="1.6"
+                  IsVisible="{Binding !IsPasswordVisible}" />
+
+            <!-- Глаз перечёркнут -->
+            <Path Data="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24 M1 1l22 22"
+                  Width="16" Height="16"
+                  Stretch="Uniform"
+                  Stroke="{DynamicResource MutedBrush}"
+                  StrokeThickness="1.6"
+                  IsVisible="{Binding IsPasswordVisible}" />
+          </Panel>
+        </Button>
+      </Grid>
+
+      <!-- Ошибка -->
       <TextBlock Text="{Binding Error}"
                  IsVisible="{Binding Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                  Foreground="#F85149"
-                 TextWrapping="Wrap" />
+                 FontSize="12.5"
+                 TextWrapping="Wrap"
+                 Margin="0,10,0,0" />
 
+      <!-- Войти -->
       <Button Content="Войти"
               Command="{Binding SignInCommand}"
               IsDefault="True"
               IsEnabled="{Binding !IsBusy}"
               HorizontalAlignment="Stretch"
               HorizontalContentAlignment="Center"
-              Padding="12,10"
+              Height="42"
+              Margin="0,18,0,0"
               Background="{DynamicResource AccentBrush}"
               Foreground="White"
+              FontSize="13.5"
+              FontWeight="SemiBold"
               CornerRadius="6" />
 
+      <!-- Подсказка по паролю -->
       <TextBlock Text="Забыли пароль? Обратитесь к администратору — он выдаст новый."
                  Classes="muted"
                  FontSize="12"
-                 TextWrapping="Wrap" />
+                 TextWrapping="Wrap"
+                 TextAlignment="Center"
+                 Margin="0,16,0,0" />
+
     </StackPanel>
   </Border>
 </UserControl>

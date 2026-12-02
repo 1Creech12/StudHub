@@ -10,8 +10,9 @@ using StudHub.Domain.Models;
 namespace StudHub.App.ViewModels;
 
 /// <summary>
-/// Витрина: поиск, фильтр по тегу, четыре сортировки (ФТ-6 – ФТ-8)
-/// и постраничная загрузка кнопкой «Показать ещё».
+/// Витрина: поле поиска (текст уходит в <see cref="ProjectService"/>),
+/// фильтр по тегу, четыре сортировки (ФТ-6 – ФТ-8) и постраничная
+/// загрузка кнопкой «Показать ещё».
 /// Данные берёт из <see cref="ProjectService"/>, а пока база недоступна
 /// показывает демо-набор, чтобы экран не пустовал.
 /// </summary>
@@ -259,10 +260,7 @@ public partial class ShowcaseViewModel : ViewModelBase
         var isNew = created.TryGetValue(card.Id, out var at) &&
                     DateTime.UtcNow - at <= NewPeriod;
 
-        var viewModel = ProjectCardViewModel.FromModel(card, isNew, ToggleFavorite);
-        viewModel.IsFavorite = _favorites.Any(favorite => favorite.Id == viewModel.Id);
-
-        return viewModel;
+        return ProjectCardViewModel.FromModel(card, isNew);
     }
 
     private void LoadDemo()
@@ -281,14 +279,7 @@ public partial class ShowcaseViewModel : ViewModelBase
 
         IEnumerable<DemoProject> query = _demoProjects;
 
-        if (!string.IsNullOrWhiteSpace(SearchText))
-        {
-            var text = SearchText.Trim();
-            query = query.Where(project =>
-                project.Card.Title.Contains(text, StringComparison.OrdinalIgnoreCase) ||
-                project.Card.ShortDescription.Contains(text, StringComparison.OrdinalIgnoreCase));
-        }
-
+        // Поиск в демо-режиме намеренно не реализован: его делает ProjectService.
         if (!string.IsNullOrWhiteSpace(SelectedTag))
         {
             query = query.Where(project =>
@@ -319,9 +310,7 @@ public partial class ShowcaseViewModel : ViewModelBase
 
         foreach (var demo in filtered.Take(_demoVisibleCount))
         {
-            var viewModel = ProjectCardViewModel.FromModel(demo.Card, demo.IsNew, ToggleFavorite);
-            viewModel.IsFavorite = _favorites.Any(favorite => favorite.Id == viewModel.Id);
-            Projects.Add(viewModel);
+            Projects.Add(ProjectCardViewModel.FromModel(demo.Card, demo.IsNew));
         }
 
         _totalCount = filtered.Count;
@@ -341,8 +330,7 @@ public partial class ShowcaseViewModel : ViewModelBase
 
         foreach (var demo in _demoProjects.Take(2))
         {
-            var card = ProjectCardViewModel.FromModel(demo.Card, demo.IsNew, ToggleFavorite);
-            card.IsFavorite = true;
+            var card = ProjectCardViewModel.FromModel(demo.Card, demo.IsNew);
             _favorites.Add(card);
             _demoFavorites.Add(card);
         }
@@ -403,25 +391,6 @@ public partial class ShowcaseViewModel : ViewModelBase
 
         SelectedTag = chip.Name == "Все" ? null : chip.Name;
         _ = ReloadAsync();
-    }
-
-    private void ToggleFavorite(ProjectCardViewModel card)
-    {
-        card.IsFavorite = !card.IsFavorite;
-
-        var existing = _favorites.FirstOrDefault(favorite => favorite.Id == card.Id);
-
-        if (card.IsFavorite)
-        {
-            if (existing is null)
-            {
-                _favorites.Add(card);
-            }
-        }
-        else if (existing is not null)
-        {
-            _favorites.Remove(existing);
-        }
     }
 
     private void RefreshState()

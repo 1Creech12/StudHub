@@ -126,32 +126,11 @@
                         RowDefinitions="Auto,Auto,Auto,*,Auto"
                         Margin="12,10,12,11">
 
-                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
-                      <TextBlock Text="{Binding Title}"
-                                 FontSize="13.5"
-                                 FontWeight="SemiBold"
-                                 TextTrimming="CharacterEllipsis"
-                                 VerticalAlignment="Center" />
-                      <Button Grid.Column="1"
-                              Classes="star"
-                              Command="{Binding ToggleFavoriteCommand}"
-                              ToolTip.Tip="В избранное">
-                        <Panel>
-                          <Path Data="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.2l5.9-.9z"
-                                Width="14" Height="14"
-                                Stretch="Uniform"
-                                Fill="{DynamicResource StarBrush}"
-                                IsVisible="{Binding IsFavorite}" />
-                          <Path Data="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.2l5.9-.9z"
-                                Width="14" Height="14"
-                                Stretch="Uniform"
-                                Fill="Transparent"
-                                Stroke="{DynamicResource DimBrush}"
-                                StrokeThickness="1.6"
-                                IsVisible="{Binding !IsFavorite}" />
-                        </Panel>
-                      </Button>
-                    </Grid>
+                    <TextBlock Text="{Binding Title}"
+                               FontSize="13.5"
+                               FontWeight="SemiBold"
+                               TextTrimming="CharacterEllipsis"
+                               VerticalAlignment="Center" />
 
                     <TextBlock Grid.Row="1"
                                Text="{Binding ShortDescription}"
