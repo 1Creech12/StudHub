@@ -1,7 +1,8 @@
-﻿# Полная подготовка базы StudHub: контейнер, миграции, первый администратор.
+﻿# Полная подготовка базы StudHub: контейнер, миграции, первый администратор и демо-данные.
 # Запуск из корня репозитория:
 #   powershell -ExecutionPolicy Bypass -File db\scripts\setup.ps1
-# Повторный запуск безопасен: миграции идемпотентны, сид проверяет наличие админа.
+# Повторный запуск безопасен: миграции идемпотентны, сид проверяет наличие админа,
+# демо-данные применяются только к пустой витрине.
 
 param(
     [switch]$SkipSeed
@@ -72,6 +73,34 @@ if (-not $SkipSeed) {
     }
 
     Write-Host "Логин: admin    Пароль: admin12345"
+
+    Write-Step "Демо-данные"
+
+    # Сид использует фиксированные id и ссылается на admin (id = 1),
+    # поэтому применяем его только к пустой витрине.
+    # MYSQL_PWD вместо -p: без предупреждения в stderr, которое при
+    # $ErrorActionPreference = "Stop" обрывает скрипт.
+    $adminId = (docker exec -e MYSQL_PWD=studhub studhub-mysql mysql --default-character-set=utf8mb4 -ustudhub studhub -N -B -e "SELECT id FROM users WHERE login = 'admin';" | Out-String).Trim()
+    $userCount = (docker exec -e MYSQL_PWD=studhub studhub-mysql mysql --default-character-set=utf8mb4 -ustudhub studhub -N -B -e "SELECT COUNT(*) FROM users;" | Out-String).Trim()
+    $projectCount = (docker exec -e MYSQL_PWD=studhub studhub-mysql mysql --default-character-set=utf8mb4 -ustudhub studhub -N -B -e "SELECT COUNT(*) FROM projects;" | Out-String).Trim()
+
+    if ($adminId -ne "1") {
+        Write-Host "  Пропуск: admin имеет id=$adminId, а сид рассчитан на id=1."
+        Write-Host "  Примените db\seed\02_demo_data.sql вручную, если это ожидаемо."
+    } elseif ($userCount -ne "1" -or $projectCount -ne "0") {
+        Write-Host "  Пропуск: в базе уже есть данные (пользователей: $userCount, проектов: $projectCount)."
+        Write-Host "  Сид не применяется, чтобы не перезаписать существующие записи."
+    } else {
+        cmd /c "docker exec -i studhub-mysql mysql --default-character-set=utf8mb4 -ustudhub -pstudhub studhub < db\seed\02_demo_data.sql"
+        if ($LASTEXITCODE -ne 0) {
+            throw "Не удалось применить db\seed\02_demo_data.sql"
+        }
+
+        Write-Host "Загружено: 30 проектов, теги, отзывы и комментарии."
+        Write-Host "  ivan_petrov / password    (Teacher)"
+        Write-Host "  maria_s     / password    (Teacher)"
+        Write-Host "  student1    / password    (Student)"
+    }
 }
 
 Write-Step "Готово"

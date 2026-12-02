@@ -182,8 +182,8 @@ cp db/.env.example db/.env
 powershell -ExecutionPolicy Bypass -File db\scripts\setup.ps1
 ```
 
-Скрипт сам поднимет MySQL, дождётся готовности, применит миграции и создаст первого админа
-(`admin` / `admin12345`). Повторный запуск безопасен.
+Скрипт сам поднимет MySQL, дождётся готовности, применит миграции, создаст первого админа
+(`admin` / `admin12345`) и загрузит демо-данные, если база пустая. Повторный запуск безопасен.
 
 ### Вручную (если скрипт не подходит)
 
@@ -192,7 +192,11 @@ docker compose -f db/docker-compose.yml up -d
 dotnet tool restore
 dotnet ef database update --project src/StudHub.Data --startup-project src/StudHub.App
 Get-Content db/seed/01_admin.sql | docker exec -i studhub-mysql mysql -ustudhub -pstudhub studhub
+Get-Content db/seed/02_demo_data.sql | docker exec -i studhub-mysql mysql -ustudhub -pstudhub studhub
 ```
+
+Демо-данные необязательны: без них витрина будет пустой. Подробности и демо-логины — в
+[`db/README.md`](db/README.md#демо-данные).
 
 ### 4. Запуск
 
