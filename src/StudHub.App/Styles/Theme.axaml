@@ -206,10 +206,6 @@
     <Setter Property="BorderBrush" Value="#663FB950" />
   </Style>
 
-  <Style Selector="Border.badge.blue">
-    <Setter Property="BorderBrush" Value="#552F81F7" />
-  </Style>
-
   <!-- поля -->
 
   <Style Selector="TextBox, ComboBox">
