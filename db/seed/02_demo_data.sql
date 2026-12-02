@@ -12,7 +12,7 @@ SET NAMES utf8mb4;
 START TRANSACTION;
 
 -- Пользователи-авторы (админ создаётся в 01_admin.sql)
-INSERT INTO `users` (`id`, `login`, `password_hash`, `name`, `role`, `avatar_url`, `bio`, `created_at`, `is_blocked`, `must_change_password`) VALUES (2,'ivan_petrov','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.','Иван Петров','Teacher',NULL,'Преподаватель Python','2026-12-01 18:44:17.000000',0,0)
+INSERT INTO `users` (`id`, `login`, `password_hash`, `name`, `role`, `avatar_url`, `bio`, `created_at`, `is_blocked`, `must_change_password`) VALUES (2,'ivan_petrov','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','Иван Петров','Teacher',NULL,'Преподаватель Python','2026-12-01 18:44:17.000000',0,0)
 ON DUPLICATE KEY UPDATE
     `login` = VALUES(`login`),
     `password_hash` = VALUES(`password_hash`),
@@ -23,7 +23,7 @@ ON DUPLICATE KEY UPDATE
     `created_at` = VALUES(`created_at`),
     `is_blocked` = VALUES(`is_blocked`),
     `must_change_password` = VALUES(`must_change_password`);
-INSERT INTO `users` (`id`, `login`, `password_hash`, `name`, `role`, `avatar_url`, `bio`, `created_at`, `is_blocked`, `must_change_password`) VALUES (3,'maria_s','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.','Мария Смирнова','Teacher',NULL,'Дизайнер и преподаватель','2026-12-01 18:44:17.000000',0,0)
+INSERT INTO `users` (`id`, `login`, `password_hash`, `name`, `role`, `avatar_url`, `bio`, `created_at`, `is_blocked`, `must_change_password`) VALUES (3,'maria_s','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','Мария Смирнова','Teacher',NULL,'Дизайнер и преподаватель','2026-12-01 18:44:17.000000',0,0)
 ON DUPLICATE KEY UPDATE
     `login` = VALUES(`login`),
     `password_hash` = VALUES(`password_hash`),
@@ -34,7 +34,7 @@ ON DUPLICATE KEY UPDATE
     `created_at` = VALUES(`created_at`),
     `is_blocked` = VALUES(`is_blocked`),
     `must_change_password` = VALUES(`must_change_password`);
-INSERT INTO `users` (`id`, `login`, `password_hash`, `name`, `role`, `avatar_url`, `bio`, `created_at`, `is_blocked`, `must_change_password`) VALUES (4,'student1','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.','Алексей Кузнецов','Student',NULL,NULL,'2026-12-01 18:44:17.000000',0,0)
+INSERT INTO `users` (`id`, `login`, `password_hash`, `name`, `role`, `avatar_url`, `bio`, `created_at`, `is_blocked`, `must_change_password`) VALUES (4,'student1','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','Алексей Кузнецов','Student',NULL,NULL,'2026-12-01 18:44:17.000000',0,0)
 ON DUPLICATE KEY UPDATE
     `login` = VALUES(`login`),
     `password_hash` = VALUES(`password_hash`),
