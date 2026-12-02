@@ -3,7 +3,6 @@ using Avalonia;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 using StudHub.App.Services;
 using StudHub.Domain.Models;
 
@@ -26,8 +25,6 @@ public partial class ProjectCardViewModel : ViewModelBase
         Gradient("#3B1F2A", "#DB61A2"),
         Gradient("#1C2F3A", "#39C5CF")
     };
-
-    private readonly Action<ProjectCardViewModel>? _toggleFavorite;
 
     private Bitmap? _coverBitmap;
     private bool _coverBitmapLoaded;
@@ -84,21 +81,6 @@ public partial class ProjectCardViewModel : ViewModelBase
 
     [ObservableProperty]
     private bool _isNew;
-
-    [ObservableProperty]
-    private bool _isFavorite;
-
-    public ProjectCardViewModel()
-    {
-        ToggleFavoriteCommand = new RelayCommand(() => _toggleFavorite?.Invoke(this));
-    }
-
-    public ProjectCardViewModel(Action<ProjectCardViewModel>? toggleFavorite) : this()
-    {
-        _toggleFavorite = toggleFavorite;
-    }
-
-    public IRelayCommand ToggleFavoriteCommand { get; }
 
     /// <summary>Обложка как картинка. null — показываем градиент.</summary>
     public Bitmap? CoverBitmap
@@ -182,10 +164,9 @@ public partial class ProjectCardViewModel : ViewModelBase
     /// <summary>Превращает доменную карточку в модель экрана.</summary>
     public static ProjectCardViewModel FromModel(
         ProjectCard card,
-        bool isNew,
-        Action<ProjectCardViewModel>? toggleFavorite = null)
+        bool isNew)
     {
-        return new ProjectCardViewModel(toggleFavorite)
+        return new ProjectCardViewModel
         {
             Id = card.Id,
             Title = card.Title,
