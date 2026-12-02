@@ -119,18 +119,6 @@
                                    Foreground="{DynamicResource GreenTextBrush}" />
                       </StackPanel>
                     </Border>
-
-                    <!-- Новое -->
-                    <Border Classes="badge blue"
-                            IsVisible="{Binding IsNew}"
-                            HorizontalAlignment="Right"
-                            VerticalAlignment="Top"
-                            Margin="10">
-                      <TextBlock Text="Новое"
-                                 FontSize="10"
-                                 FontWeight="SemiBold"
-                                 Foreground="#79C0FF" />
-                    </Border>
                   </Panel>
 
                   <!-- Текст -->
