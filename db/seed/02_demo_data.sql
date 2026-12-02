@@ -1,5 +1,5 @@
--- Демо-данные витрины StudHub: пользователи-авторы и проекты.
--- Выполнять ПОСЛЕ db/seed/01_admin.sql: проекты ссылаются на admin (id = 1).
+-- Демо-данные витрины StudHub: пользователи, теги, проекты, отзывы и комментарии.
+-- Выполнять ПОСЛЕ db/seed/01_admin.sql: проекты и отзывы ссылаются на admin (id = 1).
 --
 -- Скрипт идемпотентен: повторный запуск обновляет строки по id.
 -- Запуск:
@@ -11,6 +11,7 @@ SET NAMES utf8mb4;
 
 START TRANSACTION;
 
+-- Пользователи-авторы (админ создаётся в 01_admin.sql)
 INSERT INTO `users` (`id`, `login`, `password_hash`, `name`, `role`, `avatar_url`, `bio`, `created_at`, `is_blocked`, `must_change_password`) VALUES (2,'ivan_petrov','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.','Иван Петров','Teacher',NULL,'Преподаватель Python','2026-12-01 18:44:17.000000',0,0)
 ON DUPLICATE KEY UPDATE
     `login` = VALUES(`login`),
@@ -45,7 +46,118 @@ ON DUPLICATE KEY UPDATE
     `is_blocked` = VALUES(`is_blocked`),
     `must_change_password` = VALUES(`must_change_password`);
 
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (1,'HTML и CSS с нуля','html-css-basics','Создайте первую страницу и сверстайте её по макету.','Основы HTML-тегов, CSS-селекторов, блочной модели и Flexbox. Практика на реальном макете лендинга.',NULL,3,1,0,4.6,210,'2026-10-12 18:46:33.000000','2026-11-26 18:46:33.000000')
+-- Теги
+INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (1,'Python','python')
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`),
+    `slug` = VALUES(`slug`);
+INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (2,'JavaScript','javascript')
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`),
+    `slug` = VALUES(`slug`);
+INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (3,'TypeScript','typescript')
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`),
+    `slug` = VALUES(`slug`);
+INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (4,'React','react')
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`),
+    `slug` = VALUES(`slug`);
+INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (5,'Node.js','nodejs')
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`),
+    `slug` = VALUES(`slug`);
+INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (6,'HTML/CSS','html-css')
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`),
+    `slug` = VALUES(`slug`);
+INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (7,'Git','git')
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`),
+    `slug` = VALUES(`slug`);
+INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (8,'Docker','docker')
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`),
+    `slug` = VALUES(`slug`);
+INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (9,'Linux','linux')
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`),
+    `slug` = VALUES(`slug`);
+INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (10,'Базы данных','databases')
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`),
+    `slug` = VALUES(`slug`);
+INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (11,'SQL','sql')
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`),
+    `slug` = VALUES(`slug`);
+INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (12,'API','api')
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`),
+    `slug` = VALUES(`slug`);
+INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (13,'Машинное обучение','machine-learning')
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`),
+    `slug` = VALUES(`slug`);
+INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (14,'Data Science','data-science')
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`),
+    `slug` = VALUES(`slug`);
+INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (15,'Java','java')
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`),
+    `slug` = VALUES(`slug`);
+INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (16,'C#','csharp')
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`),
+    `slug` = VALUES(`slug`);
+INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (17,'Unity','unity')
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`),
+    `slug` = VALUES(`slug`);
+INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (18,'Android','android')
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`),
+    `slug` = VALUES(`slug`);
+INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (19,'iOS','ios')
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`),
+    `slug` = VALUES(`slug`);
+INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (20,'Сети','networking')
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`),
+    `slug` = VALUES(`slug`);
+INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (21,'Кибербезопасность','security')
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`),
+    `slug` = VALUES(`slug`);
+INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (22,'Дизайн','design')
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`),
+    `slug` = VALUES(`slug`);
+INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (23,'Figma','figma')
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`),
+    `slug` = VALUES(`slug`);
+INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (24,'Продукт','product')
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`),
+    `slug` = VALUES(`slug`);
+INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (25,'Управление проектами','management')
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`),
+    `slug` = VALUES(`slug`);
+INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (26,'Английский','english')
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`),
+    `slug` = VALUES(`slug`);
+INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (27,'Алгоритмы','algorithms')
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`),
+    `slug` = VALUES(`slug`);
+
+-- Проекты
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (1,'HTML и CSS с нуля','html-css-basics','Создайте первую страницу и сверстайте её по макету.','Основы HTML-тегов, CSS-селекторов, блочной модели и Flexbox. Практика на реальном макете лендинга.',NULL,3,1,0,4.2,2,'2026-10-12 18:46:33.000000','2026-11-26 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -59,7 +171,7 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (2,'Адаптивная верстка','responsive-layout','Научитесь верстать сайты под любые экраны.','Media-запросы, мобильный-first подход, Grid, контейнерные запросы и типичные ошибки адаптива.',NULL,3,1,0,4.4,98,'2026-10-14 18:46:33.000000','2026-11-27 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (2,'Адаптивная верстка','responsive-layout','Научитесь верстать сайты под любые экраны.','Media-запросы, мобильный-first подход, Grid, контейнерные запросы и типичные ошибки адаптива.',NULL,3,1,0,4,2,'2026-10-14 18:46:33.000000','2026-11-27 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -73,7 +185,7 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (3,'React для начинающих','react-for-beginners','Компоненты, хуки и состояние приложения.','JSX, props, state, useEffect, работа с формами и маршрутизация. В финале — SPA-приложение.',NULL,2,1,0,4.7,156,'2026-10-16 18:46:33.000000','2026-11-28 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (3,'React для начинающих','react-for-beginners','Компоненты, хуки и состояние приложения.','JSX, props, state, useEffect, работа с формами и маршрутизация. В финале — SPA-приложение.',NULL,2,1,0,3.8,2,'2026-10-16 18:46:33.000000','2026-11-28 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -87,7 +199,7 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (4,'Node.js и Express','nodejs-express','Создайте REST API на JavaScript.','Event loop, модули, middleware, роутинг, работа с БД и обработка ошибок в Express.',NULL,2,1,0,4.3,74,'2026-10-18 18:46:33.000000','2026-11-25 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (4,'Node.js и Express','nodejs-express','Создайте REST API на JavaScript.','Event loop, модули, middleware, роутинг, работа с БД и обработка ошибок в Express.',NULL,2,1,0,4.2,2,'2026-10-18 18:46:33.000000','2026-11-25 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -101,7 +213,7 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (5,'TypeScript на практике','typescript-in-practice','Типизация, которая реально помогает.','Типы, интерфейсы, дженерики, утилитарные типы и постепенный переход с JavaScript. Курс на модерации.',NULL,2,0,0,0,0,'2026-10-20 18:46:33.000000','2026-10-20 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (5,'TypeScript на практике','typescript-in-practice','Типизация, которая реально помогает.','Типы, интерфейсы, дженерики, утилитарные типы и постепенный переход с JavaScript. Курс на модерации.',NULL,2,0,0,4,2,'2026-10-20 18:46:33.000000','2026-10-20 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -115,7 +227,7 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (6,'Git и GitHub','git-github','Ветки, коммиты и командная работа.','Основы Git, merge и rebase, разрешение конфликтов, pull request и code review.',NULL,1,1,0,4.9,320,'2026-10-22 18:46:33.000000','2026-11-29 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (6,'Git и GitHub','git-github','Ветки, коммиты и командная работа.','Основы Git, merge и rebase, разрешение конфликтов, pull request и code review.',NULL,1,1,0,3.8,2,'2026-10-22 18:46:33.000000','2026-11-29 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -129,7 +241,7 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (7,'Docker для разработчиков','docker-for-developers','Контейнеры без боли.','Образы, контейнеры, Dockerfile, volumes, docker compose и деплой приложения.',NULL,2,1,0,4.5,63,'2026-10-24 18:46:33.000000','2026-11-24 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (7,'Docker для разработчиков','docker-for-developers','Контейнеры без боли.','Образы, контейнеры, Dockerfile, volumes, docker compose и деплой приложения.',NULL,2,1,0,4.2,2,'2026-10-24 18:46:33.000000','2026-11-24 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -143,7 +255,7 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (8,'Python для анализа данных','python-data-analysis','От таблиц Excel к настоящему анализу.','Загрузка данных, очистка, агрегация, визуализация и первые выводы на реальных датасетах. Курс снят с публикации.',NULL,2,1,1,4.2,51,'2026-10-26 18:46:33.000000','2026-11-19 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (8,'Python для анализа данных','python-data-analysis','От таблиц Excel к настоящему анализу.','Загрузка данных, очистка, агрегация, визуализация и первые выводы на реальных датасетах. Курс снят с публикации.',NULL,2,1,1,0,0,'2026-10-26 18:46:33.000000','2026-11-19 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -157,7 +269,7 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (9,'Pandas и NumPy','pandas-numpy','Главные библиотеки для работы с данными.','Series и DataFrame, индексация, группировки, join и векторизованные вычисления.',NULL,2,1,0,4.6,88,'2026-10-28 18:46:33.000000','2026-11-28 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (9,'Pandas и NumPy','pandas-numpy','Главные библиотеки для работы с данными.','Series и DataFrame, индексация, группировки, join и векторизованные вычисления.',NULL,2,1,0,3.8,2,'2026-10-28 18:46:33.000000','2026-11-28 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -171,7 +283,7 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (10,'Машинное обучение с нуля','machine-learning-basics','Регрессия, классификация и кластеризация.','Подготовка признаков, обучение моделей, метрики качества и переобучение. Практика на sklearn.',NULL,2,1,0,4.8,140,'2026-10-30 18:46:33.000000','2026-11-30 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (10,'Машинное обучение с нуля','machine-learning-basics','Регрессия, классификация и кластеризация.','Подготовка признаков, обучение моделей, метрики качества и переобучение. Практика на sklearn.',NULL,2,1,0,4.2,2,'2026-10-30 18:46:33.000000','2026-11-30 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -185,7 +297,7 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (11,'Django: веб-разработка','django-web-development','Полноценный сайт на Python.','Модели, ORM, представления, шаблоны, админка, формы и аутентификация.',NULL,3,1,0,4.4,67,'2026-11-01 18:46:33.000000','2026-11-26 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (11,'Django: веб-разработка','django-web-development','Полноценный сайт на Python.','Модели, ORM, представления, шаблоны, админка, формы и аутентификация.',NULL,3,1,0,4,2,'2026-11-01 18:46:33.000000','2026-11-26 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -199,7 +311,7 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (12,'FastAPI: API за час','fastapi-quickstart','Быстрый современный API на Python.','Pydantic-схемы, зависимости, асинхронность, документация и тестирование. Курс на модерации.',NULL,2,0,0,0,0,'2026-11-03 18:46:33.000000','2026-11-03 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (12,'FastAPI: API за час','fastapi-quickstart','Быстрый современный API на Python.','Pydantic-схемы, зависимости, асинхронность, документация и тестирование. Курс на модерации.',NULL,2,0,0,3.8,2,'2026-11-03 18:46:33.000000','2026-11-03 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -213,7 +325,7 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (13,'Java с нуля','java-basics','Синтаксис и ООП на практике.','Переменные, классы, наследование, коллекции, исключения и первые консольные приложения.',NULL,3,1,0,4.1,45,'2026-11-05 18:46:33.000000','2026-11-27 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (13,'Java с нуля','java-basics','Синтаксис и ООП на практике.','Переменные, классы, наследование, коллекции, исключения и первые консольные приложения.',NULL,3,1,0,4.2,2,'2026-11-05 18:46:33.000000','2026-11-27 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -227,7 +339,7 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (14,'Spring Boot','spring-boot','Бэкенд на Java для реальных проектов.','REST-контроллеры, JPA, валидация, безопасность и конфигурация приложения.',NULL,2,1,0,4.5,59,'2026-11-07 18:46:33.000000','2026-11-29 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (14,'Spring Boot','spring-boot','Бэкенд на Java для реальных проектов.','REST-контроллеры, JPA, валидация, безопасность и конфигурация приложения.',NULL,2,1,0,4,2,'2026-11-07 18:46:33.000000','2026-11-29 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -241,7 +353,7 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (15,'C# и .NET','csharp-dotnet','Разработка приложений на платформе .NET.','Типы, LINQ, async/await, ASP.NET Core и работа с базами данных.',NULL,3,1,0,4.3,38,'2026-11-09 18:46:33.000000','2026-11-25 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (15,'C# и .NET','csharp-dotnet','Разработка приложений на платформе .NET.','Типы, LINQ, async/await, ASP.NET Core и работа с базами данных.',NULL,3,1,0,3.8,2,'2026-11-09 18:46:33.000000','2026-11-25 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -255,7 +367,7 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (16,'Unity: игры с нуля','unity-game-dev','Создайте свою первую игру.','Сцены, префабы, физика, скрипты на C# и публикация проекта.',NULL,1,1,0,4.7,112,'2026-11-11 18:46:33.000000','2026-11-28 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (16,'Unity: игры с нуля','unity-game-dev','Создайте свою первую игру.','Сцены, префабы, физика, скрипты на C# и публикация проекта.',NULL,1,1,0,4.2,2,'2026-11-11 18:46:33.000000','2026-11-28 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -269,7 +381,7 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (17,'Android на Kotlin','android-kotlin','Мобильная разработка под Android.','Activity, Compose, навигация, работа с сетью и локальным хранилищем. Курс на модерации.',NULL,2,0,0,0,0,'2026-11-13 18:46:33.000000','2026-11-13 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (17,'Android на Kotlin','android-kotlin','Мобильная разработка под Android.','Activity, Compose, навигация, работа с сетью и локальным хранилищем. Курс на модерации.',NULL,2,0,0,4,2,'2026-11-13 18:46:33.000000','2026-11-13 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -283,7 +395,7 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (18,'iOS на Swift','ios-swift','Приложения для iPhone и iPad.','SwiftUI, навигация, работа с API, хранение данных и публикация в App Store.',NULL,3,1,0,4.2,29,'2026-11-15 18:46:33.000000','2026-11-26 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (18,'iOS на Swift','ios-swift','Приложения для iPhone и iPad.','SwiftUI, навигация, работа с API, хранение данных и публикация в App Store.',NULL,3,1,0,3.8,2,'2026-11-15 18:46:33.000000','2026-11-26 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -297,7 +409,7 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (19,'PostgreSQL: продвинутый SQL','postgresql-advanced','Индексы, планы и оптимизация запросов.','EXPLAIN, индексы, оконные функции, CTE, транзакции и уровни изоляции.',NULL,2,1,0,4.8,94,'2026-11-17 18:46:33.000000','2026-11-30 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (19,'PostgreSQL: продвинутый SQL','postgresql-advanced','Индексы, планы и оптимизация запросов.','EXPLAIN, индексы, оконные функции, CTE, транзакции и уровни изоляции.',NULL,2,1,0,4.2,2,'2026-11-17 18:46:33.000000','2026-11-30 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -311,7 +423,7 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (20,'MongoDB','mongodb-basics','Документная база данных на практике.','Коллекции, документы, запросы, агрегации и моделирование данных.',NULL,3,1,0,4,33,'2026-11-18 18:46:33.000000','2026-11-27 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (20,'MongoDB','mongodb-basics','Документная база данных на практике.','Коллекции, документы, запросы, агрегации и моделирование данных.',NULL,3,1,0,4,2,'2026-11-18 18:46:33.000000','2026-11-27 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -325,7 +437,7 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (21,'Redis','redis-caching','Кэширование и быстрые структуры данных.','Строки, списки, хеши, TTL, pub/sub и кэширование запросов.',NULL,2,1,0,4.4,27,'2026-11-19 18:46:33.000000','2026-11-29 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (21,'Redis','redis-caching','Кэширование и быстрые структуры данных.','Строки, списки, хеши, TTL, pub/sub и кэширование запросов.',NULL,2,1,0,3.8,2,'2026-11-19 18:46:33.000000','2026-11-29 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -339,7 +451,7 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (22,'Linux для начинающих','linux-basics','Терминал, файлы и процессы.','Команды, права доступа, пакеты, процессы, systemd и основы администрирования.',NULL,1,1,0,4.9,180,'2026-11-20 18:46:33.000000','2026-11-30 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (22,'Linux для начинающих','linux-basics','Терминал, файлы и процессы.','Команды, права доступа, пакеты, процессы, systemd и основы администрирования.',NULL,1,1,0,4.2,2,'2026-11-20 18:46:33.000000','2026-11-30 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -353,7 +465,7 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (23,'Сети и TCP/IP','networking-tcp-ip','Как данные путешествуют по сети.','Модель OSI, IP-адресация, DNS, TCP/UDP, маршрутизация и диагностика.',NULL,2,1,0,4.5,76,'2026-11-21 18:46:33.000000','2026-11-28 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (23,'Сети и TCP/IP','networking-tcp-ip','Как данные путешествуют по сети.','Модель OSI, IP-адресация, DNS, TCP/UDP, маршрутизация и диагностика.',NULL,2,1,0,4,2,'2026-11-21 18:46:33.000000','2026-11-28 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -367,7 +479,7 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (24,'Кибербезопасность','cybersecurity-basics','Базовые принципы защиты систем.','Уязвимости, аутентификация, шифрование, OWASP Top 10 и безопасная разработка. Курс на модерации.',NULL,3,0,0,0,0,'2026-11-22 18:46:33.000000','2026-11-22 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (24,'Кибербезопасность','cybersecurity-basics','Базовые принципы защиты систем.','Уязвимости, аутентификация, шифрование, OWASP Top 10 и безопасная разработка. Курс на модерации.',NULL,3,0,0,3.8,2,'2026-11-22 18:46:33.000000','2026-11-22 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -381,7 +493,7 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (25,'Figma: продвинутый уровень','figma-advanced','Компоненты, варианты и автолейаут.','Дизайн-система, переменные, интерактивные прототипы и передача макетов в разработку.',NULL,3,1,0,4.6,102,'2026-11-23 18:46:33.000000','2026-11-29 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (25,'Figma: продвинутый уровень','figma-advanced','Компоненты, варианты и автолейаут.','Дизайн-система, переменные, интерактивные прототипы и передача макетов в разработку.',NULL,3,1,0,4.2,2,'2026-11-23 18:46:33.000000','2026-11-29 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -395,7 +507,7 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (26,'UX/UI дизайн','ux-ui-design','От исследования до готового интерфейса.','Пользовательские сценарии, wireframes, визуальный стиль и тестирование гипотез. Курс снят с публикации.',NULL,3,1,1,4.3,64,'2026-11-24 18:46:33.000000','2026-11-25 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (26,'UX/UI дизайн','ux-ui-design','От исследования до готового интерфейса.','Пользовательские сценарии, wireframes, визуальный стиль и тестирование гипотез. Курс снят с публикации.',NULL,3,1,1,0,0,'2026-11-24 18:46:33.000000','2026-11-25 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -409,7 +521,7 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (27,'Продуктовая аналитика','product-analytics','Метрики, воронки и A/B-тесты.','Выбор метрик, дашборды, когортный анализ и корректная интерпретация экспериментов.',NULL,1,1,0,4.4,48,'2026-11-25 18:46:33.000000','2026-11-30 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (27,'Продуктовая аналитика','product-analytics','Метрики, воронки и A/B-тесты.','Выбор метрик, дашборды, когортный анализ и корректная интерпретация экспериментов.',NULL,1,1,0,3.8,2,'2026-11-25 18:46:33.000000','2026-11-30 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -423,7 +535,7 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (28,'Управление проектами','project-management','От идеи до релиза в срок.','Scrum, Kanban, планирование, риски и коммуникация с командой.',NULL,1,1,0,4.1,36,'2026-11-26 18:46:33.000000','2026-11-29 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (28,'Управление проектами','project-management','От идеи до релиза в срок.','Scrum, Kanban, планирование, риски и коммуникация с командой.',NULL,1,1,0,4.2,2,'2026-11-26 18:46:33.000000','2026-11-29 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -437,7 +549,7 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (29,'Технический английский','tech-english','Английский для разработчиков.','Документация, code review, письменная коммуникация и разговорные конструкции. Курс на модерации.',NULL,3,0,0,0,0,'2026-11-27 18:46:33.000000','2026-11-27 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (29,'Технический английский','tech-english','Английский для разработчиков.','Документация, code review, письменная коммуникация и разговорные конструкции. Курс на модерации.',NULL,3,0,0,4,2,'2026-11-27 18:46:33.000000','2026-11-27 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -451,7 +563,7 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (30,'Алгоритмы и структуры данных','algorithms-data-structures','Подготовка к собеседованиям.','Сложность O(n), массивы, связные списки, деревья, графы и динамическое программирование.',NULL,2,1,0,4.9,205,'2026-11-28 18:46:33.000000','2026-11-30 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (30,'Алгоритмы и структуры данных','algorithms-data-structures','Подготовка к собеседованиям.','Сложность O(n), массивы, связные списки, деревья, графы и динамическое программирование.',NULL,2,1,0,3.8,2,'2026-11-28 18:46:33.000000','2026-11-30 18:46:33.000000')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -465,4 +577,1085 @@ ON DUPLICATE KEY UPDATE
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
     `updated_at` = VALUES(`updated_at`);
+
+-- Связи проектов и тегов
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (8,1);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (9,1);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (10,1);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (11,1);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (12,1);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (3,2);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (4,2);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (5,2);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (5,3);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (3,4);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (4,5);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (1,6);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (2,6);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (6,7);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (7,8);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (7,9);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (22,9);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (11,10);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (19,10);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (20,10);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (21,10);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (19,11);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (12,12);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (14,12);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (10,13);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (8,14);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (9,14);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (27,14);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (13,15);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (14,15);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (15,16);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (16,16);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (16,17);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (17,18);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (18,19);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (23,20);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (24,21);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (1,22);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (25,22);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (26,22);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (25,23);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (27,24);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (28,25);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (29,26);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (30,27);
+
+-- Отзывы
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (1,1,2,4,5,3,4,5,'Подходит новичкам: сложные вещи разобраны простым языком.',0,'2026-11-29 13:00:00.000000','2026-11-29 15:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (2,1,4,4,5,3,4,5,'Полезный курс, но местами не хватает глубины.',0,'2026-11-29 16:00:00.000000','2026-11-29 18:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (3,2,4,5,3,4,5,3,'Практические задания интересные, хотя проверка занимает время.',0,'2026-11-29 20:00:00.000000','2026-11-29 22:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (4,2,1,5,3,4,5,3,'Курс помог систематизировать знания и закрыть пробелы.',0,'2026-11-29 23:00:00.000000','2026-11-30 01:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (5,3,1,3,4,5,3,4,'Понравились разборы реальных кейсов и обратная связь.',0,'2026-11-30 03:00:00.000000','2026-11-30 05:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (6,3,3,3,4,5,3,4,'Материал актуальный, примеры современные.',0,'2026-11-30 06:00:00.000000','2026-11-30 08:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (7,4,3,4,5,3,4,5,'Курс отлично структурирован, материал подаётся последовательно.',0,'2026-11-30 10:00:00.000000','2026-11-30 12:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (8,4,4,4,5,3,4,5,'Много практики, задания действительно помогают закрепить тему.',0,'2026-11-30 13:00:00.000000','2026-11-30 15:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (9,5,4,5,3,4,5,3,'Подходит новичкам: сложные вещи разобраны простым языком.',0,'2026-11-30 17:00:00.000000','2026-11-30 19:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (10,5,1,5,3,4,5,3,'Полезный курс, но местами не хватает глубины.',0,'2026-11-30 20:00:00.000000','2026-11-30 22:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (11,6,2,3,4,5,3,4,'Практические задания интересные, хотя проверка занимает время.',0,'2026-12-01 00:00:00.000000','2026-12-01 02:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (12,6,3,3,4,5,3,4,'Курс помог систематизировать знания и закрыть пробелы.',0,'2026-12-01 03:00:00.000000','2026-12-01 05:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (13,7,3,4,5,3,4,5,'Понравились разборы реальных кейсов и обратная связь.',0,'2026-12-01 07:00:00.000000','2026-12-01 09:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (14,7,4,4,5,3,4,5,'Материал актуальный, примеры современные.',0,'2026-12-01 10:00:00.000000','2026-12-01 12:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (15,9,1,3,4,5,3,4,'Подходит новичкам: сложные вещи разобраны простым языком.',0,'2026-11-29 09:00:00.000000','2026-11-29 11:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (16,9,3,3,4,5,3,4,'Полезный курс, но местами не хватает глубины.',0,'2026-11-29 12:00:00.000000','2026-11-29 14:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (17,10,3,4,5,3,4,5,'Практические задания интересные, хотя проверка занимает время.',0,'2026-11-29 16:00:00.000000','2026-11-29 18:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (18,10,4,4,5,3,4,5,'Курс помог систематизировать знания и закрыть пробелы.',0,'2026-11-29 19:00:00.000000','2026-11-29 21:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (19,11,4,5,3,4,5,3,'Понравились разборы реальных кейсов и обратная связь.',0,'2026-11-29 23:00:00.000000','2026-11-30 01:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (20,11,1,5,3,4,5,3,'Материал актуальный, примеры современные.',0,'2026-11-30 02:00:00.000000','2026-11-30 04:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (21,12,1,3,4,5,3,4,'Курс отлично структурирован, материал подаётся последовательно.',0,'2026-11-30 06:00:00.000000','2026-11-30 08:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (22,12,3,3,4,5,3,4,'Много практики, задания действительно помогают закрепить тему.',0,'2026-11-30 09:00:00.000000','2026-11-30 11:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (23,13,2,4,5,3,4,5,'Подходит новичкам: сложные вещи разобраны простым языком.',0,'2026-11-30 13:00:00.000000','2026-11-30 15:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (24,13,4,4,5,3,4,5,'Полезный курс, но местами не хватает глубины.',0,'2026-11-30 16:00:00.000000','2026-11-30 18:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (25,14,4,5,3,4,5,3,'Практические задания интересные, хотя проверка занимает время.',0,'2026-11-30 20:00:00.000000','2026-11-30 22:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (26,14,1,5,3,4,5,3,'Курс помог систематизировать знания и закрыть пробелы.',0,'2026-11-30 23:00:00.000000','2026-12-01 01:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (27,15,1,3,4,5,3,4,'Понравились разборы реальных кейсов и обратная связь.',0,'2026-12-01 03:00:00.000000','2026-12-01 05:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (28,15,2,3,4,5,3,4,'Материал актуальный, примеры современные.',0,'2026-12-01 06:00:00.000000','2026-12-01 08:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (29,16,3,4,5,3,4,5,'Курс отлично структурирован, материал подаётся последовательно.',0,'2026-12-01 10:00:00.000000','2026-12-01 12:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (30,16,4,4,5,3,4,5,'Много практики, задания действительно помогают закрепить тему.',0,'2026-12-01 13:00:00.000000','2026-12-01 15:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (31,17,4,5,3,4,5,3,'Подходит новичкам: сложные вещи разобраны простым языком.',0,'2026-12-01 17:00:00.000000','2026-12-01 19:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (32,17,1,5,3,4,5,3,'Полезный курс, но местами не хватает глубины.',0,'2026-11-29 08:00:00.000000','2026-11-29 10:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (33,18,1,3,4,5,3,4,'Практические задания интересные, хотя проверка занимает время.',0,'2026-11-29 12:00:00.000000','2026-11-29 14:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (34,18,2,3,4,5,3,4,'Курс помог систематизировать знания и закрыть пробелы.',0,'2026-11-29 15:00:00.000000','2026-11-29 17:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (35,19,3,4,5,3,4,5,'Понравились разборы реальных кейсов и обратная связь.',0,'2026-11-29 19:00:00.000000','2026-11-29 21:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (36,19,4,4,5,3,4,5,'Материал актуальный, примеры современные.',0,'2026-11-29 22:00:00.000000','2026-11-30 00:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (37,20,4,5,3,4,5,3,'Курс отлично структурирован, материал подаётся последовательно.',0,'2026-11-30 02:00:00.000000','2026-11-30 04:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (38,20,1,5,3,4,5,3,'Много практики, задания действительно помогают закрепить тему.',0,'2026-11-30 05:00:00.000000','2026-11-30 07:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (39,21,1,3,4,5,3,4,'Подходит новичкам: сложные вещи разобраны простым языком.',0,'2026-11-30 09:00:00.000000','2026-11-30 11:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (40,21,3,3,4,5,3,4,'Полезный курс, но местами не хватает глубины.',0,'2026-11-30 12:00:00.000000','2026-11-30 14:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (41,22,3,4,5,3,4,5,'Практические задания интересные, хотя проверка занимает время.',0,'2026-11-30 16:00:00.000000','2026-11-30 18:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (42,22,4,4,5,3,4,5,'Курс помог систематизировать знания и закрыть пробелы.',0,'2026-11-30 19:00:00.000000','2026-11-30 21:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (43,23,4,5,3,4,5,3,'Понравились разборы реальных кейсов и обратная связь.',0,'2026-11-30 23:00:00.000000','2026-12-01 01:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (44,23,1,5,3,4,5,3,'Материал актуальный, примеры современные.',0,'2026-12-01 02:00:00.000000','2026-12-01 04:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (45,24,1,3,4,5,3,4,'Курс отлично структурирован, материал подаётся последовательно.',0,'2026-12-01 06:00:00.000000','2026-12-01 08:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (46,24,2,3,4,5,3,4,'Много практики, задания действительно помогают закрепить тему.',0,'2026-12-01 09:00:00.000000','2026-12-01 11:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (47,25,2,4,5,3,4,5,'Подходит новичкам: сложные вещи разобраны простым языком.',0,'2026-12-01 13:00:00.000000','2026-12-01 15:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (48,25,4,4,5,3,4,5,'Полезный курс, но местами не хватает глубины.',0,'2026-12-01 16:00:00.000000','2026-12-01 18:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (49,27,2,3,4,5,3,4,'Понравились разборы реальных кейсов и обратная связь.',0,'2026-11-29 15:00:00.000000','2026-11-29 17:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (50,27,3,3,4,5,3,4,'Материал актуальный, примеры современные.',0,'2026-11-29 18:00:00.000000','2026-11-29 20:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (51,28,3,4,5,3,4,5,'Курс отлично структурирован, материал подаётся последовательно.',0,'2026-11-29 22:00:00.000000','2026-11-30 00:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (52,28,4,4,5,3,4,5,'Много практики, задания действительно помогают закрепить тему.',0,'2026-11-30 01:00:00.000000','2026-11-30 03:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (53,29,4,5,3,4,5,3,'Подходит новичкам: сложные вещи разобраны простым языком.',0,'2026-11-30 05:00:00.000000','2026-11-30 07:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (54,29,1,5,3,4,5,3,'Полезный курс, но местами не хватает глубины.',0,'2026-11-30 08:00:00.000000','2026-11-30 10:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (55,30,1,3,4,5,3,4,'Практические задания интересные, хотя проверка занимает время.',0,'2026-11-30 12:00:00.000000','2026-11-30 14:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (56,30,3,3,4,5,3,4,'Курс помог систематизировать знания и закрыть пробелы.',0,'2026-11-30 15:00:00.000000','2026-11-30 17:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+
+-- Комментарии
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (1,1,2,'Отличный материал, особенно понравилась практика.',0,'2026-11-29 15:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (2,1,4,'Подскажите, подойдёт ли курс новичку без опыта?',0,'2026-11-30 02:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (3,2,4,'Прошёл курс за неделю, очень доволен.',0,'2026-11-29 20:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (4,3,1,'Структура курса логичная, всё понятно.',0,'2026-11-30 01:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (5,3,3,'Спасибо за подробные объяснения!',0,'2026-11-30 12:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (6,4,3,'Полезно, уже применил знания на работе.',0,'2026-11-30 06:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (7,5,4,'Спасибо за курс, было полезно!',0,'2026-11-30 11:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (8,5,1,'А будет продолжение по этой теме?',0,'2026-11-30 22:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (9,6,2,'Отличный материал, особенно понравилась практика.',0,'2026-11-30 16:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (10,7,3,'Прошёл курс за неделю, очень доволен.',0,'2026-11-30 21:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (11,7,4,'Хотелось бы больше примеров из реальных проектов.',0,'2026-12-01 08:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (12,9,1,'Полезно, уже применил знания на работе.',0,'2026-12-01 07:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (13,9,3,'Курс супер, рекомендую всем коллегам.',0,'2026-12-01 18:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (14,10,3,'Спасибо за курс, было полезно!',0,'2026-12-01 12:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (15,11,4,'Отличный материал, особенно понравилась практика.',0,'2026-12-01 17:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (16,11,1,'Подскажите, подойдёт ли курс новичку без опыта?',0,'2026-11-29 16:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (17,12,1,'Прошёл курс за неделю, очень доволен.',0,'2026-11-29 10:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (18,13,2,'Структура курса логичная, всё понятно.',0,'2026-11-29 15:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (19,13,4,'Спасибо за подробные объяснения!',0,'2026-11-30 02:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (20,14,4,'Полезно, уже применил знания на работе.',0,'2026-11-29 20:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (21,15,1,'Спасибо за курс, было полезно!',0,'2026-11-30 01:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (22,15,2,'А будет продолжение по этой теме?',0,'2026-11-30 12:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (23,16,3,'Отличный материал, особенно понравилась практика.',0,'2026-11-30 06:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (24,17,4,'Прошёл курс за неделю, очень доволен.',0,'2026-11-30 11:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (25,17,1,'Хотелось бы больше примеров из реальных проектов.',0,'2026-11-30 22:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (26,18,1,'Структура курса логичная, всё понятно.',0,'2026-11-30 16:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (27,19,3,'Полезно, уже применил знания на работе.',0,'2026-11-30 21:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (28,19,4,'Курс супер, рекомендую всем коллегам.',0,'2026-12-01 08:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (29,20,4,'Спасибо за курс, было полезно!',0,'2026-12-01 02:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (30,21,1,'Отличный материал, особенно понравилась практика.',0,'2026-12-01 07:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (31,21,3,'Подскажите, подойдёт ли курс новичку без опыта?',0,'2026-12-01 18:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (32,22,3,'Прошёл курс за неделю, очень доволен.',0,'2026-12-01 12:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (33,23,4,'Структура курса логичная, всё понятно.',0,'2026-12-01 17:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (34,23,1,'Спасибо за подробные объяснения!',0,'2026-11-29 16:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (35,24,1,'Полезно, уже применил знания на работе.',0,'2026-11-29 10:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (36,25,2,'Спасибо за курс, было полезно!',0,'2026-11-29 15:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (37,25,4,'А будет продолжение по этой теме?',0,'2026-11-30 02:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (38,27,2,'Прошёл курс за неделю, очень доволен.',0,'2026-11-30 01:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (39,27,3,'Хотелось бы больше примеров из реальных проектов.',0,'2026-11-30 12:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (40,28,3,'Структура курса логичная, всё понятно.',0,'2026-11-30 06:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (41,29,4,'Полезно, уже применил знания на работе.',0,'2026-11-30 11:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (42,29,1,'Курс супер, рекомендую всем коллегам.',0,'2026-11-30 22:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+INSERT INTO `comments` (`id`, `project_id`, `author_id`, `text`, `is_hidden`, `created_at`) VALUES (43,30,1,'Спасибо за курс, было полезно!',0,'2026-11-30 16:00:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`);
+
 COMMIT;
