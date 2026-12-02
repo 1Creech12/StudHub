@@ -11,8 +11,8 @@ MySQL 8.0 в Docker. Схема создаётся **миграциями EF Cor
 powershell -ExecutionPolicy Bypass -File db\scripts\setup.ps1
 ```
 
-Скрипт поднимает контейнер, ждёт готовности MySQL, применяет миграции и создаёт первого админа.
-Повторный запуск безопасен.
+Скрипт поднимает контейнер, ждёт готовности MySQL, применяет миграции, создаёт первого админа
+и загружает демо-данные, если витрина пустая. Повторный запуск безопасен.
 
 > Если установлен PowerShell 7, команду можно сократить до `pwsh db/scripts/setup.ps1`.
 > В обычном Windows PowerShell 5.1 используйте вариант с `-ExecutionPolicy Bypass`.
@@ -65,6 +65,33 @@ docker exec -i studhub-mysql mysql -ustudhub -pstudhub studhub < db/seed/01_admi
 
 Логин `admin`, пароль `admin12345`. После первого входа пароль нужно сменить.
 
+## Демо-данные
+
+`setup.ps1` загружает `db/seed/02_demo_data.sql` автоматически, но только если витрина пустая:
+в базе есть один пользователь (`admin` с id = 1) и нет проектов. На существующей базе с данными
+шаг пропускается, чтобы не перезаписать записи с теми же id.
+
+Сид добавляет 30 проектов, 27 тегов, 45 связей, 56 отзывов и 43 комментария, а также демо-пользователей:
+
+| Логин | Пароль | Роль |
+|---|---|---|
+| `ivan_petrov` | `password` | Teacher |
+| `maria_s` | `password` | Teacher |
+| `student1` | `password` | Student |
+
+Применить вручную (например, к уже существующей базе):
+
+```bash
+# Windows
+Get-Content db/seed/02_demo_data.sql | docker exec -i studhub-mysql mysql -ustudhub -pstudhub studhub
+
+# Linux / macOS
+docker exec -i studhub-mysql mysql -ustudhub -pstudhub studhub < db/seed/02_demo_data.sql
+```
+
+Скрипт идемпотентен, но использует фиксированные id (`users` 2–4, `projects` 1–30)
+и `ON DUPLICATE KEY UPDATE`, поэтому повторный запуск обновит эти строки.
+
 ## Резервная копия
 
 ```powershell
@@ -86,7 +113,8 @@ powershell -ExecutionPolicy Bypass -File db\scripts\restore.ps1 -File db\backups
 | `docker-compose.yml` | MySQL 8.0, healthcheck, volume |
 | `schema.sql` | DDL, сгенерированный из миграций — для чтения и показа преподавателю |
 | `seed/01_admin.sql` | первый администратор |
-| `scripts/setup.ps1` | всё сразу: контейнер + миграции + сид |
+| `seed/02_demo_data.sql` | демо-витрина: пользователи, проекты, теги, отзывы, комментарии |
+| `scripts/setup.ps1` | всё сразу: контейнер + миграции + сиды |
 | `scripts/backup.ps1` | дамп `mysqldump` в `backups/` |
 | `scripts/restore.ps1` | восстановление из дампа |
 | `sqlserver/schema.sql` | та же схема на T-SQL для SQL Server — только ради ER-диаграммы в SSMS |
