@@ -232,6 +232,20 @@
                 HorizontalAlignment="Center"
                 Margin="0,2,0,6" />
 
+        <!-- Ошибка загрузки -->
+        <Border IsVisible="{Binding Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                Background="#2B1618"
+                BorderBrush="#F85149"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="16,12"
+                Margin="0,4,0,0">
+          <TextBlock Text="{Binding Error}"
+                     FontSize="12.5"
+                     Foreground="#F85149"
+                     TextWrapping="Wrap" />
+        </Border>
+
         <!-- Пусто -->
         <Border IsVisible="{Binding IsEmpty}"
                 Background="{DynamicResource PanelBrush}"

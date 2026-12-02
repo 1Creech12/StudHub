@@ -223,10 +223,6 @@
         </StackPanel>
 
         <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
-          <TextBlock Text="Сохранено 12:42"
-                     IsVisible="{Binding IsWorkspaceVisible}"
-                     FontSize="11"
-                     Foreground="{DynamicResource DimBrush}" />
           <TextBlock Text="Поиск"
                      IsVisible="{Binding IsWorkspaceVisible}"
                      FontSize="11"

@@ -50,15 +50,4 @@ public sealed class UserProfileViewModel : ViewModelBase
     public bool HasAvatar => AvatarBitmap is not null;
 
     public bool HasGroup => !string.IsNullOrWhiteSpace(GroupName);
-
-    /// <summary>Профиль для показа интерфейса, пока нет подключения к базе.</summary>
-    public static UserProfileViewModel CreateDemo() => new(
-        new User
-        {
-            Id = 0,
-            Login = "demo",
-            Name = "Иван Иванов",
-            Role = UserRole.Student
-        },
-        "РПО 27/2");
 }

@@ -28,7 +28,7 @@ public partial class MainWindowViewModel : ViewModelBase
     private UserProfileViewModel? _currentUser;
 
     [ObservableProperty]
-    private bool _isShowcaseActive = true;
+    private bool _isShowcaseActive;
 
     [ObservableProperty]
     private bool _isMyProjectsActive;
@@ -38,20 +38,16 @@ public partial class MainWindowViewModel : ViewModelBase
         _database = database;
         _session = session;
 
-        Showcase = new ShowcaseViewModel(database, Favorites);
+        Showcase = new ShowcaseViewModel(database);
         MyProjects = new MyProjectsViewModel(ShowShowcase);
         Login = new LoginViewModel(this);
-        CurrentPage = Showcase;
 
         Favorites.CollectionChanged += (_, _) => OnPropertyChanged(nameof(HasFavorites));
 
         AppVersion = ReadVersion();
 
-        // Пока база не подключена, сайдбар показывает демо-профиль,
-        // чтобы интерфейс был собран целиком. Вход заменит его настоящим.
-        CurrentUser = UserProfileViewModel.CreateDemo();
-
-        _ = Showcase.InitializeAsync();
+        // При запуске всегда показываем вход.
+        CurrentPage = Login;
     }
 
     public ShowcaseViewModel Showcase { get; }
@@ -126,9 +122,11 @@ public partial class MainWindowViewModel : ViewModelBase
             _session.SignIn(result.Value);
             _user = result.Value;
             CurrentUser = new UserProfileViewModel(result.Value);
-            CurrentPage = Showcase;
             IsShowcaseActive = true;
             IsMyProjectsActive = false;
+            CurrentPage = Showcase;
+
+            await Showcase.InitializeAsync();
         }
 
         return result;
@@ -159,9 +157,9 @@ public partial class MainWindowViewModel : ViewModelBase
         _session.SignOut();
         _user = null;
         CurrentUser = null;
-        IsShowcaseActive = true;
+        IsShowcaseActive = false;
         IsMyProjectsActive = false;
-        CurrentPage = Showcase;
+        CurrentPage = Login;
     }
 
     private static string ReadVersion()

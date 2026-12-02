@@ -12,24 +12,16 @@ namespace StudHub.App.ViewModels;
 /// <summary>
 /// Витрина: поле поиска (текст уходит в <see cref="ProjectService"/>),
 /// фильтр по тегу, четыре сортировки (ФТ-6 – ФТ-8) и постраничная
-/// загрузка кнопкой «Показать ещё».
-/// Данные берёт из <see cref="ProjectService"/>, а пока база недоступна
-/// показывает демо-набор, чтобы экран не пустовал.
+/// загрузка кнопкой «Показать ещё». Все данные берутся из базы.
 /// </summary>
 public partial class ShowcaseViewModel : ViewModelBase
 {
-    private const int DemoPageSize = 6;
     private static readonly TimeSpan NewPeriod = TimeSpan.FromDays(14);
 
-    private readonly DatabaseService? _database;
-    private readonly ObservableCollection<ProjectCardViewModel> _favorites;
-    private readonly IReadOnlyList<DemoProject> _demoProjects;
-    private readonly List<ProjectCardViewModel> _demoFavorites = new();
+    private readonly DatabaseService _database;
 
     private int _page = 1;
     private int _totalCount;
-    private int _demoVisibleCount = DemoPageSize;
-    private bool _favoritesSeeded;
 
     [ObservableProperty]
     private string _searchText = string.Empty;
@@ -47,27 +39,14 @@ public partial class ShowcaseViewModel : ViewModelBase
     private bool _hasMore;
 
     [ObservableProperty]
-    private bool _isDemo;
-
-    [ObservableProperty]
     private string? _error;
 
-    public ShowcaseViewModel()
-        : this(null, null)
-    {
-    }
-
-    public ShowcaseViewModel(
-        DatabaseService? database,
-        ObservableCollection<ProjectCardViewModel>? favorites)
+    public ShowcaseViewModel(DatabaseService database)
     {
         _database = database;
-        _favorites = favorites ?? new ObservableCollection<ProjectCardViewModel>();
-        _demoProjects = DemoProjects.Create();
         _selectedSort = SortOptions[0];
 
-        BuildTags(_demoProjects.SelectMany(p => p.Card.Tags));
-        LoadDemo();
+        BuildTags(Array.Empty<string>());
     }
 
     public ObservableCollection<ProjectCardViewModel> Projects { get; } = new();
@@ -88,32 +67,22 @@ public partial class ShowcaseViewModel : ViewModelBase
 
     public string FoundText => $"Найдено {_totalCount}";
 
-    public string Subtitle => IsDemo
-        ? "Демонстрационные данные — база недоступна"
-        : $"{_totalCount} {ProjectWord(_totalCount)} от студентов и преподавателей";
+    public string Subtitle => $"{_totalCount} {ProjectWord(_totalCount)} от студентов и преподавателей";
 
-    /// <summary>Первый экран витрины. Ошибка не роняет приложение.</summary>
+    /// <summary>Загружает витрину после входа. Ошибка не роняет приложение.</summary>
     public async Task InitializeAsync()
     {
-        if (_database is null)
-        {
-            return;
-        }
-
         try
         {
             IsLoading = true;
+            Error = null;
 
             var result = await FetchPageAsync(1);
             var tags = await FetchTagsAsync();
 
-            IsDemo = false;
             _page = 1;
             _totalCount = result.Total;
             HasMore = result.HasMore;
-
-            // Демо-избранное не должно переезжать в настоящую витрину.
-            RemoveDemoFavorites();
 
             SelectedTag = null;
             BuildTags(tags);
@@ -121,8 +90,7 @@ public partial class ShowcaseViewModel : ViewModelBase
         }
         catch
         {
-            IsDemo = true;
-            LoadDemo();
+            ShowLoadError("База данных недоступна — не удалось загрузить проекты.");
         }
         finally
         {
@@ -134,15 +102,10 @@ public partial class ShowcaseViewModel : ViewModelBase
     /// <summary>Первая страница после смены поиска, тега или сортировки.</summary>
     public async Task ReloadAsync()
     {
-        if (IsDemo || _database is null)
-        {
-            ApplyDemoFilter(resetPaging: true);
-            return;
-        }
-
         try
         {
             IsLoading = true;
+            Error = null;
 
             var result = await FetchPageAsync(1);
 
@@ -153,9 +116,7 @@ public partial class ShowcaseViewModel : ViewModelBase
         }
         catch
         {
-            Error = "База данных недоступна — показаны демонстрационные данные.";
-            IsDemo = true;
-            LoadDemo();
+            ShowLoadError("База данных недоступна — не удалось загрузить проекты.");
         }
         finally
         {
@@ -173,16 +134,10 @@ public partial class ShowcaseViewModel : ViewModelBase
             return;
         }
 
-        if (IsDemo)
-        {
-            _demoVisibleCount += DemoPageSize;
-            ApplyDemoFilter();
-            return;
-        }
-
         try
         {
             IsLoading = true;
+            Error = null;
 
             var result = await FetchPageAsync(_page + 1);
 
@@ -206,7 +161,7 @@ public partial class ShowcaseViewModel : ViewModelBase
     private async Task<(IReadOnlyList<ProjectCardViewModel> Items, int Total, bool HasMore)>
         FetchPageAsync(int pageNumber)
     {
-        await using var context = _database!.CreateContext();
+        await using var context = _database.CreateContext();
         var service = new ProjectService(context);
 
         var page = await service.GetPageAsync(new ProjectQuery
@@ -225,7 +180,7 @@ public partial class ShowcaseViewModel : ViewModelBase
 
     private async Task<IReadOnlyList<string>> FetchTagsAsync()
     {
-        await using var context = _database!.CreateContext();
+        await using var context = _database.CreateContext();
         var service = new ProjectService(context);
 
         return await service.GetTagsAsync();
@@ -263,88 +218,14 @@ public partial class ShowcaseViewModel : ViewModelBase
         return ProjectCardViewModel.FromModel(card, isNew);
     }
 
-    private void LoadDemo()
+    /// <summary>Очищает сетку и показывает сообщение, если база недоступна.</summary>
+    private void ShowLoadError(string message)
     {
-        IsDemo = true;
-        ApplyDemoFilter(resetPaging: true);
-        SeedFavorites();
-    }
-
-    private void ApplyDemoFilter(bool resetPaging = false)
-    {
-        if (resetPaging)
-        {
-            _demoVisibleCount = DemoPageSize;
-        }
-
-        IEnumerable<DemoProject> query = _demoProjects;
-
-        // Поиск в демо-режиме намеренно не реализован: его делает ProjectService.
-        if (!string.IsNullOrWhiteSpace(SelectedTag))
-        {
-            query = query.Where(project =>
-                project.Card.Tags.Contains(SelectedTag, StringComparer.OrdinalIgnoreCase));
-        }
-
-        query = SelectedSort.Value switch
-        {
-            SortMode.RatingHigh => query
-                .OrderByDescending(project => project.Card.Rating)
-                .ThenByDescending(project => project.Card.Id),
-
-            SortMode.RatingLow => query
-                .OrderBy(project => project.Card.Rating)
-                .ThenByDescending(project => project.Card.Id),
-
-            SortMode.ReviewsHigh => query
-                .OrderByDescending(project => project.Card.ReviewsCount)
-                .ThenByDescending(project => project.Card.Id),
-
-            _ => query
-                .OrderByDescending(project => project.Card.Id)
-        };
-
-        var filtered = query.ToList();
-
+        Error = message;
         Projects.Clear();
-
-        foreach (var demo in filtered.Take(_demoVisibleCount))
-        {
-            Projects.Add(ProjectCardViewModel.FromModel(demo.Card, demo.IsNew));
-        }
-
-        _totalCount = filtered.Count;
-        HasMore = _demoVisibleCount < filtered.Count;
+        _totalCount = 0;
+        HasMore = false;
         RefreshState();
-    }
-
-    /// <summary>Первый запуск без базы: два избранных, чтобы сайдбар был собран.</summary>
-    private void SeedFavorites()
-    {
-        if (_favoritesSeeded)
-        {
-            return;
-        }
-
-        _favoritesSeeded = true;
-
-        foreach (var demo in _demoProjects.Take(2))
-        {
-            var card = ProjectCardViewModel.FromModel(demo.Card, demo.IsNew);
-            _favorites.Add(card);
-            _demoFavorites.Add(card);
-        }
-    }
-
-    private void RemoveDemoFavorites()
-    {
-        foreach (var favorite in _demoFavorites)
-        {
-            _favorites.Remove(favorite);
-        }
-
-        _demoFavorites.Clear();
-        _favoritesSeeded = false;
     }
 
     private void ReplaceProjects(IEnumerable<ProjectCardViewModel> cards)
