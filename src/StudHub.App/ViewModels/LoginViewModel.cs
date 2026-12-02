@@ -23,11 +23,24 @@ public partial class LoginViewModel : ViewModelBase
     private string? _error;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PasswordChar))]
+    private bool _isPasswordVisible;
+
+    [ObservableProperty]
     private bool _isBusy;
+
+    /// <summary>Символ маски; пустой символ показывает пароль открытым.</summary>
+    public char PasswordChar => IsPasswordVisible ? '\0' : '●';
 
     public LoginViewModel(MainWindowViewModel shell)
     {
         _shell = shell;
+    }
+
+    [RelayCommand]
+    private void TogglePasswordVisibility()
+    {
+        IsPasswordVisible = !IsPasswordVisible;
     }
 
     [RelayCommand]
