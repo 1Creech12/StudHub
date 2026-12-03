@@ -4,7 +4,7 @@ using StudHub.Domain.Models;
 namespace StudHub.Data.Services;
 
 /// <summary>
-/// Отзывы, полученные на проекты пользователя — вкладка «Отзывы»
+/// Отзывы, написанные пользователем, — вкладка «Отзывы»
 /// на экране «Мои проекты».
 /// </summary>
 public class ReviewService
@@ -17,22 +17,22 @@ public class ReviewService
     }
 
     /// <summary>
-    /// Отзывы на проекты автора: только опубликованные и только по неудалённым
-    /// проектам, сначала новые.
+    /// Отзывы пользователя на другие проекты: только опубликованные и только
+    /// по неудалённым проектам, сначала новые.
     /// </summary>
-    public async Task<IReadOnlyList<ReviewListItem>> GetForAuthorProjectsAsync(
-        int authorId,
+    public async Task<IReadOnlyList<ReviewListItem>> GetByUserAsync(
+        int userId,
         CancellationToken cancellationToken = default)
     {
         var rows = await _db.Reviews
             .AsNoTracking()
-            .Where(r => r.Project.AuthorId == authorId &&
+            .Where(r => r.AuthorId == userId &&
+                        r.Project.AuthorId != userId &&
                         !r.Project.IsDeleted &&
                         !r.IsHidden)
             .OrderByDescending(r => r.CreatedAt)
             .ThenByDescending(r => r.Id)
             .Include(r => r.Project)
-            .Include(r => r.Author)
             .ToListAsync(cancellationToken);
 
         return rows
@@ -41,9 +41,6 @@ public class ReviewService
                 Id = r.Id,
                 ProjectId = r.ProjectId,
                 ProjectTitle = r.Project.Title,
-                AuthorName = string.IsNullOrWhiteSpace(r.Author.Name)
-                    ? r.Author.Login
-                    : r.Author.Name,
                 OverallScore = r.OverallScore,
                 Text = r.Text,
                 CreatedAt = r.CreatedAt
