@@ -31,10 +31,36 @@
 
         <!-- Поиск и сортировка -->
         <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="10">
-          <TextBox Width="420"
-                   Height="34"
-                   Text="{Binding SearchText}"
-                   PlaceholderText="Поиск по названию и описанию" />
+          <Grid Grid.Column="0" Width="420">
+            <TextBox x:Name="SearchBox"
+                     Height="34"
+                     Text="{Binding SearchText}"
+                     PlaceholderText="Поиск по названию, описанию или тегу" />
+
+            <Popup IsOpen="{Binding HasTagSuggestions, Mode=TwoWay}"
+                   PlacementTarget="{Binding #SearchBox}"
+                   Placement="Bottom"
+                   HorizontalOffset="0"
+                   VerticalOffset="4"
+                   IsLightDismissEnabled="True">
+              <Border Background="{DynamicResource PanelBrush}"
+                      BorderBrush="{DynamicResource StrokeBrush}"
+                      BorderThickness="1"
+                      CornerRadius="6"
+                      Padding="4"
+                      Width="420">
+                <ItemsControl ItemsSource="{Binding TagSuggestions}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:TagChip">
+                      <Button Classes="fav"
+                              Content="{Binding Name}"
+                              Command="{Binding SelectCommand}" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </Border>
+            </Popup>
+          </Grid>
 
           <ComboBox Grid.Column="1"
                     Width="230"

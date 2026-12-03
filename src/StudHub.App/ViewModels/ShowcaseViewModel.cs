@@ -18,10 +18,22 @@ public partial class ShowcaseViewModel : ViewModelBase
 {
     private static readonly TimeSpan NewPeriod = TimeSpan.FromDays(14);
 
+    /// <summary>
+    /// Постоянный набор фильтров витрины. Показываются всегда, даже если
+    /// проектов с таким тегом нет или база недоступна.
+    /// </summary>
+    private static readonly string[] FilterTags =
+    {
+        "РПО", "КГиД", "ЭпК", "Мобильное", "Веб", "Десктоп"
+    };
+
     private readonly DatabaseService _database;
 
     private int _page = 1;
     private int _totalCount;
+
+    private IReadOnlyList<string> _allTags = Array.Empty<string>();
+    private bool _suppressSearchReload;
 
     [ObservableProperty]
     private string _searchText = string.Empty;
@@ -41,17 +53,23 @@ public partial class ShowcaseViewModel : ViewModelBase
     [ObservableProperty]
     private string? _error;
 
+    [ObservableProperty]
+    private bool _hasTagSuggestions;
+
     public ShowcaseViewModel(DatabaseService database)
     {
         _database = database;
         _selectedSort = SortOptions[0];
 
-        BuildTags(Array.Empty<string>());
+        BuildTags();
     }
 
     public ObservableCollection<ProjectCardViewModel> Projects { get; } = new();
 
     public ObservableCollection<TagChip> Tags { get; } = new();
+
+    /// <summary>Подсказки тегов в поле поиска. Список меняется по мере ввода.</summary>
+    public ObservableCollection<TagChip> TagSuggestions { get; } = new();
 
     public IReadOnlyList<SortOption> SortOptions { get; } = new[]
     {
@@ -78,14 +96,15 @@ public partial class ShowcaseViewModel : ViewModelBase
             Error = null;
 
             var result = await FetchPageAsync(1);
-            var tags = await FetchTagsAsync();
+            _allTags = await FetchTagsAsync();
 
             _page = 1;
             _totalCount = result.Total;
             HasMore = result.HasMore;
 
             SelectedTag = null;
-            BuildTags(tags);
+            BuildTags();
+            HideTagSuggestions();
             ReplaceProjects(result.Items);
         }
         catch
@@ -250,14 +269,12 @@ public partial class ShowcaseViewModel : ViewModelBase
         RefreshState();
     }
 
-    private void BuildTags(IEnumerable<string> names)
+    private void BuildTags()
     {
         Tags.Clear();
         Tags.Add(new TagChip("Все", SelectTag) { IsSelected = true });
 
-        foreach (var name in names
-                     .Distinct(StringComparer.OrdinalIgnoreCase)
-                     .OrderBy(value => value))
+        foreach (var name in FilterTags)
         {
             Tags.Add(new TagChip(name, SelectTag));
         }
@@ -271,7 +288,55 @@ public partial class ShowcaseViewModel : ViewModelBase
         }
 
         SelectedTag = chip.Name == "Все" ? null : chip.Name;
+        HideTagSuggestions();
         _ = ReloadAsync();
+    }
+
+    private void UpdateTagSuggestions(string value)
+    {
+        TagSuggestions.Clear();
+
+        var query = value.Trim();
+        if (query.Length == 0)
+        {
+            HasTagSuggestions = false;
+            return;
+        }
+
+        foreach (var name in _allTags
+                     .Where(tag => tag.Contains(query, StringComparison.OrdinalIgnoreCase))
+                     .OrderBy(tag => tag.StartsWith(query, StringComparison.OrdinalIgnoreCase) ? 0 : 1)
+                     .ThenBy(tag => tag)
+                     .Take(6))
+        {
+            TagSuggestions.Add(new TagChip(name, ApplySuggestion));
+        }
+
+        HasTagSuggestions = TagSuggestions.Count > 0;
+    }
+
+    private void ApplySuggestion(TagChip chip)
+    {
+        // Подсказка заменяет фильтр по чипу: в поле остаётся один тег.
+        foreach (var tag in Tags)
+        {
+            tag.IsSelected = tag.Name == "Все";
+        }
+
+        SelectedTag = null;
+
+        _suppressSearchReload = true;
+        SearchText = chip.Name;
+        _suppressSearchReload = false;
+
+        HideTagSuggestions();
+        _ = ReloadAsync();
+    }
+
+    private void HideTagSuggestions()
+    {
+        TagSuggestions.Clear();
+        HasTagSuggestions = false;
     }
 
     private void RefreshState()
@@ -301,7 +366,16 @@ public partial class ShowcaseViewModel : ViewModelBase
         };
     }
 
-    partial void OnSearchTextChanged(string value) => _ = ReloadAsync();
+    partial void OnSearchTextChanged(string value)
+    {
+        if (_suppressSearchReload)
+        {
+            return;
+        }
+
+        UpdateTagSuggestions(value);
+        _ = ReloadAsync();
+    }
 
     partial void OnSelectedSortChanged(SortOption value) => _ = ReloadAsync();
 }

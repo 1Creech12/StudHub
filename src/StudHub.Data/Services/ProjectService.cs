@@ -30,13 +30,14 @@ public class ProjectService
             .AsNoTracking()
             .Where(p => !p.IsDeleted);
 
-        // 2. Поиск по названию и краткому описанию.
+        // 2. Поиск по названию, краткому описанию и тегам.
         if (!string.IsNullOrWhiteSpace(query.SearchText))
         {
             var text = query.SearchText.Trim();
             projects = projects.Where(p =>
                 p.Title.Contains(text) ||
-                p.ShortDescription.Contains(text));
+                p.ShortDescription.Contains(text) ||
+                p.ProjectTags.Any(pt => pt.Tag.Name.Contains(text)));
         }
 
         // 3. Фильтр по тегу. Пусто или null — значит «Все».
