@@ -22,7 +22,6 @@ public sealed class ReviewRowViewModel
         Id = review.Id;
         ProjectId = review.ProjectId;
         ProjectTitle = review.ProjectTitle;
-        AuthorName = review.AuthorName;
         Text = review.Text;
         OverallScore = review.OverallScore;
         CreatedAt = review.CreatedAt;
@@ -33,8 +32,6 @@ public sealed class ReviewRowViewModel
     public int ProjectId { get; }
 
     public string ProjectTitle { get; }
-
-    public string AuthorName { get; }
 
     public string Text { get; }
 
@@ -61,12 +58,12 @@ public sealed class ReviewRowViewModel
         }
     }
 
-    /// <summary>Подпись под названием проекта: автор и дата.</summary>
-    public string AuthorLine => $"{AuthorName} · {CreatedDateText}";
+    /// <summary>Подпись под названием проекта: свой отзыв и дата.</summary>
+    public string AuthorLine => $"Ваш отзыв · {CreatedDateText}";
 
-    /// <summary>Кружок с буквой автора отзыва.</summary>
-    public string AuthorInitial =>
-        string.IsNullOrWhiteSpace(AuthorName) ? "?" : AuthorName.Trim()[..1].ToUpperInvariant();
+    /// <summary>Первая буква названия проекта на кружке-заглушке.</summary>
+    public string ProjectInitial =>
+        string.IsNullOrWhiteSpace(ProjectTitle) ? "?" : ProjectTitle.Trim()[..1].ToUpperInvariant();
 
-    public IBrush AvatarBrush => AvatarPalette.For(AuthorName);
+    public IBrush AvatarBrush => AvatarPalette.For(ProjectTitle);
 }

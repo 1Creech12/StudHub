@@ -16,9 +16,10 @@ public enum MyProjectsSection
 }
 
 /// <summary>
-/// «Мои проекты»: собственные работы автора, отзывы на них и избранное.
-/// Данные берутся из <see cref="ProjectService"/>, <see cref="ReviewService"/>
-/// и <see cref="FavoriteService"/>; App только раскладывает их по вкладкам.
+/// «Мои проекты»: собственные работы автора, отзывы, которые он оставил
+/// другим проектам, и избранное. Данные берутся из <see cref="ProjectService"/>,
+/// <see cref="ReviewService"/> и <see cref="FavoriteService"/>; App только
+/// раскладывает их по вкладкам.
 /// </summary>
 public partial class MyProjectsViewModel : ViewModelBase
 {
@@ -86,7 +87,7 @@ public partial class MyProjectsViewModel : ViewModelBase
             await using var context = _database.CreateContext();
 
             var projects = await new ProjectService(context).GetByAuthorAsync(user.Id);
-            var reviews = await new ReviewService(context).GetForAuthorProjectsAsync(user.Id);
+            var reviews = await new ReviewService(context).GetByUserAsync(user.Id);
             var favorites = await new FavoriteService(context).GetAsync(user.Id);
 
             Replace(

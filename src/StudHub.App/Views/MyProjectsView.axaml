@@ -374,7 +374,7 @@
                               CornerRadius="14"
                               Background="{Binding AvatarBrush}"
                               VerticalAlignment="Center">
-                        <TextBlock Text="{Binding AuthorInitial}"
+                        <TextBlock Text="{Binding ProjectInitial}"
                                    FontSize="11"
                                    FontWeight="Bold"
                                    Foreground="White"
@@ -434,7 +434,7 @@
                          FontSize="14"
                          FontWeight="SemiBold"
                          HorizontalAlignment="Center" />
-              <TextBlock Text="Здесь появятся отзывы на ваши проекты."
+              <TextBlock Text="Здесь появятся отзывы, которые вы оставили."
                          FontSize="12"
                          Foreground="{DynamicResource MutedBrush}"
                          HorizontalAlignment="Center" />
