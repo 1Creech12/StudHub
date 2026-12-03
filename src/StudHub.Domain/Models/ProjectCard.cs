@@ -13,4 +13,5 @@ public sealed class ProjectCard
     public string AuthorName { get; init; } = "";
     public string? AuthorAvatarUrl { get; init; }
     public bool IsVerified { get; init; }
+    public DateTime CreatedAt { get; init; }
 }
