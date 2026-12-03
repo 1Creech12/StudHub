@@ -67,6 +67,9 @@ public partial class MainWindowViewModel : ViewModelBase
     /// <summary>Версия из .csproj (Version=2.0.1).</summary>
     public string AppVersion { get; }
 
+    /// <summary>Подпись версии в статус-баре: «Alpha v0.0.1».</summary>
+    public string AppVersionText => $"Alpha {AppVersion}";
+
     public string CurrentSectionName => CurrentPage is LoginViewModel
         ? "Вход"
         : IsMyProjectsActive ? "Мои проекты" : "Витрина";
