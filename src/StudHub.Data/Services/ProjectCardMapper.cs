@@ -26,6 +26,7 @@ internal static class ProjectCardMapper
             ? project.Author.Login
             : project.Author.Name,
         AuthorAvatarUrl = project.Author.AvatarUrl,
-        IsVerified = project.IsVerified
+        IsVerified = project.IsVerified,
+        CreatedAt = project.CreatedAt
     };
 }

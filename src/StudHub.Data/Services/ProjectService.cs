@@ -93,6 +93,28 @@ public class ProjectService
         };
     }
 
+    /// <summary>
+    /// Проекты автора для экрана «Мои проекты»: только свои, без удалённых,
+    /// сначала новые.
+    /// </summary>
+    public async Task<IReadOnlyList<ProjectCard>> GetByAuthorAsync(
+        int authorId,
+        CancellationToken cancellationToken = default)
+    {
+        var rows = await _db.Projects
+            .AsNoTracking()
+            .Where(p => p.AuthorId == authorId && !p.IsDeleted)
+            .OrderByDescending(p => p.CreatedAt)
+            .ThenByDescending(p => p.Id)
+            .Include(p => p.Author)
+            .Include(p => p.ProjectTags).ThenInclude(pt => pt.Tag)
+            .ToListAsync(cancellationToken);
+
+        return rows
+            .Select(ProjectCardMapper.ToCard)
+            .ToList();
+    }
+
     /// <summary>Все теги для чипсов на витрине.</summary>
     public async Task<IReadOnlyList<string>> GetTagsAsync(
         CancellationToken cancellationToken = default)
