@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using StudHub.Domain.Models;
+using StudHub.Domain.Services;
 
 namespace StudHub.Data.Services;
 
@@ -113,6 +114,63 @@ public class ProjectService
         return rows
             .Select(ProjectCardMapper.ToCard)
             .ToList();
+    }
+
+    /// <summary>
+    /// Полная карточка проекта для экрана проекта: описание, ссылки, автор,
+    /// средние по критериям и распределение оценок. Удалённый проект не находится.
+    /// </summary>
+    public async Task<ProjectDetail?> GetByIdAsync(
+        int projectId,
+        CancellationToken cancellationToken = default)
+    {
+        var project = await _db.Projects
+            .AsNoTracking()
+            .Where(p => p.Id == projectId && !p.IsDeleted)
+            .Include(p => p.Author)
+            .Include(p => p.ProjectTags).ThenInclude(pt => pt.Tag)
+            .Include(p => p.Links)
+            .Include(p => p.Reviews)
+            .FirstOrDefaultAsync(cancellationToken);
+
+        if (project is null)
+        {
+            return null;
+        }
+
+        return new ProjectDetail
+        {
+            Id = project.Id,
+            Slug = project.Slug,
+            Title = project.Title,
+            ShortDescription = project.ShortDescription,
+            FullDescription = project.FullDescription,
+            CoverImage = project.CoverImage,
+            Tags = project.ProjectTags
+                .Select(pt => pt.Tag.Name)
+                .OrderBy(name => name)
+                .ToList(),
+            Rating = project.Rating,
+            ReviewsCount = project.ReviewsCount,
+            AuthorId = project.AuthorId,
+            AuthorName = string.IsNullOrWhiteSpace(project.Author.Name)
+                ? project.Author.Login
+                : project.Author.Name,
+            AuthorAvatarUrl = project.Author.AvatarUrl,
+            AuthorRole = project.Author.Role,
+            CreatedAt = project.CreatedAt,
+            IsVerified = project.IsVerified,
+            Links = project.Links
+                .OrderBy(link => link.Id)
+                .Select(link => new ProjectLinkItem
+                {
+                    Title = link.Title,
+                    Url = link.Url
+                })
+                .ToList(),
+            CriterionAverages = RatingCalculator.CriterionAverages(project.Reviews),
+            RatingDistribution = RatingCalculator.Distribution(project.Reviews)
+        };
     }
 
     /// <summary>Все теги для чипсов на витрине.</summary>
