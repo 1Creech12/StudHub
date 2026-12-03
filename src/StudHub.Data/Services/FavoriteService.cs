@@ -36,4 +36,17 @@ public class FavoriteService
             .Select(f => ProjectCardMapper.ToCard(f.Project))
             .ToList();
     }
+
+    /// <summary>Помечен ли проект пользователем — для закрашенной звёздочки.</summary>
+    public async Task<bool> IsFavoriteAsync(
+        int userId,
+        int projectId,
+        CancellationToken cancellationToken = default)
+    {
+        return await _db.Favorites
+            .AsNoTracking()
+            .AnyAsync(
+                f => f.UserId == userId && f.ProjectId == projectId,
+                cancellationToken);
+    }
 }

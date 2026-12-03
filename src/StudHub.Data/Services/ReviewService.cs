@@ -50,4 +50,42 @@ public class ReviewService
             })
             .ToList();
     }
+
+    /// <summary>
+    /// Опубликованные отзывы проекта для вкладки «Отзывы»: скрытые не попадают,
+    /// сначала новые. В строке есть роль автора — по ней экран решает,
+    /// показывать ли бейдж преподавателя.
+    /// </summary>
+    public async Task<IReadOnlyList<ProjectReviewItem>> GetForProjectAsync(
+        int projectId,
+        CancellationToken cancellationToken = default)
+    {
+        var rows = await _db.Reviews
+            .AsNoTracking()
+            .Where(r => r.ProjectId == projectId && !r.IsHidden)
+            .OrderByDescending(r => r.CreatedAt)
+            .ThenByDescending(r => r.Id)
+            .Include(r => r.Author)
+            .ToListAsync(cancellationToken);
+
+        return rows
+            .Select(r => new ProjectReviewItem
+            {
+                Id = r.Id,
+                AuthorId = r.AuthorId,
+                AuthorName = string.IsNullOrWhiteSpace(r.Author.Name)
+                    ? r.Author.Login
+                    : r.Author.Name,
+                AuthorRole = r.Author.Role,
+                CreatedAt = r.CreatedAt,
+                TaskAndRelevanceScore = r.TaskAndRelevanceScore,
+                TechnicalImplementationScore = r.TechnicalImplementationScore,
+                InterfaceAndUsabilityScore = r.InterfaceAndUsabilityScore,
+                PerformanceAndDemoScore = r.PerformanceAndDemoScore,
+                DocumentationAndPresentationScore = r.DocumentationAndPresentationScore,
+                OverallScore = r.OverallScore,
+                Text = r.Text
+            })
+            .ToList();
+    }
 }
