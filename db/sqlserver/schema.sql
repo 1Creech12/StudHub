@@ -124,10 +124,50 @@ CREATE TABLE comments (
 );
 GO
 
+CREATE TABLE favorites (
+    user_id INT NOT NULL,
+    project_id INT NOT NULL,
+    created_at DATETIME2 NOT NULL CONSTRAINT DF_favorites_created_at DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT PK_favorites PRIMARY KEY (user_id, project_id),
+    CONSTRAINT FK_favorites_users FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+    CONSTRAINT FK_favorites_projects FOREIGN KEY (project_id) REFERENCES projects (id) ON DELETE CASCADE
+);
+GO
+CREATE TABLE bookmarks (
+    user_id INT NOT NULL,
+    project_id INT NOT NULL,
+    created_at DATETIME2 NOT NULL CONSTRAINT DF_bookmarks_created_at DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT PK_bookmarks PRIMARY KEY (user_id, project_id),
+    CONSTRAINT FK_bookmarks_users FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+    CONSTRAINT FK_bookmarks_projects FOREIGN KEY (project_id) REFERENCES projects (id) ON DELETE CASCADE
+);
+GO
+
+-- Не больше 8 закладок на пользователя.
+CREATE TRIGGER trg_bookmarks_limit
+ON bookmarks
+AFTER INSERT
+AS
+BEGIN
+    IF EXISTS (
+        SELECT 1
+        FROM bookmarks
+        GROUP BY user_id
+        HAVING COUNT(*) > 8
+    )
+    BEGIN
+        ROLLBACK TRANSACTION;
+        THROW 50001, N'Нельзя добавить больше 8 закладок', 1;
+    END
+END;
+GO
+
 CREATE INDEX IX_projects_author_id ON projects (author_id);
 CREATE INDEX IX_project_links_project_id ON project_links (project_id);
 CREATE INDEX IX_project_tags_tag_id ON project_tags (tag_id);
 CREATE INDEX IX_reviews_author_id ON reviews (author_id);
 CREATE INDEX IX_comments_project_id_created_at ON comments (project_id, created_at);
 CREATE INDEX IX_comments_author_id ON comments (author_id);
+CREATE INDEX IX_bookmarks_project_id ON bookmarks (project_id);
+CREATE INDEX IX_favorites_project_id ON favorites (project_id);
 GO

@@ -22,6 +22,27 @@ namespace StudHub.Data.Migrations
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
 
+            modelBuilder.Entity("StudHub.Domain.Entities.Bookmark", b =>
+                {
+                    b.Property<int>("UserId")
+                        .HasColumnType("int")
+                        .HasColumnName("user_id");
+
+                    b.Property<int>("ProjectId")
+                        .HasColumnType("int")
+                        .HasColumnName("project_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("created_at");
+
+                    b.HasKey("UserId", "ProjectId");
+
+                    b.HasIndex("ProjectId");
+
+                    b.ToTable("bookmarks", (string)null);
+                });
+
             modelBuilder.Entity("StudHub.Domain.Entities.Comment", b =>
                 {
                     b.Property<int>("Id")
@@ -60,6 +81,27 @@ namespace StudHub.Data.Migrations
                     b.HasIndex("ProjectId", "CreatedAt");
 
                     b.ToTable("comments", (string)null);
+                });
+
+            modelBuilder.Entity("StudHub.Domain.Entities.Favorite", b =>
+                {
+                    b.Property<int>("UserId")
+                        .HasColumnType("int")
+                        .HasColumnName("user_id");
+
+                    b.Property<int>("ProjectId")
+                        .HasColumnType("int")
+                        .HasColumnName("project_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("created_at");
+
+                    b.HasKey("UserId", "ProjectId");
+
+                    b.HasIndex("ProjectId");
+
+                    b.ToTable("favorites", (string)null);
                 });
 
             modelBuilder.Entity("StudHub.Domain.Entities.Project", b =>
@@ -352,6 +394,25 @@ namespace StudHub.Data.Migrations
                     b.ToTable("users", (string)null);
                 });
 
+            modelBuilder.Entity("StudHub.Domain.Entities.Bookmark", b =>
+                {
+                    b.HasOne("StudHub.Domain.Entities.Project", "Project")
+                        .WithMany("BookmarkedBy")
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("StudHub.Domain.Entities.User", "User")
+                        .WithMany("Bookmarks")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Project");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("StudHub.Domain.Entities.Comment", b =>
                 {
                     b.HasOne("StudHub.Domain.Entities.User", "Author")
@@ -369,6 +430,25 @@ namespace StudHub.Data.Migrations
                     b.Navigation("Author");
 
                     b.Navigation("Project");
+                });
+
+            modelBuilder.Entity("StudHub.Domain.Entities.Favorite", b =>
+                {
+                    b.HasOne("StudHub.Domain.Entities.Project", "Project")
+                        .WithMany("FavoritedBy")
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("StudHub.Domain.Entities.User", "User")
+                        .WithMany("Favorites")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Project");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("StudHub.Domain.Entities.Project", b =>
@@ -433,7 +513,11 @@ namespace StudHub.Data.Migrations
 
             modelBuilder.Entity("StudHub.Domain.Entities.Project", b =>
                 {
+                    b.Navigation("BookmarkedBy");
+
                     b.Navigation("Comments");
+
+                    b.Navigation("FavoritedBy");
 
                     b.Navigation("Links");
 
@@ -449,7 +533,11 @@ namespace StudHub.Data.Migrations
 
             modelBuilder.Entity("StudHub.Domain.Entities.User", b =>
                 {
+                    b.Navigation("Bookmarks");
+
                     b.Navigation("Comments");
+
+                    b.Navigation("Favorites");
 
                     b.Navigation("Projects");
 
