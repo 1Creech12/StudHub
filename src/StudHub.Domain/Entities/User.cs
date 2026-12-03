@@ -34,4 +34,8 @@ public class User
     public ICollection<Review> Reviews { get; set; } = new List<Review>();
 
     public ICollection<Comment> Comments { get; set; } = new List<Comment>();
+
+    public ICollection<Favorite> Favorites { get; set; } = new List<Favorite>();
+
+    public ICollection<Bookmark> Bookmarks { get; set; } = new List<Bookmark>();
 }

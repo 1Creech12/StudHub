@@ -43,4 +43,8 @@ public class Project
     public ICollection<Review> Reviews { get; set; } = new List<Review>();
 
     public ICollection<Comment> Comments { get; set; } = new List<Comment>();
+
+    public ICollection<Favorite> FavoritedBy { get; set; } = new List<Favorite>();
+
+    public ICollection<Bookmark> BookmarkedBy { get; set; } = new List<Bookmark>();
 }
