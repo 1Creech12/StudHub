@@ -47,117 +47,129 @@ ON DUPLICATE KEY UPDATE
     `must_change_password` = VALUES(`must_change_password`);
 
 -- Теги
-INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (1,'Python','python')
+INSERT INTO `tags` (`name`, `slug`) VALUES ('Python','python')
 ON DUPLICATE KEY UPDATE
     `name` = VALUES(`name`),
     `slug` = VALUES(`slug`);
-INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (2,'JavaScript','javascript')
+INSERT INTO `tags` (`name`, `slug`) VALUES ('JavaScript','javascript')
 ON DUPLICATE KEY UPDATE
     `name` = VALUES(`name`),
     `slug` = VALUES(`slug`);
-INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (3,'TypeScript','typescript')
+INSERT INTO `tags` (`name`, `slug`) VALUES ('TypeScript','typescript')
 ON DUPLICATE KEY UPDATE
     `name` = VALUES(`name`),
     `slug` = VALUES(`slug`);
-INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (4,'React','react')
+INSERT INTO `tags` (`name`, `slug`) VALUES ('React','react')
 ON DUPLICATE KEY UPDATE
     `name` = VALUES(`name`),
     `slug` = VALUES(`slug`);
-INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (5,'Node.js','nodejs')
+INSERT INTO `tags` (`name`, `slug`) VALUES ('Node.js','nodejs')
 ON DUPLICATE KEY UPDATE
     `name` = VALUES(`name`),
     `slug` = VALUES(`slug`);
-INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (6,'HTML/CSS','html-css')
+INSERT INTO `tags` (`name`, `slug`) VALUES ('HTML/CSS','html-css')
 ON DUPLICATE KEY UPDATE
     `name` = VALUES(`name`),
     `slug` = VALUES(`slug`);
-INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (7,'Git','git')
+INSERT INTO `tags` (`name`, `slug`) VALUES ('Git','git')
 ON DUPLICATE KEY UPDATE
     `name` = VALUES(`name`),
     `slug` = VALUES(`slug`);
-INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (8,'Docker','docker')
+INSERT INTO `tags` (`name`, `slug`) VALUES ('Docker','docker')
 ON DUPLICATE KEY UPDATE
     `name` = VALUES(`name`),
     `slug` = VALUES(`slug`);
-INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (9,'Linux','linux')
+INSERT INTO `tags` (`name`, `slug`) VALUES ('Linux','linux')
 ON DUPLICATE KEY UPDATE
     `name` = VALUES(`name`),
     `slug` = VALUES(`slug`);
-INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (10,'Базы данных','databases')
+INSERT INTO `tags` (`name`, `slug`) VALUES ('Базы данных','databases')
 ON DUPLICATE KEY UPDATE
     `name` = VALUES(`name`),
     `slug` = VALUES(`slug`);
-INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (11,'SQL','sql')
+INSERT INTO `tags` (`name`, `slug`) VALUES ('SQL','sql')
 ON DUPLICATE KEY UPDATE
     `name` = VALUES(`name`),
     `slug` = VALUES(`slug`);
-INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (12,'API','api')
+INSERT INTO `tags` (`name`, `slug`) VALUES ('API','api')
 ON DUPLICATE KEY UPDATE
     `name` = VALUES(`name`),
     `slug` = VALUES(`slug`);
-INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (13,'Машинное обучение','machine-learning')
+INSERT INTO `tags` (`name`, `slug`) VALUES ('Машинное обучение','machine-learning')
 ON DUPLICATE KEY UPDATE
     `name` = VALUES(`name`),
     `slug` = VALUES(`slug`);
-INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (14,'Data Science','data-science')
+INSERT INTO `tags` (`name`, `slug`) VALUES ('Data Science','data-science')
 ON DUPLICATE KEY UPDATE
     `name` = VALUES(`name`),
     `slug` = VALUES(`slug`);
-INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (15,'Java','java')
+INSERT INTO `tags` (`name`, `slug`) VALUES ('Java','java')
 ON DUPLICATE KEY UPDATE
     `name` = VALUES(`name`),
     `slug` = VALUES(`slug`);
-INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (16,'C#','csharp')
+INSERT INTO `tags` (`name`, `slug`) VALUES ('C#','csharp')
 ON DUPLICATE KEY UPDATE
     `name` = VALUES(`name`),
     `slug` = VALUES(`slug`);
-INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (17,'Unity','unity')
+INSERT INTO `tags` (`name`, `slug`) VALUES ('Unity','unity')
 ON DUPLICATE KEY UPDATE
     `name` = VALUES(`name`),
     `slug` = VALUES(`slug`);
-INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (18,'Android','android')
+INSERT INTO `tags` (`name`, `slug`) VALUES ('Android','android')
 ON DUPLICATE KEY UPDATE
     `name` = VALUES(`name`),
     `slug` = VALUES(`slug`);
-INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (19,'iOS','ios')
+INSERT INTO `tags` (`name`, `slug`) VALUES ('iOS','ios')
 ON DUPLICATE KEY UPDATE
     `name` = VALUES(`name`),
     `slug` = VALUES(`slug`);
-INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (20,'Сети','networking')
+INSERT INTO `tags` (`name`, `slug`) VALUES ('Сети','networking')
 ON DUPLICATE KEY UPDATE
     `name` = VALUES(`name`),
     `slug` = VALUES(`slug`);
-INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (21,'Кибербезопасность','security')
+INSERT INTO `tags` (`name`, `slug`) VALUES ('Кибербезопасность','security')
 ON DUPLICATE KEY UPDATE
     `name` = VALUES(`name`),
     `slug` = VALUES(`slug`);
-INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (22,'Дизайн','design')
+INSERT INTO `tags` (`name`, `slug`) VALUES ('Дизайн','design')
 ON DUPLICATE KEY UPDATE
     `name` = VALUES(`name`),
     `slug` = VALUES(`slug`);
-INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (23,'Figma','figma')
+INSERT INTO `tags` (`name`, `slug`) VALUES ('Figma','figma')
 ON DUPLICATE KEY UPDATE
     `name` = VALUES(`name`),
     `slug` = VALUES(`slug`);
-INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (24,'Продукт','product')
+INSERT INTO `tags` (`name`, `slug`) VALUES ('Продукт','product')
 ON DUPLICATE KEY UPDATE
     `name` = VALUES(`name`),
     `slug` = VALUES(`slug`);
-INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (25,'Управление проектами','management')
+INSERT INTO `tags` (`name`, `slug`) VALUES ('Управление проектами','management')
 ON DUPLICATE KEY UPDATE
     `name` = VALUES(`name`),
     `slug` = VALUES(`slug`);
-INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (26,'Английский','english')
+INSERT INTO `tags` (`name`, `slug`) VALUES ('Английский','english')
 ON DUPLICATE KEY UPDATE
     `name` = VALUES(`name`),
     `slug` = VALUES(`slug`);
-INSERT INTO `tags` (`id`, `name`, `slug`) VALUES (27,'Алгоритмы','algorithms')
+INSERT INTO `tags` (`name`, `slug`) VALUES ('Алгоритмы','algorithms')
 ON DUPLICATE KEY UPDATE
     `name` = VALUES(`name`),
     `slug` = VALUES(`slug`);
+
+-- Обязательные теги: категория и тип приложения
+INSERT INTO `tags` (`name`, `slug`, `group_name`) VALUES
+    ('РПО', 'rpo', 'category'),
+    ('КГиД', 'kgid', 'category'),
+    ('ЭпК', 'epk', 'category'),
+    ('Мобильное', 'mobile', 'app_type'),
+    ('Веб', 'web', 'app_type'),
+    ('Десктоп', 'desktop', 'app_type')
+ON DUPLICATE KEY UPDATE
+    `name` = VALUES(`name`),
+    `group_name` = VALUES(`group_name`);
 
 -- Проекты
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (1,'HTML и CSS с нуля','html-css-basics','Создайте первую страницу и сверстайте её по макету.','Основы HTML-тегов, CSS-селекторов, блочной модели и Flexbox. Практика на реальном макете лендинга.',NULL,3,1,0,4.2,2,'2026-10-12 18:46:33.000000','2026-11-26 18:46:33.000000')
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (1,'HTML и CSS с нуля','html-css-basics','Создайте первую страницу и сверстайте её по макету.','Основы HTML-тегов, CSS-селекторов, блочной модели и Flexbox. Практика на реальном макете лендинга.',NULL,3,1,0,4.2,2,'2026-10-12 18:46:33.000000','2026-11-26 18:46:33.000000','rpo','web')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -170,8 +182,10 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (2,'Адаптивная верстка','responsive-layout','Научитесь верстать сайты под любые экраны.','Media-запросы, мобильный-first подход, Grid, контейнерные запросы и типичные ошибки адаптива.',NULL,3,1,0,4,2,'2026-10-14 18:46:33.000000','2026-11-27 18:46:33.000000')
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (2,'Адаптивная верстка','responsive-layout','Научитесь верстать сайты под любые экраны.','Media-запросы, мобильный-first подход, Grid, контейнерные запросы и типичные ошибки адаптива.',NULL,3,1,0,4,2,'2026-10-14 18:46:33.000000','2026-11-27 18:46:33.000000','rpo','web')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -184,8 +198,10 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (3,'React для начинающих','react-for-beginners','Компоненты, хуки и состояние приложения.','JSX, props, state, useEffect, работа с формами и маршрутизация. В финале — SPA-приложение.',NULL,2,1,0,3.8,2,'2026-10-16 18:46:33.000000','2026-11-28 18:46:33.000000')
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (3,'React для начинающих','react-for-beginners','Компоненты, хуки и состояние приложения.','JSX, props, state, useEffect, работа с формами и маршрутизация. В финале — SPA-приложение.',NULL,2,1,0,3.8,2,'2026-10-16 18:46:33.000000','2026-11-28 18:46:33.000000','rpo','web')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -198,8 +214,10 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (4,'Node.js и Express','nodejs-express','Создайте REST API на JavaScript.','Event loop, модули, middleware, роутинг, работа с БД и обработка ошибок в Express.',NULL,2,1,0,4.2,2,'2026-10-18 18:46:33.000000','2026-11-25 18:46:33.000000')
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (4,'Node.js и Express','nodejs-express','Создайте REST API на JavaScript.','Event loop, модули, middleware, роутинг, работа с БД и обработка ошибок в Express.',NULL,2,1,0,4.2,2,'2026-10-18 18:46:33.000000','2026-11-25 18:46:33.000000','rpo','web')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -212,8 +230,10 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (5,'TypeScript на практике','typescript-in-practice','Типизация, которая реально помогает.','Типы, интерфейсы, дженерики, утилитарные типы и постепенный переход с JavaScript. Курс на модерации.',NULL,2,0,0,4,2,'2026-10-20 18:46:33.000000','2026-10-20 18:46:33.000000')
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (5,'TypeScript на практике','typescript-in-practice','Типизация, которая реально помогает.','Типы, интерфейсы, дженерики, утилитарные типы и постепенный переход с JavaScript. Курс на модерации.',NULL,2,0,0,4,2,'2026-10-20 18:46:33.000000','2026-10-20 18:46:33.000000','rpo','web')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -226,8 +246,10 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (6,'Git и GitHub','git-github','Ветки, коммиты и командная работа.','Основы Git, merge и rebase, разрешение конфликтов, pull request и code review.',NULL,1,1,0,3.8,2,'2026-10-22 18:46:33.000000','2026-11-29 18:46:33.000000')
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (6,'Git и GitHub','git-github','Ветки, коммиты и командная работа.','Основы Git, merge и rebase, разрешение конфликтов, pull request и code review.',NULL,1,1,0,3.8,2,'2026-10-22 18:46:33.000000','2026-11-29 18:46:33.000000','rpo','desktop')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -240,8 +262,10 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (7,'Docker для разработчиков','docker-for-developers','Контейнеры без боли.','Образы, контейнеры, Dockerfile, volumes, docker compose и деплой приложения.',NULL,2,1,0,4.2,2,'2026-10-24 18:46:33.000000','2026-11-24 18:46:33.000000')
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (7,'Docker для разработчиков','docker-for-developers','Контейнеры без боли.','Образы, контейнеры, Dockerfile, volumes, docker compose и деплой приложения.',NULL,2,1,0,4.2,2,'2026-10-24 18:46:33.000000','2026-11-24 18:46:33.000000','rpo','desktop')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -254,8 +278,10 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (8,'Python для анализа данных','python-data-analysis','От таблиц Excel к настоящему анализу.','Загрузка данных, очистка, агрегация, визуализация и первые выводы на реальных датасетах. Курс снят с публикации.',NULL,2,1,1,0,0,'2026-10-26 18:46:33.000000','2026-11-19 18:46:33.000000')
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (8,'Python для анализа данных','python-data-analysis','От таблиц Excel к настоящему анализу.','Загрузка данных, очистка, агрегация, визуализация и первые выводы на реальных датасетах. Курс снят с публикации.',NULL,2,1,1,0,0,'2026-10-26 18:46:33.000000','2026-11-19 18:46:33.000000','rpo','desktop')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -268,8 +294,10 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (9,'Pandas и NumPy','pandas-numpy','Главные библиотеки для работы с данными.','Series и DataFrame, индексация, группировки, join и векторизованные вычисления.',NULL,2,1,0,3.8,2,'2026-10-28 18:46:33.000000','2026-11-28 18:46:33.000000')
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (9,'Pandas и NumPy','pandas-numpy','Главные библиотеки для работы с данными.','Series и DataFrame, индексация, группировки, join и векторизованные вычисления.',NULL,2,1,0,3.8,2,'2026-10-28 18:46:33.000000','2026-11-28 18:46:33.000000','rpo','desktop')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -282,8 +310,10 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (10,'Машинное обучение с нуля','machine-learning-basics','Регрессия, классификация и кластеризация.','Подготовка признаков, обучение моделей, метрики качества и переобучение. Практика на sklearn.',NULL,2,1,0,4.2,2,'2026-10-30 18:46:33.000000','2026-11-30 18:46:33.000000')
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (10,'Машинное обучение с нуля','machine-learning-basics','Регрессия, классификация и кластеризация.','Подготовка признаков, обучение моделей, метрики качества и переобучение. Практика на sklearn.',NULL,2,1,0,4.2,2,'2026-10-30 18:46:33.000000','2026-11-30 18:46:33.000000','rpo','desktop')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -296,8 +326,10 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (11,'Django: веб-разработка','django-web-development','Полноценный сайт на Python.','Модели, ORM, представления, шаблоны, админка, формы и аутентификация.',NULL,3,1,0,4,2,'2026-11-01 18:46:33.000000','2026-11-26 18:46:33.000000')
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (11,'Django: веб-разработка','django-web-development','Полноценный сайт на Python.','Модели, ORM, представления, шаблоны, админка, формы и аутентификация.',NULL,3,1,0,4,2,'2026-11-01 18:46:33.000000','2026-11-26 18:46:33.000000','rpo','web')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -310,8 +342,10 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (12,'FastAPI: API за час','fastapi-quickstart','Быстрый современный API на Python.','Pydantic-схемы, зависимости, асинхронность, документация и тестирование. Курс на модерации.',NULL,2,0,0,3.8,2,'2026-11-03 18:46:33.000000','2026-11-03 18:46:33.000000')
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (12,'FastAPI: API за час','fastapi-quickstart','Быстрый современный API на Python.','Pydantic-схемы, зависимости, асинхронность, документация и тестирование. Курс на модерации.',NULL,2,0,0,3.8,2,'2026-11-03 18:46:33.000000','2026-11-03 18:46:33.000000','rpo','web')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -324,8 +358,10 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (13,'Java с нуля','java-basics','Синтаксис и ООП на практике.','Переменные, классы, наследование, коллекции, исключения и первые консольные приложения.',NULL,3,1,0,4.2,2,'2026-11-05 18:46:33.000000','2026-11-27 18:46:33.000000')
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (13,'Java с нуля','java-basics','Синтаксис и ООП на практике.','Переменные, классы, наследование, коллекции, исключения и первые консольные приложения.',NULL,3,1,0,4.2,2,'2026-11-05 18:46:33.000000','2026-11-27 18:46:33.000000','rpo','desktop')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -338,8 +374,10 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (14,'Spring Boot','spring-boot','Бэкенд на Java для реальных проектов.','REST-контроллеры, JPA, валидация, безопасность и конфигурация приложения.',NULL,2,1,0,4,2,'2026-11-07 18:46:33.000000','2026-11-29 18:46:33.000000')
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (14,'Spring Boot','spring-boot','Бэкенд на Java для реальных проектов.','REST-контроллеры, JPA, валидация, безопасность и конфигурация приложения.',NULL,2,1,0,4,2,'2026-11-07 18:46:33.000000','2026-11-29 18:46:33.000000','rpo','web')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -352,8 +390,10 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (15,'C# и .NET','csharp-dotnet','Разработка приложений на платформе .NET.','Типы, LINQ, async/await, ASP.NET Core и работа с базами данных.',NULL,3,1,0,3.8,2,'2026-11-09 18:46:33.000000','2026-11-25 18:46:33.000000')
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (15,'C# и .NET','csharp-dotnet','Разработка приложений на платформе .NET.','Типы, LINQ, async/await, ASP.NET Core и работа с базами данных.',NULL,3,1,0,3.8,2,'2026-11-09 18:46:33.000000','2026-11-25 18:46:33.000000','rpo','desktop')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -366,8 +406,10 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (16,'Unity: игры с нуля','unity-game-dev','Создайте свою первую игру.','Сцены, префабы, физика, скрипты на C# и публикация проекта.',NULL,1,1,0,4.2,2,'2026-11-11 18:46:33.000000','2026-11-28 18:46:33.000000')
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (16,'Unity: игры с нуля','unity-game-dev','Создайте свою первую игру.','Сцены, префабы, физика, скрипты на C# и публикация проекта.',NULL,1,1,0,4.2,2,'2026-11-11 18:46:33.000000','2026-11-28 18:46:33.000000','rpo','desktop')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -380,8 +422,10 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (17,'Android на Kotlin','android-kotlin','Мобильная разработка под Android.','Activity, Compose, навигация, работа с сетью и локальным хранилищем. Курс на модерации.',NULL,2,0,0,4,2,'2026-11-13 18:46:33.000000','2026-11-13 18:46:33.000000')
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (17,'Android на Kotlin','android-kotlin','Мобильная разработка под Android.','Activity, Compose, навигация, работа с сетью и локальным хранилищем. Курс на модерации.',NULL,2,0,0,4,2,'2026-11-13 18:46:33.000000','2026-11-13 18:46:33.000000','rpo','mobile')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -394,8 +438,10 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (18,'iOS на Swift','ios-swift','Приложения для iPhone и iPad.','SwiftUI, навигация, работа с API, хранение данных и публикация в App Store.',NULL,3,1,0,3.8,2,'2026-11-15 18:46:33.000000','2026-11-26 18:46:33.000000')
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (18,'iOS на Swift','ios-swift','Приложения для iPhone и iPad.','SwiftUI, навигация, работа с API, хранение данных и публикация в App Store.',NULL,3,1,0,3.8,2,'2026-11-15 18:46:33.000000','2026-11-26 18:46:33.000000','rpo','mobile')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -408,8 +454,10 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (19,'PostgreSQL: продвинутый SQL','postgresql-advanced','Индексы, планы и оптимизация запросов.','EXPLAIN, индексы, оконные функции, CTE, транзакции и уровни изоляции.',NULL,2,1,0,4.2,2,'2026-11-17 18:46:33.000000','2026-11-30 18:46:33.000000')
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (19,'PostgreSQL: продвинутый SQL','postgresql-advanced','Индексы, планы и оптимизация запросов.','EXPLAIN, индексы, оконные функции, CTE, транзакции и уровни изоляции.',NULL,2,1,0,4.2,2,'2026-11-17 18:46:33.000000','2026-11-30 18:46:33.000000','rpo','desktop')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -422,8 +470,10 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (20,'MongoDB','mongodb-basics','Документная база данных на практике.','Коллекции, документы, запросы, агрегации и моделирование данных.',NULL,3,1,0,4,2,'2026-11-18 18:46:33.000000','2026-11-27 18:46:33.000000')
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (20,'MongoDB','mongodb-basics','Документная база данных на практике.','Коллекции, документы, запросы, агрегации и моделирование данных.',NULL,3,1,0,4,2,'2026-11-18 18:46:33.000000','2026-11-27 18:46:33.000000','rpo','web')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -436,8 +486,10 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (21,'Redis','redis-caching','Кэширование и быстрые структуры данных.','Строки, списки, хеши, TTL, pub/sub и кэширование запросов.',NULL,2,1,0,3.8,2,'2026-11-19 18:46:33.000000','2026-11-29 18:46:33.000000')
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (21,'Redis','redis-caching','Кэширование и быстрые структуры данных.','Строки, списки, хеши, TTL, pub/sub и кэширование запросов.',NULL,2,1,0,3.8,2,'2026-11-19 18:46:33.000000','2026-11-29 18:46:33.000000','rpo','web')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -450,8 +502,10 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (22,'Linux для начинающих','linux-basics','Терминал, файлы и процессы.','Команды, права доступа, пакеты, процессы, systemd и основы администрирования.',NULL,1,1,0,4.2,2,'2026-11-20 18:46:33.000000','2026-11-30 18:46:33.000000')
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (22,'Linux для начинающих','linux-basics','Терминал, файлы и процессы.','Команды, права доступа, пакеты, процессы, systemd и основы администрирования.',NULL,1,1,0,4.2,2,'2026-11-20 18:46:33.000000','2026-11-30 18:46:33.000000','rpo','desktop')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -464,8 +518,10 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (23,'Сети и TCP/IP','networking-tcp-ip','Как данные путешествуют по сети.','Модель OSI, IP-адресация, DNS, TCP/UDP, маршрутизация и диагностика.',NULL,2,1,0,4,2,'2026-11-21 18:46:33.000000','2026-11-28 18:46:33.000000')
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (23,'Сети и TCP/IP','networking-tcp-ip','Как данные путешествуют по сети.','Модель OSI, IP-адресация, DNS, TCP/UDP, маршрутизация и диагностика.',NULL,2,1,0,4,2,'2026-11-21 18:46:33.000000','2026-11-28 18:46:33.000000','rpo','desktop')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -478,8 +534,10 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (24,'Кибербезопасность','cybersecurity-basics','Базовые принципы защиты систем.','Уязвимости, аутентификация, шифрование, OWASP Top 10 и безопасная разработка. Курс на модерации.',NULL,3,0,0,3.8,2,'2026-11-22 18:46:33.000000','2026-11-22 18:46:33.000000')
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (24,'Кибербезопасность','cybersecurity-basics','Базовые принципы защиты систем.','Уязвимости, аутентификация, шифрование, OWASP Top 10 и безопасная разработка. Курс на модерации.',NULL,3,0,0,3.8,2,'2026-11-22 18:46:33.000000','2026-11-22 18:46:33.000000','rpo','desktop')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -492,8 +550,10 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (25,'Figma: продвинутый уровень','figma-advanced','Компоненты, варианты и автолейаут.','Дизайн-система, переменные, интерактивные прототипы и передача макетов в разработку.',NULL,3,1,0,4.2,2,'2026-11-23 18:46:33.000000','2026-11-29 18:46:33.000000')
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (25,'Figma: продвинутый уровень','figma-advanced','Компоненты, варианты и автолейаут.','Дизайн-система, переменные, интерактивные прототипы и передача макетов в разработку.',NULL,3,1,0,4.2,2,'2026-11-23 18:46:33.000000','2026-11-29 18:46:33.000000','kgid','desktop')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -506,8 +566,10 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (26,'UX/UI дизайн','ux-ui-design','От исследования до готового интерфейса.','Пользовательские сценарии, wireframes, визуальный стиль и тестирование гипотез. Курс снят с публикации.',NULL,3,1,1,0,0,'2026-11-24 18:46:33.000000','2026-11-25 18:46:33.000000')
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (26,'UX/UI дизайн','ux-ui-design','От исследования до готового интерфейса.','Пользовательские сценарии, wireframes, визуальный стиль и тестирование гипотез. Курс снят с публикации.',NULL,3,1,1,0,0,'2026-11-24 18:46:33.000000','2026-11-25 18:46:33.000000','kgid','web')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -520,8 +582,10 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (27,'Продуктовая аналитика','product-analytics','Метрики, воронки и A/B-тесты.','Выбор метрик, дашборды, когортный анализ и корректная интерпретация экспериментов.',NULL,1,1,0,3.8,2,'2026-11-25 18:46:33.000000','2026-11-30 18:46:33.000000')
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (27,'Продуктовая аналитика','product-analytics','Метрики, воронки и A/B-тесты.','Выбор метрик, дашборды, когортный анализ и корректная интерпретация экспериментов.',NULL,1,1,0,3.8,2,'2026-11-25 18:46:33.000000','2026-11-30 18:46:33.000000','epk','web')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -534,8 +598,10 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (28,'Управление проектами','project-management','От идеи до релиза в срок.','Scrum, Kanban, планирование, риски и коммуникация с командой.',NULL,1,1,0,4.2,2,'2026-11-26 18:46:33.000000','2026-11-29 18:46:33.000000')
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (28,'Управление проектами','project-management','От идеи до релиза в срок.','Scrum, Kanban, планирование, риски и коммуникация с командой.',NULL,1,1,0,4.2,2,'2026-11-26 18:46:33.000000','2026-11-29 18:46:33.000000','epk','web')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -548,8 +614,10 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (29,'Технический английский','tech-english','Английский для разработчиков.','Документация, code review, письменная коммуникация и разговорные конструкции. Курс на модерации.',NULL,3,0,0,4,2,'2026-11-27 18:46:33.000000','2026-11-27 18:46:33.000000')
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (29,'Технический английский','tech-english','Английский для разработчиков.','Документация, code review, письменная коммуникация и разговорные конструкции. Курс на модерации.',NULL,3,0,0,4,2,'2026-11-27 18:46:33.000000','2026-11-27 18:46:33.000000','epk','web')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -562,8 +630,10 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
-INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`) VALUES (30,'Алгоритмы и структуры данных','algorithms-data-structures','Подготовка к собеседованиям.','Сложность O(n), массивы, связные списки, деревья, графы и динамическое программирование.',NULL,2,1,0,3.8,2,'2026-11-28 18:46:33.000000','2026-11-30 18:46:33.000000')
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (30,'Алгоритмы и структуры данных','algorithms-data-structures','Подготовка к собеседованиям.','Сложность O(n), массивы, связные списки, деревья, графы и динамическое программирование.',NULL,2,1,0,3.8,2,'2026-11-28 18:46:33.000000','2026-11-30 18:46:33.000000','rpo','desktop')
 ON DUPLICATE KEY UPDATE
     `title` = VALUES(`title`),
     `slug` = VALUES(`slug`),
@@ -576,54 +646,56 @@ ON DUPLICATE KEY UPDATE
     `rating` = VALUES(`rating`),
     `reviews_count` = VALUES(`reviews_count`),
     `created_at` = VALUES(`created_at`),
-    `updated_at` = VALUES(`updated_at`);
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
 
 -- Связи проектов и тегов
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (8,1);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (9,1);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (10,1);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (11,1);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (12,1);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (3,2);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (4,2);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (5,2);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (5,3);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (3,4);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (4,5);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (1,6);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (2,6);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (6,7);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (7,8);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (7,9);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (22,9);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (11,10);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (19,10);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (20,10);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (21,10);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (19,11);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (12,12);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (14,12);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (10,13);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (8,14);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (9,14);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (27,14);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (13,15);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (14,15);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (15,16);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (16,16);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (16,17);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (17,18);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (18,19);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (23,20);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (24,21);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (1,22);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (25,22);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (26,22);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (25,23);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (27,24);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (28,25);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (29,26);
-INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) VALUES (30,27);
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 8, id FROM `tags` WHERE `slug` = 'python';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 9, id FROM `tags` WHERE `slug` = 'python';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 10, id FROM `tags` WHERE `slug` = 'python';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 11, id FROM `tags` WHERE `slug` = 'python';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 12, id FROM `tags` WHERE `slug` = 'python';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 3, id FROM `tags` WHERE `slug` = 'javascript';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 4, id FROM `tags` WHERE `slug` = 'javascript';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 5, id FROM `tags` WHERE `slug` = 'javascript';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 5, id FROM `tags` WHERE `slug` = 'typescript';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 3, id FROM `tags` WHERE `slug` = 'react';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 4, id FROM `tags` WHERE `slug` = 'nodejs';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 1, id FROM `tags` WHERE `slug` = 'html-css';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 2, id FROM `tags` WHERE `slug` = 'html-css';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 6, id FROM `tags` WHERE `slug` = 'git';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 7, id FROM `tags` WHERE `slug` = 'docker';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 7, id FROM `tags` WHERE `slug` = 'linux';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 22, id FROM `tags` WHERE `slug` = 'linux';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 11, id FROM `tags` WHERE `slug` = 'databases';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 19, id FROM `tags` WHERE `slug` = 'databases';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 20, id FROM `tags` WHERE `slug` = 'databases';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 21, id FROM `tags` WHERE `slug` = 'databases';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 19, id FROM `tags` WHERE `slug` = 'sql';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 12, id FROM `tags` WHERE `slug` = 'api';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 14, id FROM `tags` WHERE `slug` = 'api';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 10, id FROM `tags` WHERE `slug` = 'machine-learning';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 8, id FROM `tags` WHERE `slug` = 'data-science';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 9, id FROM `tags` WHERE `slug` = 'data-science';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 27, id FROM `tags` WHERE `slug` = 'data-science';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 13, id FROM `tags` WHERE `slug` = 'java';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 14, id FROM `tags` WHERE `slug` = 'java';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 15, id FROM `tags` WHERE `slug` = 'csharp';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 16, id FROM `tags` WHERE `slug` = 'csharp';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 16, id FROM `tags` WHERE `slug` = 'unity';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 17, id FROM `tags` WHERE `slug` = 'android';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 18, id FROM `tags` WHERE `slug` = 'ios';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 23, id FROM `tags` WHERE `slug` = 'networking';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 24, id FROM `tags` WHERE `slug` = 'security';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 1, id FROM `tags` WHERE `slug` = 'design';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 25, id FROM `tags` WHERE `slug` = 'design';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 26, id FROM `tags` WHERE `slug` = 'design';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 25, id FROM `tags` WHERE `slug` = 'figma';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 27, id FROM `tags` WHERE `slug` = 'product';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 28, id FROM `tags` WHERE `slug` = 'management';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 29, id FROM `tags` WHERE `slug` = 'english';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 30, id FROM `tags` WHERE `slug` = 'algorithms';
 
 -- Отзывы
 INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (1,1,2,4,5,3,4,5,'Подходит новичкам: сложные вещи разобраны простым языком.',0,'2026-11-29 13:00:00.000000','2026-11-29 15:00:00.000000')
@@ -1657,5 +1729,81 @@ ON DUPLICATE KEY UPDATE
     `text` = VALUES(`text`),
     `is_hidden` = VALUES(`is_hidden`),
     `created_at` = VALUES(`created_at`);
+
+-- Избранное
+INSERT INTO `favorites` (`user_id`, `project_id`, `created_at`) VALUES
+    (1, 3, '2026-12-01 09:00:00'),
+    (1, 10, '2026-12-01 11:00:00'),
+    (1, 19, '2026-12-01 13:00:00'),
+    (4, 1, '2026-11-30 09:00:00'),
+    (4, 3, '2026-11-30 11:00:00'),
+    (4, 6, '2026-11-30 13:00:00'),
+    (4, 9, '2026-11-30 15:00:00'),
+    (4, 10, '2026-11-30 17:00:00'),
+    (4, 16, '2026-11-30 19:00:00'),
+    (4, 19, '2026-11-30 21:00:00'),
+    (4, 22, '2026-11-30 23:00:00'),
+    (4, 25, '2026-12-01 01:00:00'),
+    (4, 27, '2026-12-01 03:00:00'),
+    (4, 28, '2026-12-01 05:00:00'),
+    (4, 30, '2026-12-01 07:00:00')
+ON DUPLICATE KEY UPDATE
+    `created_at` = VALUES(`created_at`);
+
+-- Закладки (не больше 8 на пользователя)
+INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
+SELECT 1, 1, '2026-12-02 09:00:00' FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 1 AND `project_id` = 1);
+INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
+SELECT 1, 6, '2026-12-02 09:10:00' FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 1 AND `project_id` = 6);
+INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
+SELECT 1, 16, '2026-12-02 09:20:00' FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 1 AND `project_id` = 16);
+INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
+SELECT 1, 27, '2026-12-02 09:30:00' FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 1 AND `project_id` = 27);
+INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
+SELECT 2, 3, '2026-12-02 10:00:00' FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 2 AND `project_id` = 3);
+INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
+SELECT 2, 10, '2026-12-02 10:10:00' FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 2 AND `project_id` = 10);
+INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
+SELECT 2, 19, '2026-12-02 10:20:00' FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 2 AND `project_id` = 19);
+INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
+SELECT 3, 8, '2026-12-02 11:00:00' FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 3 AND `project_id` = 8);
+INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
+SELECT 3, 22, '2026-12-02 11:10:00' FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 3 AND `project_id` = 22);
+INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
+SELECT 3, 30, '2026-12-02 11:20:00' FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 3 AND `project_id` = 30);
+INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
+SELECT 4, 2, '2026-12-02 12:00:00' FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 4 AND `project_id` = 2);
+INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
+SELECT 4, 5, '2026-12-02 12:10:00' FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 4 AND `project_id` = 5);
+INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
+SELECT 4, 11, '2026-12-02 12:20:00' FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 4 AND `project_id` = 11);
+INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
+SELECT 4, 14, '2026-12-02 12:30:00' FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 4 AND `project_id` = 14);
+INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
+SELECT 4, 18, '2026-12-02 12:40:00' FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 4 AND `project_id` = 18);
+INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
+SELECT 4, 21, '2026-12-02 12:50:00' FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 4 AND `project_id` = 21);
+INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
+SELECT 4, 24, '2026-12-02 13:00:00' FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 4 AND `project_id` = 24);
+INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
+SELECT 4, 29, '2026-12-02 13:10:00' FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 4 AND `project_id` = 29);
 
 COMMIT;

@@ -30,6 +30,15 @@ public class ProjectConfiguration : IEntityTypeConfiguration<Project>
 
         builder.Property(x => x.Rating).HasPrecision(3, 2);
 
+        builder.Property(x => x.Category).HasMaxLength(16).IsRequired();
+        builder.Property(x => x.AppType).HasMaxLength(16).IsRequired();
+
+        builder.ToTable(t =>
+        {
+            t.HasCheckConstraint("CK_projects_category", "category IN ('rpo', 'kgid', 'epk')");
+            t.HasCheckConstraint("CK_projects_app_type", "app_type IN ('mobile', 'web', 'desktop')");
+        });
+
         builder.HasMany(x => x.Links)
             .WithOne(x => x.Project)
             .HasForeignKey(x => x.ProjectId)

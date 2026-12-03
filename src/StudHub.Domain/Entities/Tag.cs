@@ -8,5 +8,8 @@ public class Tag
 
     public string Slug { get; set; } = string.Empty;
 
+    /// <summary>Группа тега: general, category (РПО/КГиД/ЭпК) или app_type (Мобильное/Веб/Десктоп).</summary>
+    public string GroupName { get; set; } = "general";
+
     public ICollection<ProjectTag> ProjectTags { get; set; } = new List<ProjectTag>();
 }

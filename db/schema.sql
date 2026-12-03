@@ -484,3 +484,276 @@ DROP PROCEDURE MigrationsScript;
 
 COMMIT;
 
+START TRANSACTION;
+
+DROP PROCEDURE IF EXISTS MigrationsScript;
+DELIMITER //
+CREATE PROCEDURE MigrationsScript()
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM `__EFMigrationsHistory` WHERE `MigrationId` = '20261203094242_AddProjectRequiredTags') THEN
+
+    ALTER TABLE tags ADD COLUMN group_name varchar(16) NOT NULL DEFAULT 'general';
+
+    END IF;
+END //
+DELIMITER ;
+CALL MigrationsScript();
+DROP PROCEDURE MigrationsScript;
+
+DROP PROCEDURE IF EXISTS MigrationsScript;
+DELIMITER //
+CREATE PROCEDURE MigrationsScript()
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM `__EFMigrationsHistory` WHERE `MigrationId` = '20261203094242_AddProjectRequiredTags') THEN
+
+    ALTER TABLE projects ADD COLUMN category varchar(16) NULL;
+
+    END IF;
+END //
+DELIMITER ;
+CALL MigrationsScript();
+DROP PROCEDURE MigrationsScript;
+
+DROP PROCEDURE IF EXISTS MigrationsScript;
+DELIMITER //
+CREATE PROCEDURE MigrationsScript()
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM `__EFMigrationsHistory` WHERE `MigrationId` = '20261203094242_AddProjectRequiredTags') THEN
+
+    ALTER TABLE projects ADD COLUMN app_type varchar(16) NULL;
+
+    END IF;
+END //
+DELIMITER ;
+CALL MigrationsScript();
+DROP PROCEDURE MigrationsScript;
+
+DROP PROCEDURE IF EXISTS MigrationsScript;
+DELIMITER //
+CREATE PROCEDURE MigrationsScript()
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM `__EFMigrationsHistory` WHERE `MigrationId` = '20261203094242_AddProjectRequiredTags') THEN
+
+
+                    UPDATE projects
+                    SET category = CASE
+                            WHEN id IN (25, 26) THEN 'kgid'
+                            WHEN id IN (27, 28, 29) THEN 'epk'
+                            ELSE 'rpo'
+                        END,
+                        app_type = CASE
+                            WHEN id IN (17, 18) THEN 'mobile'
+                            WHEN id IN (6, 7, 8, 9, 10, 13, 15, 16, 19, 22, 23, 24, 25, 30) THEN 'desktop'
+                            ELSE 'web'
+                        END;
+                
+
+    END IF;
+END //
+DELIMITER ;
+CALL MigrationsScript();
+DROP PROCEDURE MigrationsScript;
+
+DROP PROCEDURE IF EXISTS MigrationsScript;
+DELIMITER //
+CREATE PROCEDURE MigrationsScript()
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM `__EFMigrationsHistory` WHERE `MigrationId` = '20261203094242_AddProjectRequiredTags') THEN
+
+    ALTER TABLE projects MODIFY COLUMN category varchar(16) NOT NULL;
+
+    END IF;
+END //
+DELIMITER ;
+CALL MigrationsScript();
+DROP PROCEDURE MigrationsScript;
+
+DROP PROCEDURE IF EXISTS MigrationsScript;
+DELIMITER //
+CREATE PROCEDURE MigrationsScript()
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM `__EFMigrationsHistory` WHERE `MigrationId` = '20261203094242_AddProjectRequiredTags') THEN
+
+    ALTER TABLE projects MODIFY COLUMN app_type varchar(16) NOT NULL;
+
+    END IF;
+END //
+DELIMITER ;
+CALL MigrationsScript();
+DROP PROCEDURE MigrationsScript;
+
+DROP PROCEDURE IF EXISTS MigrationsScript;
+DELIMITER //
+CREATE PROCEDURE MigrationsScript()
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM `__EFMigrationsHistory` WHERE `MigrationId` = '20261203094242_AddProjectRequiredTags') THEN
+
+    ALTER TABLE projects ADD CONSTRAINT CK_projects_category CHECK (category IN ('rpo', 'kgid', 'epk'));
+
+    END IF;
+END //
+DELIMITER ;
+CALL MigrationsScript();
+DROP PROCEDURE MigrationsScript;
+
+DROP PROCEDURE IF EXISTS MigrationsScript;
+DELIMITER //
+CREATE PROCEDURE MigrationsScript()
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM `__EFMigrationsHistory` WHERE `MigrationId` = '20261203094242_AddProjectRequiredTags') THEN
+
+    ALTER TABLE projects ADD CONSTRAINT CK_projects_app_type CHECK (app_type IN ('mobile', 'web', 'desktop'));
+
+    END IF;
+END //
+DELIMITER ;
+CALL MigrationsScript();
+DROP PROCEDURE MigrationsScript;
+
+DROP PROCEDURE IF EXISTS MigrationsScript;
+DELIMITER //
+CREATE PROCEDURE MigrationsScript()
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM `__EFMigrationsHistory` WHERE `MigrationId` = '20261203094242_AddProjectRequiredTags') THEN
+
+
+                    INSERT INTO tags (name, slug, group_name) VALUES
+                        ('РПО', 'rpo', 'category'),
+                        ('КГиД', 'kgid', 'category'),
+                        ('ЭпК', 'epk', 'category'),
+                        ('Мобильное', 'mobile', 'app_type'),
+                        ('Веб', 'web', 'app_type'),
+                        ('Десктоп', 'desktop', 'app_type')
+                    ON DUPLICATE KEY UPDATE
+                        name = VALUES(name),
+                        group_name = VALUES(group_name);
+                
+
+    END IF;
+END //
+DELIMITER ;
+CALL MigrationsScript();
+DROP PROCEDURE MigrationsScript;
+
+DROP PROCEDURE IF EXISTS MigrationsScript;
+DELIMITER //
+CREATE PROCEDURE MigrationsScript()
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM `__EFMigrationsHistory` WHERE `MigrationId` = '20261203094242_AddProjectRequiredTags') THEN
+
+
+                    INSERT IGNORE INTO project_tags (project_id, tag_id)
+                    SELECT p.id, t.id
+                    FROM projects p
+                    JOIN tags t ON t.slug IN (p.category, p.app_type);
+                
+
+    END IF;
+END //
+DELIMITER ;
+CALL MigrationsScript();
+DROP PROCEDURE MigrationsScript;
+
+DROP PROCEDURE IF EXISTS MigrationsScript;
+DELIMITER //
+CREATE PROCEDURE MigrationsScript()
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM `__EFMigrationsHistory` WHERE `MigrationId` = '20261203094242_AddProjectRequiredTags') THEN
+
+
+                    CREATE TRIGGER trg_projects_required_tags_insert
+                    AFTER INSERT ON projects FOR EACH ROW
+                    BEGIN
+                        INSERT IGNORE INTO project_tags (project_id, tag_id)
+                        SELECT NEW.id, t.id
+                        FROM tags t
+                        WHERE t.slug IN (NEW.category, NEW.app_type);
+                    END;
+                
+
+    END IF;
+END //
+DELIMITER ;
+CALL MigrationsScript();
+DROP PROCEDURE MigrationsScript;
+
+DROP PROCEDURE IF EXISTS MigrationsScript;
+DELIMITER //
+CREATE PROCEDURE MigrationsScript()
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM `__EFMigrationsHistory` WHERE `MigrationId` = '20261203094242_AddProjectRequiredTags') THEN
+
+
+                    CREATE TRIGGER trg_projects_required_tags_update
+                    AFTER UPDATE ON projects FOR EACH ROW
+                    BEGIN
+                        IF NEW.category <> OLD.category OR NEW.app_type <> OLD.app_type THEN
+                            DELETE pt
+                            FROM project_tags pt
+                            JOIN tags t ON t.id = pt.tag_id
+                            WHERE pt.project_id = NEW.id
+                              AND t.group_name IN ('category', 'app_type')
+                              AND t.slug NOT IN (NEW.category, NEW.app_type);
+
+                            INSERT IGNORE INTO project_tags (project_id, tag_id)
+                            SELECT NEW.id, t.id
+                            FROM tags t
+                            WHERE t.slug IN (NEW.category, NEW.app_type);
+                        END IF;
+                    END;
+                
+
+    END IF;
+END //
+DELIMITER ;
+CALL MigrationsScript();
+DROP PROCEDURE MigrationsScript;
+
+DROP PROCEDURE IF EXISTS MigrationsScript;
+DELIMITER //
+CREATE PROCEDURE MigrationsScript()
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM `__EFMigrationsHistory` WHERE `MigrationId` = '20261203094242_AddProjectRequiredTags') THEN
+
+
+                    CREATE TRIGGER trg_project_tags_single_required
+                    BEFORE INSERT ON project_tags FOR EACH ROW
+                    BEGIN
+                        IF (SELECT group_name FROM tags WHERE id = NEW.tag_id) IN ('category', 'app_type')
+                           AND EXISTS (
+                               SELECT 1
+                               FROM project_tags pt
+                               JOIN tags t ON t.id = pt.tag_id
+                               WHERE pt.project_id = NEW.project_id
+                                 AND t.group_name = (SELECT group_name FROM tags WHERE id = NEW.tag_id)
+                                 AND pt.tag_id <> NEW.tag_id)
+                        THEN
+                            SIGNAL SQLSTATE '45000'
+                                SET MESSAGE_TEXT = 'У проекта может быть только один тег этой группы';
+                        END IF;
+                    END;
+                
+
+    END IF;
+END //
+DELIMITER ;
+CALL MigrationsScript();
+DROP PROCEDURE MigrationsScript;
+
+DROP PROCEDURE IF EXISTS MigrationsScript;
+DELIMITER //
+CREATE PROCEDURE MigrationsScript()
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM `__EFMigrationsHistory` WHERE `MigrationId` = '20261203094242_AddProjectRequiredTags') THEN
+
+    INSERT INTO `__EFMigrationsHistory` (`MigrationId`, `ProductVersion`)
+    VALUES ('20261203094242_AddProjectRequiredTags', '8.0.13');
+
+    END IF;
+END //
+DELIMITER ;
+CALL MigrationsScript();
+DROP PROCEDURE MigrationsScript;
+
+COMMIT;
+

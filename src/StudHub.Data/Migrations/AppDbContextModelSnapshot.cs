@@ -113,9 +113,21 @@ namespace StudHub.Data.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("AppType")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("varchar(16)")
+                        .HasColumnName("app_type");
+
                     b.Property<int>("AuthorId")
                         .HasColumnType("int")
                         .HasColumnName("author_id");
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("varchar(16)")
+                        .HasColumnName("category");
 
                     b.Property<byte[]>("CoverImage")
                         .HasColumnType("longblob")
@@ -177,7 +189,12 @@ namespace StudHub.Data.Migrations
                     b.HasIndex("Slug")
                         .IsUnique();
 
-                    b.ToTable("projects", (string)null);
+                    b.ToTable("projects", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_projects_app_type", "app_type IN ('mobile', 'web', 'desktop')");
+
+                            t.HasCheckConstraint("CK_projects_category", "category IN ('rpo', 'kgid', 'epk')");
+                        });
                 });
 
             modelBuilder.Entity("StudHub.Domain.Entities.ProjectLink", b =>
@@ -305,6 +322,12 @@ namespace StudHub.Data.Migrations
                         .HasColumnName("id");
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("GroupName")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("varchar(16)")
+                        .HasColumnName("group_name");
 
                     b.Property<string>("Name")
                         .IsRequired()

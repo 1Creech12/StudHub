@@ -22,6 +22,12 @@ public class Project
     public int AuthorId { get; set; }
     public User Author { get; set; } = null!;
 
+    /// <summary>Обязательная категория: rpo, kgid или epk.</summary>
+    public string Category { get; set; } = string.Empty;
+
+    /// <summary>Обязательный тип приложения: mobile, web или desktop.</summary>
+    public string AppType { get; set; } = string.Empty;
+
     /// <summary>Бейдж «проверено», ставит только преподаватель.</summary>
     public bool IsVerified { get; set; }
 
