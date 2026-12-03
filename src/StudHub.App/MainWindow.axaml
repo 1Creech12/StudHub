@@ -10,16 +10,16 @@
         Width="1280" Height="800"
         MinWidth="1024" MinHeight="700">
 
-  <Grid RowDefinitions="*,26" ColumnDefinitions="Auto,*">
+  <Grid RowDefinitions="*,24" ColumnDefinitions="Auto,*">
 
     <!-- ===== Боковое меню: на экране входа его нет ===== -->
-    <Border Grid.Row="0" Grid.Column="0"
+    <Border Grid.Row="0" Grid.RowSpan="2" Grid.Column="0"
             Width="232"
             IsVisible="{Binding IsSidebarVisible}"
             Background="{DynamicResource PanelBrush}"
             BorderBrush="{DynamicResource StrokeBrush}"
             BorderThickness="0,0,1,0">
-      <DockPanel Margin="10,14,10,12">
+      <DockPanel Margin="10,14,10,0">
 
         <!-- Логотип -->
         <StackPanel DockPanel.Dock="Top"
@@ -81,6 +81,7 @@
                 BorderBrush="{DynamicResource Border2Brush}"
                 BorderThickness="0,1,0,0"
                 Padding="6,12,6,0"
+                Margin="0,0,0,8"
                 IsVisible="{Binding IsAuthenticated}">
           <Grid ColumnDefinitions="30,*,Auto" ColumnSpacing="9">
             <Border Width="30" Height="30"
@@ -103,7 +104,7 @@
 
             <StackPanel Grid.Column="1" VerticalAlignment="Center">
               <TextBlock Text="{Binding CurrentUser.Name}"
-                         FontSize="12.5"
+                         FontSize="11.5"
                          FontWeight="SemiBold"
                          TextTrimming="CharacterEllipsis" />
               <TextBlock Text="{Binding CurrentUser.GroupName}"
@@ -191,7 +192,7 @@
                     Content="{Binding CurrentPage}" />
 
     <!-- ===== Статус-бар ===== -->
-    <Border Grid.Row="1" Grid.ColumnSpan="2"
+    <Border Grid.Row="1" Grid.Column="1"
             Background="{DynamicResource PanelBrush}"
             BorderBrush="{DynamicResource StrokeBrush}"
             BorderThickness="0,1,0,0">
@@ -214,20 +215,17 @@
                      Foreground="{DynamicResource MutedBrush}"
                      IsVisible="{Binding !IsOnline}" />
 
-          <TextBlock Text="·"
-                     FontSize="11"
-                     Foreground="{DynamicResource DimBrush}" />
-          <TextBlock Text="{Binding CurrentSectionName}"
-                     FontSize="11"
-                     Foreground="{DynamicResource MutedBrush}" />
+          <Border Width="1"
+                  Height="12"
+                  Background="{DynamicResource StrokeBrush}"
+                  Margin="7,0,0,0" />
         </StackPanel>
 
-        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
-          <TextBlock Text="Поиск"
-                     IsVisible="{Binding IsWorkspaceVisible}"
-                     FontSize="11"
-                     Foreground="{DynamicResource DimBrush}" />
-          <TextBlock Text="{Binding AppVersion}"
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+          <Border Width="1"
+                  Height="12"
+                  Background="{DynamicResource StrokeBrush}" />
+          <TextBlock Text="{Binding AppVersionText}"
                      FontSize="11"
                      Foreground="{DynamicResource MutedBrush}" />
         </StackPanel>
