@@ -57,6 +57,8 @@ public partial class ProjectCardViewModel : ViewModelBase
     [NotifyPropertyChangedFor(nameof(RatingText))]
     [NotifyPropertyChangedFor(nameof(HasScore))]
     [NotifyPropertyChangedFor(nameof(ScoreText))]
+    [NotifyPropertyChangedFor(nameof(FilledStarsText))]
+    [NotifyPropertyChangedFor(nameof(EmptyStarsText))]
     private double _rating;
 
     [ObservableProperty]
@@ -64,7 +66,17 @@ public partial class ProjectCardViewModel : ViewModelBase
     [NotifyPropertyChangedFor(nameof(ReviewsText))]
     [NotifyPropertyChangedFor(nameof(HasScore))]
     [NotifyPropertyChangedFor(nameof(ScoreText))]
+    [NotifyPropertyChangedFor(nameof(PublishedText))]
     private int _reviewsCount;
+
+    /// <summary>Дата публикации — для строки «Опубликован 12 ноя».</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PublishedText))]
+    [NotifyPropertyChangedFor(nameof(CreatedDateText))]
+    private DateTime _createdAt;
+
+    /// <summary>Карточка открыта в «Моих проектах» — доступна кнопка «Изменить».</summary>
+    public bool IsOwner { get; init; }
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(AuthorAvatarBitmap))]
@@ -118,6 +130,36 @@ public partial class ProjectCardViewModel : ViewModelBase
 
     public string ReviewsText => $"{ReviewsCount} отз.";
 
+    /// <summary>«12 ноя 2026» — дата справа в строке проекта.</summary>
+    public string CreatedDateText =>
+        $"{DisplayCreatedAt.Day} {MonthNames[DisplayCreatedAt.Month - 1]} {DisplayCreatedAt.Year}";
+
+    /// <summary>«Опубликован 12 ноя · 24 отзыва».</summary>
+    public string PublishedText =>
+        $"Опубликован {DisplayCreatedAt.Day} {MonthNames[DisplayCreatedAt.Month - 1]} · " +
+        $"{ReviewsCount} {ReviewWord(ReviewsCount)}";
+
+    /// <summary>Закрашенные звёзды рейтинга: 4.8 → ★★★★★.</summary>
+    public string FilledStarsText => new('★', FilledStars);
+
+    /// <summary>Пустые звёзды до пяти: 3.9 → одна серая.</summary>
+    public string EmptyStarsText => new('★', 5 - FilledStars);
+
+    private int FilledStars => Math.Clamp((int)Math.Round(Rating), 0, 5);
+
+    private DateTime DisplayCreatedAt => CreatedAt.Kind switch
+    {
+        DateTimeKind.Utc => CreatedAt.ToLocalTime(),
+        DateTimeKind.Unspecified => DateTime.SpecifyKind(CreatedAt, DateTimeKind.Utc).ToLocalTime(),
+        _ => CreatedAt
+    };
+
+    private static readonly string[] MonthNames =
+    {
+        "янв", "фев", "мар", "апр", "мая", "июн",
+        "июл", "авг", "сен", "окт", "ноя", "дек"
+    };
+
     /// <summary>Есть хоть что-то из оценки и отзывов.</summary>
     public bool HasScore => HasRating || HasReviews;
 
@@ -164,7 +206,8 @@ public partial class ProjectCardViewModel : ViewModelBase
     /// <summary>Превращает доменную карточку в модель экрана.</summary>
     public static ProjectCardViewModel FromModel(
         ProjectCard card,
-        bool isNew)
+        bool isNew,
+        bool isOwner = false)
     {
         return new ProjectCardViewModel
         {
@@ -178,7 +221,28 @@ public partial class ProjectCardViewModel : ViewModelBase
             AuthorAvatarUrl = card.AuthorAvatarUrl,
             AuthorName = card.AuthorName,
             IsVerified = card.IsVerified,
-            IsNew = isNew
+            IsNew = isNew,
+            CreatedAt = card.CreatedAt,
+            IsOwner = isOwner
+        };
+    }
+
+    /// <summary>«1 отзыв», «2 отзыва», «5 отзывов».</summary>
+    private static string ReviewWord(int count)
+    {
+        var mod100 = count % 100;
+        var mod10 = count % 10;
+
+        if (mod100 is >= 11 and <= 14)
+        {
+            return "отзывов";
+        }
+
+        return mod10 switch
+        {
+            1 => "отзыв",
+            2 or 3 or 4 => "отзыва",
+            _ => "отзывов"
         };
     }
 

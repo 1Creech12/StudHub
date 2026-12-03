@@ -39,7 +39,7 @@ public partial class MainWindowViewModel : ViewModelBase
         _session = session;
 
         Showcase = new ShowcaseViewModel(database);
-        MyProjects = new MyProjectsViewModel(ShowShowcase);
+        MyProjects = new MyProjectsViewModel(database, session);
         Login = new LoginViewModel(this);
 
         Bookmarks.CollectionChanged += (_, _) => OnPropertyChanged(nameof(HasBookmarks));
@@ -148,11 +148,13 @@ public partial class MainWindowViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private void ShowMyProjects()
+    private async Task ShowMyProjectsAsync()
     {
         IsShowcaseActive = false;
         IsMyProjectsActive = true;
         CurrentPage = MyProjects;
+
+        await MyProjects.InitializeAsync();
     }
 
     [RelayCommand]
