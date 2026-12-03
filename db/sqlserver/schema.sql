@@ -28,11 +28,13 @@ CREATE TABLE tags (
     id INT IDENTITY(1,1) NOT NULL,
     name NVARCHAR(40) NOT NULL,
     slug NVARCHAR(60) NOT NULL,
+    group_name NVARCHAR(16) NOT NULL CONSTRAINT DF_tags_group_name DEFAULT 'general',
     CONSTRAINT PK_tags PRIMARY KEY (id),
     CONSTRAINT UQ_tags_name UNIQUE (name),
     CONSTRAINT UQ_tags_slug UNIQUE (slug),
     CONSTRAINT CK_tags_name CHECK (LEN(name) BETWEEN 2 AND 40),
-    CONSTRAINT CK_tags_slug CHECK (LEN(slug) BETWEEN 2 AND 60)
+    CONSTRAINT CK_tags_slug CHECK (LEN(slug) BETWEEN 2 AND 60),
+    CONSTRAINT CK_tags_group_name CHECK (group_name IN ('general', 'category', 'app_type'))
 );
 GO
 
@@ -50,6 +52,8 @@ CREATE TABLE projects (
     reviews_count INT NOT NULL CONSTRAINT DF_projects_reviews_count DEFAULT 0,
     created_at DATETIME2 NOT NULL CONSTRAINT DF_projects_created_at DEFAULT SYSUTCDATETIME(),
     updated_at DATETIME2 NOT NULL CONSTRAINT DF_projects_updated_at DEFAULT SYSUTCDATETIME(),
+    category NVARCHAR(16) NOT NULL,
+    app_type NVARCHAR(16) NOT NULL,
     CONSTRAINT PK_projects PRIMARY KEY (id),
     CONSTRAINT UQ_projects_slug UNIQUE (slug),
     CONSTRAINT CK_projects_title CHECK (LEN(title) BETWEEN 3 AND 80),
@@ -57,6 +61,8 @@ CREATE TABLE projects (
     CONSTRAINT CK_projects_full_description CHECK (LEN(full_description) <= 20000),
     CONSTRAINT CK_projects_rating CHECK (rating BETWEEN 0 AND 5),
     CONSTRAINT CK_projects_reviews_count CHECK (reviews_count >= 0),
+    CONSTRAINT CK_projects_category CHECK (category IN ('rpo', 'kgid', 'epk')),
+    CONSTRAINT CK_projects_app_type CHECK (app_type IN ('mobile', 'web', 'desktop')),
     CONSTRAINT FK_projects_users FOREIGN KEY (author_id) REFERENCES users (id) ON DELETE NO ACTION
 );
 GO

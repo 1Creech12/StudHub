@@ -16,6 +16,8 @@ public class TagConfiguration : IEntityTypeConfiguration<Tag>
         builder.HasIndex(x => x.Name).IsUnique();
 
         builder.Property(x => x.Slug).HasMaxLength(60).IsRequired();
+
+        builder.Property(x => x.GroupName).HasMaxLength(16).IsRequired();
         builder.HasIndex(x => x.Slug).IsUnique();
     }
 }
