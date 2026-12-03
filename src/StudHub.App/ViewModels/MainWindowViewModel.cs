@@ -42,7 +42,7 @@ public partial class MainWindowViewModel : ViewModelBase
         MyProjects = new MyProjectsViewModel(ShowShowcase);
         Login = new LoginViewModel(this);
 
-        Favorites.CollectionChanged += (_, _) => OnPropertyChanged(nameof(HasFavorites));
+        Bookmarks.CollectionChanged += (_, _) => OnPropertyChanged(nameof(HasBookmarks));
 
         AppVersion = ReadVersion();
 
@@ -57,9 +57,9 @@ public partial class MainWindowViewModel : ViewModelBase
     public LoginViewModel Login { get; }
 
     /// <summary>Список избранного в сайдбаре — те же карточки, что на витрине.</summary>
-    public ObservableCollection<ProjectCardViewModel> Favorites { get; } = new();
+    public ObservableCollection<ProjectCardViewModel> Bookmarks { get; } = new();
 
-    public bool HasFavorites => Favorites.Count > 0;
+    public bool HasBookmarks => Bookmarks.Count > 0;
 
     /// <summary>Статус-бар: связь есть. Пока всегда true.</summary>
     public bool IsOnline => true;
@@ -127,6 +127,7 @@ public partial class MainWindowViewModel : ViewModelBase
             CurrentPage = Showcase;
 
             await Showcase.InitializeAsync();
+            await LoadBookmarksAsync();
         }
 
         return result;
@@ -159,7 +160,38 @@ public partial class MainWindowViewModel : ViewModelBase
         CurrentUser = null;
         IsShowcaseActive = false;
         IsMyProjectsActive = false;
+        Bookmarks.Clear();
         CurrentPage = Login;
+    }
+
+    /// <summary>
+    /// Закладки текущего пользователя для левой панели. Если база недоступна,
+    /// панель просто остаётся пустой — приложение не падает.
+    /// </summary>
+    private async Task LoadBookmarksAsync()
+    {
+        Bookmarks.Clear();
+
+        if (_session.CurrentUser is not { } user)
+        {
+            return;
+        }
+
+        try
+        {
+            await using var context = _database.CreateContext();
+            var bookmarks = new BookmarkService(context);
+            var cards = await bookmarks.GetAsync(user.Id);
+
+            foreach (var card in cards)
+            {
+                Bookmarks.Add(ProjectCardViewModel.FromModel(card, isNew: false));
+            }
+        }
+        catch
+        {
+            Bookmarks.Clear();
+        }
     }
 
     private static string ReadVersion()

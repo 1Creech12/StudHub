@@ -136,47 +136,47 @@
                 HorizontalContentAlignment="Center"
                 Margin="4,8,4,0" />
 
-        <!-- Избранное: заполняет остаток высоты -->
-        <ScrollViewer IsVisible="{Binding HasFavorites}"
+        <!-- Закладки: свои проекты в порядке добавления -->
+        <ScrollViewer IsVisible="{Binding HasBookmarks}"
                       VerticalScrollBarVisibility="Auto"
                       Margin="0,18,0,8">
           <StackPanel Spacing="4">
             <TextBlock Classes="navlabel"
-                       Text="Избранное"
+                       Text="Закладки"
                        Margin="12,0,12,6" />
 
-            <ItemsControl ItemsSource="{Binding Favorites}">
+            <ItemsControl ItemsSource="{Binding Bookmarks}">
               <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:ProjectCardViewModel">
-                  <Button Classes="fav" ToolTip.Tip="{Binding Title}">
+                  <Border Padding="8,5"
+                          CornerRadius="6"
+                          ToolTip.Tip="{Binding Title}">
                     <Grid ColumnDefinitions="24,*" ColumnSpacing="8">
-                      <!-- Аватар создателя; если его нет — кружок с буквой. -->
+                      <!-- Обложка проекта; если её нет — кружок с первой буквой названия. -->
                       <Border Width="24" Height="24"
                               CornerRadius="12"
                               ClipToBounds="True"
-                              Background="{Binding AvatarBrush}">
+                              Background="{Binding CoverBrush}">
                         <Panel>
-                          <TextBlock Text="{Binding AuthorInitial}"
+                          <TextBlock Text="{Binding CoverLetter}"
+                                     IsVisible="{Binding !HasCover}"
                                      FontSize="10"
                                      FontWeight="Bold"
                                      Foreground="White"
                                      HorizontalAlignment="Center"
                                      VerticalAlignment="Center" />
-                          <Image Source="{Binding AuthorAvatarUrl, Converter={StaticResource UrlToBitmap}}"
-                                 IsVisible="{Binding HasAuthorAvatar}"
+                          <Image Source="{Binding CoverImage, Converter={StaticResource BytesToBitmap}}"
+                                 IsVisible="{Binding HasCover}"
                                  Stretch="UniformToFill" />
                         </Panel>
                       </Border>
-                      <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                        <TextBlock Text="{Binding Title}"
-                                   FontSize="12"
-                                   TextTrimming="CharacterEllipsis" />
-                        <TextBlock Text="{Binding ScoreText}"
-                                   FontSize="10.5"
-                                   Foreground="{DynamicResource MutedBrush}" />
-                      </StackPanel>
+                      <TextBlock Grid.Column="1"
+                                 Text="{Binding Title}"
+                                 FontSize="12"
+                                 VerticalAlignment="Center"
+                                 TextTrimming="CharacterEllipsis" />
                     </Grid>
-                  </Button>
+                  </Border>
                 </DataTemplate>
               </ItemsControl.ItemTemplate>
             </ItemsControl>

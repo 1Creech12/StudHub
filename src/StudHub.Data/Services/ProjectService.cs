@@ -80,24 +80,7 @@ public class ProjectService
 
         // 7. Превращаем в карточки для экрана.
         var items = rows
-            .Select(p => new ProjectCard
-            {
-                Id = p.Id,
-                Title = p.Title,
-                ShortDescription = p.ShortDescription,
-                CoverImage = p.CoverImage,
-                Tags = p.ProjectTags
-                    .Select(pt => pt.Tag.Name)
-                    .OrderBy(name => name)
-                    .ToList(),
-                Rating = p.Rating,
-                ReviewsCount = p.ReviewsCount,
-                AuthorName = string.IsNullOrWhiteSpace(p.Author.Name)
-                    ? p.Author.Login
-                    : p.Author.Name,
-                AuthorAvatarUrl = p.Author.AvatarUrl,
-                IsVerified = p.IsVerified
-            })
+            .Select(ProjectCardMapper.ToCard)
             .ToList();
 
         return new PagedResult<ProjectCard>
