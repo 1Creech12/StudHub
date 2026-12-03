@@ -1750,16 +1750,16 @@ INSERT INTO `favorites` (`user_id`, `project_id`, `created_at`) VALUES
 ON DUPLICATE KEY UPDATE
     `created_at` = VALUES(`created_at`);
 
--- Закладки (не больше 8 на пользователя)
+-- Закладки: только проекты автора-пользователя (не больше 8 на пользователя)
 INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
-SELECT 1, 1, '2026-12-02 09:00:00' FROM DUAL
-WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 1 AND `project_id` = 1);
-INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
-SELECT 1, 6, '2026-12-02 09:10:00' FROM DUAL
+SELECT 1, 6, '2026-12-02 09:00:00' FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 1 AND `project_id` = 6);
 INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
-SELECT 1, 16, '2026-12-02 09:20:00' FROM DUAL
+SELECT 1, 16, '2026-12-02 09:10:00' FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 1 AND `project_id` = 16);
+INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
+SELECT 1, 22, '2026-12-02 09:20:00' FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 1 AND `project_id` = 22);
 INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
 SELECT 1, 27, '2026-12-02 09:30:00' FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 1 AND `project_id` = 27);
@@ -1773,37 +1773,13 @@ INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
 SELECT 2, 19, '2026-12-02 10:20:00' FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 2 AND `project_id` = 19);
 INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
-SELECT 3, 8, '2026-12-02 11:00:00' FROM DUAL
-WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 3 AND `project_id` = 8);
+SELECT 3, 1, '2026-12-02 11:00:00' FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 3 AND `project_id` = 1);
 INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
-SELECT 3, 22, '2026-12-02 11:10:00' FROM DUAL
-WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 3 AND `project_id` = 22);
+SELECT 3, 2, '2026-12-02 11:10:00' FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 3 AND `project_id` = 2);
 INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
-SELECT 3, 30, '2026-12-02 11:20:00' FROM DUAL
-WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 3 AND `project_id` = 30);
-INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
-SELECT 4, 2, '2026-12-02 12:00:00' FROM DUAL
-WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 4 AND `project_id` = 2);
-INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
-SELECT 4, 5, '2026-12-02 12:10:00' FROM DUAL
-WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 4 AND `project_id` = 5);
-INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
-SELECT 4, 11, '2026-12-02 12:20:00' FROM DUAL
-WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 4 AND `project_id` = 11);
-INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
-SELECT 4, 14, '2026-12-02 12:30:00' FROM DUAL
-WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 4 AND `project_id` = 14);
-INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
-SELECT 4, 18, '2026-12-02 12:40:00' FROM DUAL
-WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 4 AND `project_id` = 18);
-INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
-SELECT 4, 21, '2026-12-02 12:50:00' FROM DUAL
-WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 4 AND `project_id` = 21);
-INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
-SELECT 4, 24, '2026-12-02 13:00:00' FROM DUAL
-WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 4 AND `project_id` = 24);
-INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
-SELECT 4, 29, '2026-12-02 13:10:00' FROM DUAL
-WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 4 AND `project_id` = 29);
+SELECT 3, 11, '2026-12-02 11:20:00' FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 3 AND `project_id` = 11);
 
 COMMIT;
