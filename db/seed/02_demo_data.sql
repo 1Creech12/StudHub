@@ -1782,4 +1782,131 @@ INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
 SELECT 3, 11, '2026-12-02 11:20:00' FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 3 AND `project_id` = 11);
 
+-- Проекты student1, его закладки и отзывы на них
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (31,'Портфолио студента','student-portfolio','Личный сайт-портфолио с проектами, навыками и контактами.','Одностраничный сайт-портфолио: адаптивная вёрстка, тёмная тема, разделы «Обо мне», «Проекты», «Навыки» и «Контакты». Собирает учебные работы в одном месте и помогает показать их преподавателям и работодателям.',NULL,4,0,0,4.53,3,'2026-11-29 10:00:00.000000','2026-12-02 10:00:00.000000','rpo','web')
+ON DUPLICATE KEY UPDATE
+    `title` = VALUES(`title`),
+    `slug` = VALUES(`slug`),
+    `short_description` = VALUES(`short_description`),
+    `full_description` = VALUES(`full_description`),
+    `cover_image` = VALUES(`cover_image`),
+    `author_id` = VALUES(`author_id`),
+    `is_verified` = VALUES(`is_verified`),
+    `is_deleted` = VALUES(`is_deleted`),
+    `rating` = VALUES(`rating`),
+    `reviews_count` = VALUES(`reviews_count`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+INSERT INTO `projects` (`id`, `title`, `slug`, `short_description`, `full_description`, `cover_image`, `author_id`, `is_verified`, `is_deleted`, `rating`, `reviews_count`, `created_at`, `updated_at`, `category`, `app_type`) VALUES (32,'Трекер привычек','habit-tracker','Мобильное приложение для ежедневных привычек и статистики.','Приложение помогает заводить полезные привычки, отмечать выполнение и следить за серией дней. Есть напоминания, статистика за неделю и месяц, тёмная тема. Данные хранятся локально.',NULL,4,0,0,4.47,3,'2026-11-30 10:00:00.000000','2026-12-02 11:00:00.000000','rpo','mobile')
+ON DUPLICATE KEY UPDATE
+    `title` = VALUES(`title`),
+    `slug` = VALUES(`slug`),
+    `short_description` = VALUES(`short_description`),
+    `full_description` = VALUES(`full_description`),
+    `cover_image` = VALUES(`cover_image`),
+    `author_id` = VALUES(`author_id`),
+    `is_verified` = VALUES(`is_verified`),
+    `is_deleted` = VALUES(`is_deleted`),
+    `rating` = VALUES(`rating`),
+    `reviews_count` = VALUES(`reviews_count`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`),
+    `category` = VALUES(`category`),
+    `app_type` = VALUES(`app_type`);
+
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 31, id FROM `tags` WHERE `slug` = 'html-css';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 31, id FROM `tags` WHERE `slug` = 'react';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 31, id FROM `tags` WHERE `slug` = 'design';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 32, id FROM `tags` WHERE `slug` = 'typescript';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 32, id FROM `tags` WHERE `slug` = 'react';
+INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`) SELECT 32, id FROM `tags` WHERE `slug` = 'product';
+
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (57,31,1,5,5,5,4,5,'Аккуратная вёрстка и понятная структура. Портфолио хорошо показывает учебные работы.',0,'2026-12-01 12:00:00.000000','2026-12-01 12:30:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (58,31,2,4,5,4,5,4,'Хороший пример практической работы: адаптивность и тёмная тема сделаны уверенно.',0,'2026-12-01 12:10:00.000000','2026-12-01 12:40:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (59,31,3,5,4,5,4,4,'Понятная навигация и приятное оформление. Стоит добавить больше реальных проектов.',0,'2026-12-01 12:20:00.000000','2026-12-01 12:50:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (60,32,1,4,4,4,4,4,'Работает стабильно, базовая функциональность есть. Не хватает синхронизации между устройствами.',0,'2026-12-01 14:00:00.000000','2026-12-01 14:30:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (61,32,2,5,5,4,5,5,'Удобный сценарий отметки привычек и наглядная статистика. Хорошая учебная работа.',0,'2026-12-01 14:10:00.000000','2026-12-01 14:40:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+INSERT INTO `reviews` (`id`, `project_id`, `author_id`, `task_and_relevance_score`, `technical_implementation_score`, `interface_and_usability_score`, `performance_and_demo_score`, `documentation_and_presentation_score`, `text`, `is_hidden`, `created_at`, `updated_at`) VALUES (62,32,3,4,5,5,4,5,'Понятный интерфейс и продуманные напоминания. Добавить бы экспорт данных.',0,'2026-12-01 14:20:00.000000','2026-12-01 14:50:00.000000')
+ON DUPLICATE KEY UPDATE
+    `project_id` = VALUES(`project_id`),
+    `author_id` = VALUES(`author_id`),
+    `task_and_relevance_score` = VALUES(`task_and_relevance_score`),
+    `technical_implementation_score` = VALUES(`technical_implementation_score`),
+    `interface_and_usability_score` = VALUES(`interface_and_usability_score`),
+    `performance_and_demo_score` = VALUES(`performance_and_demo_score`),
+    `documentation_and_presentation_score` = VALUES(`documentation_and_presentation_score`),
+    `text` = VALUES(`text`),
+    `is_hidden` = VALUES(`is_hidden`),
+    `created_at` = VALUES(`created_at`),
+    `updated_at` = VALUES(`updated_at`);
+
+INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
+SELECT 4, 31, '2026-12-02 12:00:00' FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 4 AND `project_id` = 31);
+INSERT INTO `bookmarks` (`user_id`, `project_id`, `created_at`)
+SELECT 4, 32, '2026-12-02 12:10:00' FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `bookmarks` WHERE `user_id` = 4 AND `project_id` = 32);
+
 COMMIT;
