@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using StudHub.Domain.Entities;
+using StudHub.Domain.Enums;
 using StudHub.Domain.Models;
 using StudHub.Domain.Services;
 
@@ -246,6 +247,54 @@ public class ReviewService
 
         reviews.Remove(review);
         _db.Reviews.Remove(review);
+
+        if (project is not null)
+        {
+            ApplyRating(project, reviews);
+        }
+
+        await _db.SaveChangesAsync(cancellationToken);
+
+        return OperationResult.Ok();
+    }
+
+    /// <summary>
+    /// Скрывает или возвращает отзыв. Доступно только администратору,
+    /// рейтинг проекта пересчитывается (ФТ-21).
+    /// </summary>
+    public async Task<OperationResult> SetHiddenAsync(
+        int adminUserId,
+        int reviewId,
+        bool hidden,
+        CancellationToken cancellationToken = default)
+    {
+        var admin = await _db.Users
+            .AsNoTracking()
+            .FirstOrDefaultAsync(u => u.Id == adminUserId, cancellationToken);
+
+        if (admin is null || admin.Role != UserRole.Admin)
+        {
+            return OperationResult.Fail("Скрывать отзывы может только администратор.");
+        }
+
+        var review = await _db.Reviews
+            .FirstOrDefaultAsync(r => r.Id == reviewId, cancellationToken);
+
+        if (review is null)
+        {
+            return OperationResult.Fail("Отзыв не найден.");
+        }
+
+        var project = await _db.Projects
+            .FirstOrDefaultAsync(
+                p => p.Id == review.ProjectId && !p.IsDeleted,
+                cancellationToken);
+
+        var reviews = await _db.Reviews
+            .Where(r => r.ProjectId == review.ProjectId)
+            .ToListAsync(cancellationToken);
+
+        review.IsHidden = hidden;
 
         if (project is not null)
         {
