@@ -1,4 +1,7 @@
 using Microsoft.EntityFrameworkCore;
+using StudHub.Data.Models;
+using StudHub.Domain.Entities;
+using StudHub.Domain.Enums;
 using StudHub.Domain.Models;
 using StudHub.Domain.Services;
 
@@ -203,5 +206,424 @@ public class ProjectService
             .OrderBy(t => t.Name)
             .Select(t => t.Name)
             .ToListAsync(cancellationToken);
+    }
+
+    /// <summary>
+    /// Публикует новый проект автора. Проект сразу виден на витрине,
+    /// ссылка формируется из названия (ФТ-13–17).
+    /// </summary>
+    public async Task<OperationResult<int>> AddAsync(
+        int authorId,
+        ProjectInput input,
+        CancellationToken cancellationToken = default)
+    {
+        if (!TryValidate(input, out var error))
+        {
+            return OperationResult<int>.Fail(error);
+        }
+
+        var authorExists = await _db.Users
+            .AsNoTracking()
+            .AnyAsync(u => u.Id == authorId, cancellationToken);
+
+        if (!authorExists)
+        {
+            return OperationResult<int>.Fail("Пользователь не найден.");
+        }
+
+        var title = input.Title.Trim();
+        var tags = await ResolveTagsAsync(NormalizeTags(input), cancellationToken);
+
+        var now = DateTime.UtcNow;
+        var project = new Project
+        {
+            Title = title,
+            Slug = await CreateUniqueSlugAsync(title, cancellationToken),
+            ShortDescription = input.ShortDescription.Trim(),
+            FullDescription = input.FullDescription?.Trim() ?? string.Empty,
+            CoverImage = input.CoverImage,
+            AuthorId = authorId,
+            Category = input.Category.Trim().ToLowerInvariant(),
+            AppType = input.AppType.Trim().ToLowerInvariant(),
+            IsVerified = false,
+            IsDeleted = false,
+            Rating = 0,
+            ReviewsCount = 0,
+            CreatedAt = now,
+            UpdatedAt = now
+        };
+
+        foreach (var tag in tags.Where(tag => !IsSystemTag(tag)))
+        {
+            project.ProjectTags.Add(new ProjectTag { Tag = tag });
+        }
+
+        foreach (var link in NormalizeLinks(input))
+        {
+            project.Links.Add(new ProjectLink
+            {
+                Title = link.Title,
+                Url = link.Url
+            });
+        }
+
+        _db.Projects.Add(project);
+
+        try
+        {
+            await _db.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException)
+        {
+            return OperationResult<int>.Fail(
+                "Не удалось сохранить проект. Проверьте название, теги и ссылки.");
+        }
+
+        return OperationResult<int>.Ok(project.Id);
+    }
+
+    /// <summary>
+    /// Изменяет проект. Доступно автору и администратору, ссылка проекта
+    /// не меняется (ФТ-15).
+    /// </summary>
+    public async Task<OperationResult> UpdateAsync(
+        int userId,
+        int projectId,
+        ProjectInput input,
+        CancellationToken cancellationToken = default)
+    {
+        if (!TryValidate(input, out var error))
+        {
+            return OperationResult.Fail(error);
+        }
+
+        var project = await _db.Projects
+            .Include(p => p.ProjectTags).ThenInclude(pt => pt.Tag)
+            .Include(p => p.Links)
+            .FirstOrDefaultAsync(
+                p => p.Id == projectId && !p.IsDeleted,
+                cancellationToken);
+
+        if (project is null)
+        {
+            return OperationResult.Fail("Проект не найден.");
+        }
+
+        var user = await _db.Users
+            .AsNoTracking()
+            .FirstOrDefaultAsync(u => u.Id == userId, cancellationToken);
+
+        if (user is null || (project.AuthorId != userId && user.Role != UserRole.Admin))
+        {
+            return OperationResult.Fail("Изменять проект может только автор или администратор.");
+        }
+
+        var tags = await ResolveTagsAsync(NormalizeTags(input), cancellationToken);
+
+        SyncTags(project, tags);
+        SyncLinks(project, NormalizeLinks(input));
+
+        project.Title = input.Title.Trim();
+        project.ShortDescription = input.ShortDescription.Trim();
+        project.FullDescription = input.FullDescription?.Trim() ?? string.Empty;
+        project.CoverImage = input.CoverImage;
+        project.Category = input.Category.Trim().ToLowerInvariant();
+        project.AppType = input.AppType.Trim().ToLowerInvariant();
+        project.UpdatedAt = DateTime.UtcNow;
+
+        try
+        {
+            await _db.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException)
+        {
+            return OperationResult.Fail(
+                "Не удалось сохранить проект. Проверьте название, теги и ссылки.");
+        }
+
+        return OperationResult.Ok();
+    }
+
+    /// <summary>
+    /// Мягко удаляет проект. Доступно автору и администратору.
+    /// </summary>
+    public async Task<OperationResult> DeleteAsync(
+        int userId,
+        int projectId,
+        CancellationToken cancellationToken = default)
+    {
+        var project = await _db.Projects
+            .FirstOrDefaultAsync(
+                p => p.Id == projectId && !p.IsDeleted,
+                cancellationToken);
+
+        if (project is null)
+        {
+            return OperationResult.Fail("Проект не найден.");
+        }
+
+        var user = await _db.Users
+            .AsNoTracking()
+            .FirstOrDefaultAsync(u => u.Id == userId, cancellationToken);
+
+        if (user is null || (project.AuthorId != userId && user.Role != UserRole.Admin))
+        {
+            return OperationResult.Fail("Удалять проект может только автор или администратор.");
+        }
+
+        project.IsDeleted = true;
+        project.UpdatedAt = DateTime.UtcNow;
+
+        await _db.SaveChangesAsync(cancellationToken);
+
+        return OperationResult.Ok();
+    }
+
+    private static readonly string[] Categories = { "rpo", "kgid", "epk" };
+
+    private static readonly string[] AppTypes = { "mobile", "web", "desktop" };
+
+    private static bool TryValidate(ProjectInput input, out string error)
+    {
+        var title = input.Title?.Trim() ?? string.Empty;
+
+        if (title.Length is < ValidationRules.ProjectTitleMinLength
+            or > ValidationRules.ProjectTitleMaxLength)
+        {
+            error = $"Название — от {ValidationRules.ProjectTitleMinLength} " +
+                    $"до {ValidationRules.ProjectTitleMaxLength} символов.";
+            return false;
+        }
+
+        var shortDescription = input.ShortDescription?.Trim() ?? string.Empty;
+
+        if (shortDescription.Length is < ValidationRules.ProjectShortDescriptionMinLength
+            or > ValidationRules.ProjectShortDescriptionMaxLength)
+        {
+            error = $"Краткое описание — от {ValidationRules.ProjectShortDescriptionMinLength} " +
+                    $"до {ValidationRules.ProjectShortDescriptionMaxLength} символов.";
+            return false;
+        }
+
+        var fullDescription = input.FullDescription?.Trim() ?? string.Empty;
+
+        if (fullDescription.Length > ValidationRules.ProjectFullDescriptionMaxLength)
+        {
+            error = $"Полное описание — не длиннее " +
+                    $"{ValidationRules.ProjectFullDescriptionMaxLength} символов.";
+            return false;
+        }
+
+        if (!Categories.Contains(input.Category?.Trim().ToLowerInvariant() ?? string.Empty))
+        {
+            error = "Категория должна быть rpo, kgid или epk.";
+            return false;
+        }
+
+        if (!AppTypes.Contains(input.AppType?.Trim().ToLowerInvariant() ?? string.Empty))
+        {
+            error = "Тип приложения должен быть mobile, web или desktop.";
+            return false;
+        }
+
+        var tags = NormalizeTags(input);
+
+        if (tags.Count is < ValidationRules.ProjectTagsMin or > ValidationRules.ProjectTagsMax)
+        {
+            error = $"Тегов — от {ValidationRules.ProjectTagsMin} " +
+                    $"до {ValidationRules.ProjectTagsMax}.";
+            return false;
+        }
+
+        if (tags.Any(tag => tag.Length > 40))
+        {
+            error = "Название тега — не длиннее 40 символов.";
+            return false;
+        }
+
+        foreach (var link in NormalizeLinks(input))
+        {
+            if (link.Title.Length is < 1 or > 60)
+            {
+                error = "Подпись ссылки — от 1 до 60 символов.";
+                return false;
+            }
+
+            if (link.Url.Length is < 1 or > 500 || !IsValidUrl(link.Url))
+            {
+                error = "Ссылка должна быть адресом http или https.";
+                return false;
+            }
+        }
+
+        error = string.Empty;
+        return true;
+    }
+
+    private static List<string> NormalizeTags(ProjectInput input) =>
+        (input.Tags ?? Array.Empty<string>())
+            .Where(tag => !string.IsNullOrWhiteSpace(tag))
+            .Select(tag => tag.Trim())
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+    private static IReadOnlyList<ProjectLinkInput> NormalizeLinks(ProjectInput input) =>
+        (input.Links ?? Array.Empty<ProjectLinkInput>())
+            .Select(link => new ProjectLinkInput
+            {
+                Title = link.Title?.Trim() ?? string.Empty,
+                Url = link.Url?.Trim() ?? string.Empty
+            })
+            .ToList();
+
+    private static bool IsValidUrl(string url) =>
+        Uri.TryCreate(url, UriKind.Absolute, out var uri) &&
+        (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);
+
+    private async Task<string> CreateUniqueSlugAsync(
+        string title,
+        CancellationToken cancellationToken)
+    {
+        var baseSlug = SlugGenerator.FromTitle(title);
+
+        if (baseSlug.Length > 100)
+        {
+            baseSlug = baseSlug[..100].Trim('-');
+        }
+
+        if (baseSlug.Length == 0)
+        {
+            baseSlug = "project";
+        }
+
+        var slug = baseSlug;
+        var suffix = 2;
+
+        while (await _db.Projects.AnyAsync(p => p.Slug == slug, cancellationToken))
+        {
+            slug = SlugGenerator.WithSuffix(baseSlug, suffix++);
+        }
+
+        return slug;
+    }
+
+    private async Task<List<Tag>> ResolveTagsAsync(
+        IReadOnlyList<string> names,
+        CancellationToken cancellationToken)
+    {
+        var allTags = await _db.Tags.ToListAsync(cancellationToken);
+        var result = new List<Tag>(names.Count);
+
+        foreach (var name in names)
+        {
+            var tag = allTags.FirstOrDefault(t =>
+                string.Equals(t.Name, name, StringComparison.OrdinalIgnoreCase));
+
+            if (tag is null)
+            {
+                tag = new Tag
+                {
+                    Name = name,
+                    Slug = CreateUniqueTagSlug(name, allTags),
+                    GroupName = "general"
+                };
+
+                allTags.Add(tag);
+                _db.Tags.Add(tag);
+            }
+
+            result.Add(tag);
+        }
+
+        return result;
+    }
+
+    private static string CreateUniqueTagSlug(string name, IReadOnlyCollection<Tag> existing)
+    {
+        var baseSlug = SlugGenerator.FromTitle(name);
+
+        if (baseSlug.Length > 50)
+        {
+            baseSlug = baseSlug[..50].Trim('-');
+        }
+
+        if (baseSlug.Length == 0)
+        {
+            baseSlug = "tag";
+        }
+
+        var slug = baseSlug;
+        var suffix = 2;
+
+        while (existing.Any(tag => tag.Slug == slug))
+        {
+            slug = SlugGenerator.WithSuffix(baseSlug, suffix++);
+        }
+
+        return slug;
+    }
+
+    private void SyncTags(Project project, IReadOnlyList<Tag> tags)
+    {
+        // Категория и тип приложения выставляются полями проекта, а теги этих
+        // групп синхронизирует триггер базы. Руками их не трогаем.
+        var targetGeneral = tags
+            .Where(tag => !IsSystemTag(tag))
+            .Select(tag => tag.Name)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var relation in project.ProjectTags.ToList())
+        {
+            if (IsSystemTag(relation.Tag))
+            {
+                continue;
+            }
+
+            if (!targetGeneral.Contains(relation.Tag.Name))
+            {
+                _db.ProjectTags.Remove(relation);
+                project.ProjectTags.Remove(relation);
+            }
+        }
+
+        var existingGeneral = project.ProjectTags
+            .Where(relation => !IsSystemTag(relation.Tag))
+            .Select(relation => relation.Tag.Name)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var tag in tags)
+        {
+            if (IsSystemTag(tag))
+            {
+                continue;
+            }
+
+            if (!existingGeneral.Contains(tag.Name))
+            {
+                project.ProjectTags.Add(new ProjectTag { Tag = tag });
+            }
+        }
+    }
+
+    private static bool IsSystemTag(Tag tag) =>
+        tag.GroupName is "category" or "app_type";
+
+    private void SyncLinks(Project project, IReadOnlyList<ProjectLinkInput> links)
+    {
+        foreach (var link in project.Links.ToList())
+        {
+            _db.ProjectLinks.Remove(link);
+        }
+
+        project.Links.Clear();
+
+        foreach (var link in links)
+        {
+            project.Links.Add(new ProjectLink
+            {
+                Title = link.Title,
+                Url = link.Url
+            });
+        }
     }
 }
