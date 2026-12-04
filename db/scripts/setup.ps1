@@ -1,4 +1,4 @@
-﻿# Полная подготовка базы StudHub: контейнер, миграции, первый администратор и демо-данные.
+# Полная подготовка базы StudHub: контейнер, миграции, первый администратор и демо-данные.
 # Запуск из корня репозитория:
 #   powershell -ExecutionPolicy Bypass -File db\scripts\setup.ps1
 # Повторный запуск безопасен: миграции идемпотентны, сид проверяет наличие админа,
@@ -96,7 +96,7 @@ if (-not $SkipSeed) {
             throw "Не удалось применить db\seed\02_demo_data.sql"
         }
 
-        Write-Host "Загружено: 30 проектов, теги, отзывы и комментарии."
+        Write-Host "Загружено: 35 проектов, 33 тега, 70 ссылок, 65 отзывов и 45 комментариев."
         Write-Host "  ivan_petrov / password    (Teacher)"
         Write-Host "  maria_s     / password    (Teacher)"
         Write-Host "  student1    / password    (Student)"

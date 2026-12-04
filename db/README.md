@@ -71,7 +71,7 @@ docker exec -i studhub-mysql mysql -ustudhub -pstudhub studhub < db/seed/01_admi
 в базе есть один пользователь (`admin` с id = 1) и нет проектов. На существующей базе с данными
 шаг пропускается, чтобы не перезаписать записи с теми же id.
 
-Сид добавляет 30 проектов, 27 тегов, 45 связей, 56 отзывов и 43 комментария, а также демо-пользователей:
+Сид добавляет 35 проектов, 33 тега, 70 ссылок, 65 отзывов и 45 комментариев, а также демо-пользователей:
 
 | Логин | Пароль | Роль |
 |---|---|---|
@@ -89,8 +89,21 @@ Get-Content db/seed/02_demo_data.sql | docker exec -i studhub-mysql mysql -ustud
 docker exec -i studhub-mysql mysql -ustudhub -pstudhub studhub < db/seed/02_demo_data.sql
 ```
 
-Скрипт идемпотентен, но использует фиксированные id (`users` 2–4, `projects` 1–30)
+Скрипт идемпотентен, но использует фиксированные id (`users` 2–4, `projects` 1–35)
 и `ON DUPLICATE KEY UPDATE`, поэтому повторный запуск обновит эти строки.
+
+Если база уже заполнена и `setup.ps1` пропустил сид, обновите существующие демо-данные отдельным скриптом:
+
+```bash
+# Windows
+Get-Content db/seed/03_update_demo.sql | docker exec -i studhub-mysql mysql -ustudhub -pstudhub studhub
+
+# Linux / macOS
+docker exec -i studhub-mysql mysql -ustudhub -pstudhub studhub < db/seed/03_update_demo.sql
+```
+
+`03_update_demo.sql` идемпотентен: обновляет описания и тексты по id, добавляет ссылки,
+третий проект `student1` и два активных проекта без отзывов.
 
 ## Резервная копия
 
@@ -114,6 +127,7 @@ powershell -ExecutionPolicy Bypass -File db\scripts\restore.ps1 -File db\backups
 | `schema.sql` | DDL, сгенерированный из миграций — для чтения и показа преподавателю |
 | `seed/01_admin.sql` | первый администратор |
 | `seed/02_demo_data.sql` | демо-витрина: пользователи, проекты, теги, отзывы, комментарии |
+| seed/03_update_demo.sql | обновление демо-данных существующей базы |
 | `scripts/setup.ps1` | всё сразу: контейнер + миграции + сиды |
 | `scripts/backup.ps1` | дамп `mysqldump` в `backups/` |
 | `scripts/restore.ps1` | восстановление из дампа |
