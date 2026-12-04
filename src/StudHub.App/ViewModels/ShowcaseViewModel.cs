@@ -39,7 +39,7 @@ public partial class ShowcaseViewModel : ViewModelBase
     private string _searchText = string.Empty;
 
     [ObservableProperty]
-    private string? _selectedTag;
+    private IReadOnlyList<string> _selectedTags = Array.Empty<string>();
 
     [ObservableProperty]
     private SortOption _selectedSort;
@@ -102,7 +102,7 @@ public partial class ShowcaseViewModel : ViewModelBase
             _totalCount = result.Total;
             HasMore = result.HasMore;
 
-            SelectedTag = null;
+            SelectedTags = Array.Empty<string>();
             BuildTags();
             HideTagSuggestions();
             ReplaceProjects(result.Items);
@@ -186,10 +186,9 @@ public partial class ShowcaseViewModel : ViewModelBase
         var page = await service.GetPageAsync(new ProjectQuery
         {
             SearchText = SearchText,
-            SelectedTag = SelectedTag,
             Sort = SelectedSort.Value,
             Page = pageNumber
-        });
+        }, SelectedTags);
 
         var created = await LoadCreatedAtAsync(context, page.Items);
         var items = page.Items.Select(card => CreateCard(card, created)).ToList();
@@ -282,12 +281,25 @@ public partial class ShowcaseViewModel : ViewModelBase
 
     private void SelectTag(TagChip chip)
     {
-        foreach (var tag in Tags)
+        if (chip.Name == "Все")
         {
-            tag.IsSelected = ReferenceEquals(tag, chip);
+            foreach (var tag in Tags)
+            {
+                tag.IsSelected = tag.Name == "Все";
+            }
+        }
+        else
+        {
+            // Несколько тегов складываются по «ИЛИ», «Все» снимается.
+            chip.IsSelected = !chip.IsSelected;
+            Tags[0].IsSelected = !Tags.Any(tag => tag.Name != "Все" && tag.IsSelected);
         }
 
-        SelectedTag = chip.Name == "Все" ? null : chip.Name;
+        SelectedTags = Tags
+            .Where(tag => tag.Name != "Все" && tag.IsSelected)
+            .Select(tag => tag.Name)
+            .ToList();
+
         HideTagSuggestions();
         _ = ReloadAsync();
     }
@@ -323,7 +335,7 @@ public partial class ShowcaseViewModel : ViewModelBase
             tag.IsSelected = tag.Name == "Все";
         }
 
-        SelectedTag = null;
+        SelectedTags = Array.Empty<string>();
 
         _suppressSearchReload = true;
         SearchText = chip.Name;

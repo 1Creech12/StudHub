@@ -19,9 +19,25 @@ public class ProjectService
         _db = db;
     }
 
-    /// <summary>Одна страница проектов по фильтру из шапки.</summary>
+    /// <summary>Одна страница проектов по фильтру из шапки (один тег).</summary>
+    public Task<PagedResult<ProjectCard>> GetPageAsync(
+        ProjectQuery query,
+        CancellationToken cancellationToken = default)
+    {
+        IReadOnlyList<string> tags = string.IsNullOrWhiteSpace(query.SelectedTag)
+            ? Array.Empty<string>()
+            : new[] { query.SelectedTag! };
+
+        return GetPageAsync(query, tags, cancellationToken);
+    }
+
+    /// <summary>
+    /// Одна страница проектов с фильтром по нескольким тегам: проект попадает,
+    /// если у него есть хотя бы один из выбранных (ИЛИ). Пустой список — «Все».
+    /// </summary>
     public async Task<PagedResult<ProjectCard>> GetPageAsync(
         ProjectQuery query,
+        IReadOnlyList<string> tags,
         CancellationToken cancellationToken = default)
     {
         var page = Math.Max(1, query.Page);
@@ -41,12 +57,17 @@ public class ProjectService
                 p.ProjectTags.Any(pt => pt.Tag.Name.Contains(text)));
         }
 
-        // 3. Фильтр по тегу. Пусто или null — значит «Все».
-        if (!string.IsNullOrWhiteSpace(query.SelectedTag))
+        // 3. Фильтр по тегам. Пусто — значит «Все», иначе хотя бы один из выбранных.
+        var selectedTags = tags
+            .Where(tag => !string.IsNullOrWhiteSpace(tag))
+            .Select(tag => tag.Trim())
+            .Distinct()
+            .ToList();
+
+        if (selectedTags.Count > 0)
         {
-            var tag = query.SelectedTag.Trim();
             projects = projects.Where(p =>
-                p.ProjectTags.Any(pt => pt.Tag.Name == tag));
+                p.ProjectTags.Any(pt => selectedTags.Contains(pt.Tag.Name)));
         }
 
         // 4. Сколько всего подходит под фильтр — для «Найдено N».
