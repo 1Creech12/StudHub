@@ -108,7 +108,7 @@
           </ItemsControl.ItemsPanel>
           <ItemsControl.ItemTemplate>
             <DataTemplate x:DataType="vm:ProjectCardViewModel">
-              <Button Classes="cardlink"
+              <Button Classes="cardlink draggable"
                       Command="{Binding OpenCommand}"
                       HorizontalAlignment="Stretch"
                       HorizontalContentAlignment="Stretch"

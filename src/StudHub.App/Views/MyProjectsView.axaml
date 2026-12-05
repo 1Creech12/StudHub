@@ -11,7 +11,7 @@
 
     <!-- Строка проекта: обложка, название, оценка, дата и действия. -->
     <DataTemplate x:Key="ProjectRow" x:DataType="vm:ProjectCardViewModel">
-      <Border Classes="row" Height="66" Margin="0,0,0,8" Padding="12,10">
+      <Border Classes="row draggable" Height="66" Margin="0,0,0,8" Padding="12,10">
         <Grid ColumnDefinitions="44,*,Auto,Auto,Auto" ColumnSpacing="16">
 
           <Border Width="44" Height="44"
