@@ -10,7 +10,7 @@ public sealed class ProjectInput
     /// <summary>Категория: rpo, kgid или epk.</summary>
     public string Category { get; init; } = "";
 
-    /// <summary>Тип приложения: mobile, web или desktop.</summary>
+    /// <summary>Тип приложения: mobile, web или desktop. Необязателен: пустая строка допустима.</summary>
     public string AppType { get; init; } = "";
 
     /// <summary>Обложка уже приведена к 800×600 на стороне приложения.</summary>

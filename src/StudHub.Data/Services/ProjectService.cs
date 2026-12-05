@@ -141,6 +141,23 @@ public class ProjectService
     }
 
     /// <summary>
+    /// Категория последнего опубликованного проекта автора — чтобы форма
+    /// создания подставляла группу, которую выбирали в прошлый раз.
+    /// </summary>
+    public async Task<string?> GetLastCategoryAsync(
+        int authorId,
+        CancellationToken cancellationToken = default)
+    {
+        return await _db.Projects
+            .AsNoTracking()
+            .Where(p => p.AuthorId == authorId && !p.IsDeleted)
+            .OrderByDescending(p => p.CreatedAt)
+            .ThenByDescending(p => p.Id)
+            .Select(p => p.Category)
+            .FirstOrDefaultAsync(cancellationToken);
+    }
+
+    /// <summary>
     /// Полная карточка проекта для экрана проекта: описание, ссылки, автор,
     /// средние по критериям и распределение оценок. Удалённый проект не находится.
     /// </summary>
@@ -244,7 +261,7 @@ public class ProjectService
             CoverImage = input.CoverImage,
             AuthorId = authorId,
             Category = input.Category.Trim().ToLowerInvariant(),
-            AppType = input.AppType.Trim().ToLowerInvariant(),
+            AppType = input.AppType?.Trim().ToLowerInvariant() ?? string.Empty,
             IsVerified = false,
             IsDeleted = false,
             Rating = 0,
@@ -328,7 +345,7 @@ public class ProjectService
         project.FullDescription = input.FullDescription?.Trim() ?? string.Empty;
         project.CoverImage = input.CoverImage;
         project.Category = input.Category.Trim().ToLowerInvariant();
-        project.AppType = input.AppType.Trim().ToLowerInvariant();
+        project.AppType = input.AppType?.Trim().ToLowerInvariant() ?? string.Empty;
         project.UpdatedAt = DateTime.UtcNow;
 
         try
@@ -420,7 +437,11 @@ public class ProjectService
             return false;
         }
 
-        if (!AppTypes.Contains(input.AppType?.Trim().ToLowerInvariant() ?? string.Empty))
+        // Тип приложения необязателен: пустая строка допустима, но если значение
+        // указано, оно должно быть одним из известных.
+        var appType = input.AppType?.Trim().ToLowerInvariant() ?? string.Empty;
+
+        if (appType.Length > 0 && !AppTypes.Contains(appType))
         {
             error = "Тип приложения должен быть mobile, web или desktop.";
             return false;
@@ -428,10 +449,10 @@ public class ProjectService
 
         var tags = NormalizeTags(input);
 
-        if (tags.Count is < ValidationRules.ProjectTagsMin or > ValidationRules.ProjectTagsMax)
+        // Свои теги необязательны: ограничение только сверху.
+        if (tags.Count > ValidationRules.ProjectTagsMax)
         {
-            error = $"Тегов — от {ValidationRules.ProjectTagsMin} " +
-                    $"до {ValidationRules.ProjectTagsMax}.";
+            error = $"Тегов — не больше {ValidationRules.ProjectTagsMax}.";
             return false;
         }
 
