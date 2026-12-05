@@ -64,6 +64,9 @@ public partial class ShowcaseViewModel : ViewModelBase
         BuildTags();
     }
 
+    /// <summary>Экран просит открыть карточку проекта; подписывается MainWindow.</summary>
+    public event Action<int>? ProjectOpenRequested;
+
     public ObservableCollection<ProjectCardViewModel> Projects { get; } = new();
 
     public ObservableCollection<TagChip> Tags { get; } = new();
@@ -233,8 +236,10 @@ public partial class ShowcaseViewModel : ViewModelBase
         var isNew = created.TryGetValue(card.Id, out var at) &&
                     DateTime.UtcNow - at <= NewPeriod;
 
-        return ProjectCardViewModel.FromModel(card, isNew);
+        return ProjectCardViewModel.FromModel(card, isNew, onOpen: OpenProject);
     }
+
+    private void OpenProject(int projectId) => ProjectOpenRequested?.Invoke(projectId);
 
     /// <summary>Очищает сетку и показывает сообщение, если база недоступна.</summary>
     private void ShowLoadError(string message)

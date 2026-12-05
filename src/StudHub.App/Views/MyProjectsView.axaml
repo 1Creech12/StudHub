@@ -85,7 +85,9 @@
                       Orientation="Horizontal"
                       Spacing="8"
                       VerticalAlignment="Center">
-            <Button Classes="ghost" Content="Открыть" />
+            <Button Classes="ghost"
+                    Content="Открыть"
+                    Command="{Binding OpenCommand}" />
 
             <Button Classes="ghost" IsVisible="{Binding IsOwner}">
               <StackPanel Orientation="Horizontal" Spacing="6">
@@ -182,6 +184,7 @@
           <Button Grid.Column="4"
                   Classes="ghost"
                   Content="Открыть"
+                  Command="{Binding OpenCommand}"
                   VerticalAlignment="Center" />
 
         </Grid>
@@ -314,7 +317,7 @@
         </StackPanel>
       </Border>
 
-      <ScrollViewer Grid.Row="1">
+      <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
         <StackPanel Margin="28,20,28,28" Spacing="0">
 
           <TextBlock Text="Загрузка…"

@@ -3,6 +3,7 @@ using Avalonia;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using StudHub.App.Services;
 using StudHub.Domain.Models;
 
@@ -77,6 +78,9 @@ public partial class ProjectCardViewModel : ViewModelBase
 
     /// <summary>Карточка открыта в «Моих проектах» — доступна кнопка «Изменить».</summary>
     public bool IsOwner { get; init; }
+
+    /// <summary>Открыть карточку проекта. Команду задаёт экран, который показывает карточки.</summary>
+    public IRelayCommand? OpenCommand { get; init; }
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(AuthorAvatarBitmap))]
@@ -207,7 +211,8 @@ public partial class ProjectCardViewModel : ViewModelBase
     public static ProjectCardViewModel FromModel(
         ProjectCard card,
         bool isNew,
-        bool isOwner = false)
+        bool isOwner = false,
+        Action<int>? onOpen = null)
     {
         return new ProjectCardViewModel
         {
@@ -223,7 +228,10 @@ public partial class ProjectCardViewModel : ViewModelBase
             IsVerified = card.IsVerified,
             IsNew = isNew,
             CreatedAt = card.CreatedAt,
-            IsOwner = isOwner
+            IsOwner = isOwner,
+            OpenCommand = onOpen is null
+                ? null
+                : new RelayCommand(() => onOpen(card.Id))
         };
     }
 

@@ -27,6 +27,9 @@
     <DataTemplate DataType="vm:MyProjectsViewModel">
       <views:MyProjectsView />
     </DataTemplate>
+    <DataTemplate DataType="vm:ProjectDetailViewModel">
+      <views:ProjectDetailView />
+    </DataTemplate>
     <DataTemplate DataType="vm:LoginViewModel">
       <views:LoginView />
     </DataTemplate>

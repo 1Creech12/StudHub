@@ -50,6 +50,13 @@
     <Setter Property="Foreground" Value="{DynamicResource DimBrush}" />
   </Style>
 
+  <Style Selector="TextBlock.sectionlabel">
+    <Setter Property="FontSize" Value="10" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="LetterSpacing" Value="0.7" />
+    <Setter Property="Foreground" Value="{DynamicResource DimBrush}" />
+  </Style>
+
   <!-- боковое меню -->
 
   <Style Selector="Button">
@@ -153,6 +160,55 @@
     <Setter Property="FontWeight" Value="Medium" />
   </Style>
 
+  <!-- кликабельная карточка витрины -->
+  <Style Selector="Button.cardlink">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+
+  <Style Selector="Button.cardlink:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+
+  <!-- ссылки в блоке «О проекте» -->
+  <Style Selector="Button.link">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
+    <Setter Property="FontSize" Value="11.5" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+
+  <Style Selector="Button.link:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+
+  <Style Selector="Button.link:pointerover">
+    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+  </Style>
+
+  <!-- звезда «в избранное» на карточке проекта -->
+  <Style Selector="Button.star">
+    <Setter Property="Width" Value="40" />
+    <Setter Property="Height" Value="32" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{DynamicResource StrokeBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+
+  <Style Selector="Button.star:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#21262D" />
+  </Style>
+
   <!-- вкладки «Мои проекты» -->
 
   <Style Selector="Button.tab">
@@ -233,6 +289,17 @@
 
   <Style Selector="Border.badge.green">
     <Setter Property="BorderBrush" Value="#663FB950" />
+  </Style>
+
+  <Style Selector="Border.badge.verified">
+    <Setter Property="Background" Value="#132A1B" />
+    <Setter Property="BorderBrush" Value="#2EA043" />
+  </Style>
+
+  <Style Selector="Border.badge.teacher">
+    <Setter Property="Background" Value="#2D1B4E" />
+    <Setter Property="BorderBrush" Value="#6E40C9" />
+    <Setter Property="Padding" Value="6,2" />
   </Style>
 
   <!-- поля -->

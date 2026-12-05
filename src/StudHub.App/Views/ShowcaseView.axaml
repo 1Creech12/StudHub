@@ -26,7 +26,7 @@
     </Border>
 
     <!-- ===== Содержимое ===== -->
-    <ScrollViewer Grid.Row="1">
+    <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
       <StackPanel Margin="28,22,28,28" Spacing="18">
 
         <!-- Поиск и сортировка -->
@@ -108,7 +108,13 @@
           </ItemsControl.ItemsPanel>
           <ItemsControl.ItemTemplate>
             <DataTemplate x:DataType="vm:ProjectCardViewModel">
-              <Border Classes="pcard" Height="252" Margin="0,0,18,18">
+              <Button Classes="cardlink"
+                      Command="{Binding OpenCommand}"
+                      HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Stretch"
+                      VerticalContentAlignment="Stretch"
+                      Margin="0,0,18,18">
+                <Border Classes="pcard" Height="252" HorizontalAlignment="Stretch">
                 <Grid RowDefinitions="116,*">
 
                   <!-- Обложка или градиент -->
@@ -244,7 +250,8 @@
 
                   </Grid>
                 </Grid>
-              </Border>
+                </Border>
+              </Button>
             </DataTemplate>
           </ItemsControl.ItemTemplate>
         </ItemsControl>
