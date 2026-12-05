@@ -62,7 +62,7 @@ CREATE TABLE projects (
     CONSTRAINT CK_projects_rating CHECK (rating BETWEEN 0 AND 5),
     CONSTRAINT CK_projects_reviews_count CHECK (reviews_count >= 0),
     CONSTRAINT CK_projects_category CHECK (category IN ('rpo', 'kgid', 'epk')),
-    CONSTRAINT CK_projects_app_type CHECK (app_type IN ('mobile', 'web', 'desktop')),
+    CONSTRAINT CK_projects_app_type CHECK (app_type IN ('', 'mobile', 'web', 'desktop')),
     CONSTRAINT FK_projects_users FOREIGN KEY (author_id) REFERENCES users (id) ON DELETE NO ACTION
 );
 GO

@@ -36,7 +36,7 @@ public class ProjectConfiguration : IEntityTypeConfiguration<Project>
         builder.ToTable(t =>
         {
             t.HasCheckConstraint("CK_projects_category", "category IN ('rpo', 'kgid', 'epk')");
-            t.HasCheckConstraint("CK_projects_app_type", "app_type IN ('mobile', 'web', 'desktop')");
+            t.HasCheckConstraint("CK_projects_app_type", "app_type IN ('', 'mobile', 'web', 'desktop')");
         });
 
         builder.HasMany(x => x.Links)

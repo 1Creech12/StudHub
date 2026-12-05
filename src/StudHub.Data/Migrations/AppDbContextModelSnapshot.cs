@@ -191,7 +191,7 @@ namespace StudHub.Data.Migrations
 
                     b.ToTable("projects", null, t =>
                         {
-                            t.HasCheckConstraint("CK_projects_app_type", "app_type IN ('mobile', 'web', 'desktop')");
+                            t.HasCheckConstraint("CK_projects_app_type", "app_type IN ('', 'mobile', 'web', 'desktop')");
 
                             t.HasCheckConstraint("CK_projects_category", "category IN ('rpo', 'kgid', 'epk')");
                         });
