@@ -151,25 +151,26 @@
             <ItemsControl ItemsSource="{Binding Bookmarks}">
               <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:ProjectCardViewModel">
-                  <Border Padding="8,5"
-                          CornerRadius="6"
+                  <Button Classes="fav"
+                          Command="{Binding OpenCommand}"
+                          HorizontalContentAlignment="Stretch"
                           ToolTip.Tip="{Binding Title}">
                     <Grid ColumnDefinitions="24,*" ColumnSpacing="8">
-                      <!-- Обложка проекта; если её нет — кружок с первой буквой названия. -->
+                      <!-- Аватар создателя проекта; без изображения — кружок с инициалом. -->
                       <Border Width="24" Height="24"
                               CornerRadius="12"
                               ClipToBounds="True"
-                              Background="{Binding CoverBrush}">
+                              Background="{Binding AvatarBrush}">
                         <Panel>
-                          <TextBlock Text="{Binding CoverLetter}"
-                                     IsVisible="{Binding !HasCover}"
+                          <TextBlock Text="{Binding AuthorInitial}"
+                                     IsVisible="{Binding !HasAuthorAvatar}"
                                      FontSize="10"
                                      FontWeight="Bold"
                                      Foreground="White"
                                      HorizontalAlignment="Center"
                                      VerticalAlignment="Center" />
-                          <Image Source="{Binding CoverImage, Converter={StaticResource BytesToBitmap}}"
-                                 IsVisible="{Binding HasCover}"
+                          <Image Source="{Binding AuthorAvatarUrl, Converter={StaticResource UrlToBitmap}}"
+                                 IsVisible="{Binding HasAuthorAvatar}"
                                  Stretch="UniformToFill" />
                         </Panel>
                       </Border>
@@ -179,7 +180,7 @@
                                  VerticalAlignment="Center"
                                  TextTrimming="CharacterEllipsis" />
                     </Grid>
-                  </Border>
+                  </Button>
                 </DataTemplate>
               </ItemsControl.ItemTemplate>
             </ItemsControl>

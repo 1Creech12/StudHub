@@ -1,0 +1,707 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:StudHub.App.ViewModels"
+             xmlns:md="clr-namespace:Markdown.Avalonia;assembly=Markdown.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="1048" d:DesignHeight="776"
+             x:Class="StudHub.App.Views.ProjectDetailView"
+             x:DataType="vm:ProjectDetailViewModel">
+
+  <Grid RowDefinitions="64,*">
+
+    <!-- ===== Шапка раздела ===== -->
+    <Border Grid.Row="0"
+            BorderBrush="{DynamicResource StrokeBrush}"
+            BorderThickness="0,0,0,1"
+            Padding="28,0">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel VerticalAlignment="Center" Spacing="2">
+          <TextBlock Text="Карточка проекта"
+                     FontSize="16"
+                     FontWeight="SemiBold" />
+          <TextBlock Text="{Binding Subtitle}"
+                     FontSize="11.5"
+                     Foreground="{DynamicResource MutedBrush}"
+                     TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+
+        <Button Grid.Column="1"
+                Classes="ghost"
+                Command="{Binding BackCommand}"
+                VerticalAlignment="Center"
+                Padding="11,0">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <Path Data="M15 18l-6-6 6-6"
+                  Width="12" Height="12"
+                  Stretch="Uniform"
+                  VerticalAlignment="Center"
+                  Stroke="{Binding $parent[Button].Foreground}"
+                  StrokeThickness="1.8" />
+            <TextBlock Text="Назад"
+                       FontSize="12.5"
+                       VerticalAlignment="Center"
+                       Foreground="{Binding $parent[Button].Foreground}" />
+          </StackPanel>
+        </Button>
+      </Grid>
+    </Border>
+
+    <!-- ===== Содержимое ===== -->
+    <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+      <Grid ColumnDefinitions="*,320"
+            ColumnSpacing="24"
+            Margin="28,20,28,28">
+
+        <!-- ===== Левая колонка ===== -->
+        <StackPanel Grid.Column="0" Spacing="16">
+
+          <TextBlock Text="Загрузка…"
+                     IsVisible="{Binding IsLoading}"
+                     FontSize="12"
+                     Foreground="{DynamicResource MutedBrush}" />
+
+          <!-- Ошибка загрузки -->
+          <Border IsVisible="{Binding HasError}"
+                  Background="#2B1618"
+                  BorderBrush="#F85149"
+                  BorderThickness="1"
+                  CornerRadius="6"
+                  Padding="16,12">
+            <TextBlock Text="{Binding Error}"
+                       FontSize="12.5"
+                       Foreground="#F85149"
+                       TextWrapping="Wrap" />
+          </Border>
+
+          <StackPanel Spacing="16" IsVisible="{Binding IsLoaded}">
+
+            <!-- Обложка -->
+            <Border Height="200"
+                    CornerRadius="6"
+                    ClipToBounds="True"
+                    Background="{Binding CoverBrush}">
+              <Panel>
+                <TextBlock Text="{Binding CoverLetter}"
+                           IsVisible="{Binding !HasCover}"
+                           FontSize="108"
+                           FontWeight="Bold"
+                           Foreground="#22FFFFFF"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Bottom"
+                           Margin="0,0,18,-24" />
+                <Image Source="{Binding CoverImage, Converter={StaticResource BytesToBitmap}}"
+                       IsVisible="{Binding HasCover}"
+                       Stretch="UniformToFill" />
+              </Panel>
+            </Border>
+
+            <!-- Название и бейдж -->
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+              <TextBlock Text="{Binding Title}"
+                         FontSize="22"
+                         FontWeight="Bold"
+                         TextWrapping="Wrap"
+                         VerticalAlignment="Center" />
+
+              <Border Grid.Column="1"
+                      Classes="badge verified"
+                      IsVisible="{Binding IsVerified}"
+                      VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                  <Path Data="M5 12l4 4 8-8"
+                        Width="11" Height="11"
+                        Stretch="Uniform"
+                        Stroke="{DynamicResource GreenTextBrush}"
+                        StrokeThickness="2" />
+                  <TextBlock Text="Проверено"
+                             FontSize="10"
+                             FontWeight="SemiBold"
+                             Foreground="{DynamicResource GreenTextBrush}" />
+                </StackPanel>
+              </Border>
+            </Grid>
+
+            <!-- Автор и дата -->
+            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+              <Border Width="28" Height="28"
+                      CornerRadius="14"
+                      ClipToBounds="True"
+                      Background="{Binding AuthorAvatarBrush}"
+                      VerticalAlignment="Center">
+                <Panel>
+                  <TextBlock Text="{Binding AuthorInitials}"
+                             FontSize="10.5"
+                             FontWeight="Bold"
+                             Foreground="White"
+                             HorizontalAlignment="Center"
+                             VerticalAlignment="Center" />
+                  <Image Source="{Binding AuthorAvatarUrl, Converter={StaticResource UrlToBitmap}}"
+                         IsVisible="{Binding HasAuthorAvatar}"
+                         Stretch="UniformToFill" />
+                </Panel>
+              </Border>
+
+              <TextBlock Text="{Binding AuthorName}"
+                         FontSize="12.5"
+                         FontWeight="SemiBold"
+                         VerticalAlignment="Center" />
+              <TextBlock Text="{Binding AuthorRoleText}"
+                         IsVisible="{Binding ShowAuthorRole}"
+                         FontSize="12"
+                         Foreground="{DynamicResource MutedBrush}"
+                         VerticalAlignment="Center" />
+              <TextBlock Text="·"
+                         FontSize="12"
+                         Foreground="{DynamicResource DimBrush}"
+                         VerticalAlignment="Center" />
+              <TextBlock Text="{Binding CreatedDateText}"
+                         FontSize="12"
+                         Foreground="{DynamicResource MutedBrush}"
+                         VerticalAlignment="Center" />
+            </StackPanel>
+
+            <!-- Теги -->
+            <ItemsControl ItemsSource="{Binding Tags}"
+                          IsVisible="{Binding HasTags}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <WrapPanel />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <Border Classes="tag">
+                    <TextBlock Text="{Binding}"
+                               FontSize="10.5"
+                               Foreground="#9FB0C3" />
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- Действия -->
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Classes="primary" Padding="14,0">
+                <StackPanel Orientation="Horizontal" Spacing="7">
+                  <Path Data="M4 20h4L20 8a2.8 2.8 0 0 0-4-4L4 16z"
+                        Width="12" Height="12"
+                        Stretch="Uniform"
+                        VerticalAlignment="Center"
+                        Stroke="White"
+                        StrokeThickness="1.6" />
+                  <TextBlock Text="{Binding PrimaryActionText}"
+                             FontSize="12.5"
+                             Foreground="White"
+                             VerticalAlignment="Center" />
+                </StackPanel>
+              </Button>
+
+              <Button Classes="ghost">
+                <StackPanel Orientation="Horizontal" Spacing="7">
+                  <Path Data="M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M8.6 13.5l6.8 4 M15.4 6.5l-6.8 4"
+                        Width="12" Height="12"
+                        Stretch="Uniform"
+                        VerticalAlignment="Center"
+                        Stroke="{Binding $parent[Button].Foreground}"
+                        StrokeThickness="1.6" />
+                  <TextBlock Text="Поделиться"
+                             FontSize="12.5"
+                             VerticalAlignment="Center"
+                             Foreground="{Binding $parent[Button].Foreground}" />
+                </StackPanel>
+              </Button>
+            </StackPanel>
+
+            <!-- Вкладки -->
+            <Border BorderBrush="{DynamicResource Border2Brush}"
+                    BorderThickness="0,0,0,1"
+                    Margin="0,4,0,0">
+              <StackPanel Orientation="Horizontal" Spacing="26">
+
+                <Grid Height="44">
+                  <Button Classes="tab"
+                          Classes.active="{Binding IsDescriptionTab}"
+                          Command="{Binding ShowDescriptionCommand}">
+                    <TextBlock Text="Описание"
+                               FontSize="13.5"
+                               VerticalAlignment="Center"
+                               Foreground="{Binding $parent[Button].Foreground}" />
+                  </Button>
+                  <Border Height="2"
+                          Background="#F78166"
+                          VerticalAlignment="Bottom"
+                          IsVisible="{Binding IsDescriptionTab}" />
+                </Grid>
+
+                <Grid Height="44">
+                  <Button Classes="tab"
+                          Classes.active="{Binding IsReviewsTab}"
+                          Command="{Binding ShowReviewsCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                      <TextBlock Text="Отзывы"
+                                 FontSize="13.5"
+                                 VerticalAlignment="Center"
+                                 Foreground="{Binding $parent[Button].Foreground}" />
+                      <Border Classes="tabcount">
+                        <TextBlock Text="{Binding ReviewsCount}"
+                                   FontSize="10.5"
+                                   Foreground="{DynamicResource MutedBrush}"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+                      </Border>
+                    </StackPanel>
+                  </Button>
+                  <Border Height="2"
+                          Background="#F78166"
+                          VerticalAlignment="Bottom"
+                          IsVisible="{Binding IsReviewsTab}" />
+                </Grid>
+
+                <Grid Height="44">
+                  <Button Classes="tab"
+                          Classes.active="{Binding IsCommentsTab}"
+                          Command="{Binding ShowCommentsCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                      <TextBlock Text="Комментарии"
+                                 FontSize="13.5"
+                                 VerticalAlignment="Center"
+                                 Foreground="{Binding $parent[Button].Foreground}" />
+                      <Border Classes="tabcount">
+                        <TextBlock Text="{Binding CommentsCount}"
+                                   FontSize="10.5"
+                                   Foreground="{DynamicResource MutedBrush}"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+                      </Border>
+                    </StackPanel>
+                  </Button>
+                  <Border Height="2"
+                          Background="#F78166"
+                          VerticalAlignment="Bottom"
+                          IsVisible="{Binding IsCommentsTab}" />
+                </Grid>
+
+              </StackPanel>
+            </Border>
+
+            <!-- ===== Вкладка «Описание» ===== -->
+            <StackPanel IsVisible="{Binding IsDescriptionTab}" Spacing="8">
+              <md:MarkdownScrollViewer Markdown="{Binding FullDescription}"
+                                       IsVisible="{Binding HasDescription}"
+                                       HorizontalAlignment="Stretch" />
+              <TextBlock Text="Описание пока не заполнено."
+                         IsVisible="{Binding !HasDescription}"
+                         FontSize="12.5"
+                         Foreground="{DynamicResource MutedBrush}" />
+            </StackPanel>
+
+            <!-- ===== Вкладка «Отзывы» ===== -->
+            <StackPanel IsVisible="{Binding IsReviewsTab}" Spacing="10">
+              <ItemsControl ItemsSource="{Binding Reviews}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:ProjectReviewViewModel">
+                    <Border Classes="row" Margin="0,0,0,8" Padding="14,12">
+                      <StackPanel Spacing="9">
+
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                          <Border Width="32" Height="32"
+                                  CornerRadius="16"
+                                  ClipToBounds="True"
+                                  Background="{Binding AvatarBrush}"
+                                  VerticalAlignment="Top">
+                            <TextBlock Text="{Binding AuthorInitials}"
+                                       FontSize="11"
+                                       FontWeight="Bold"
+                                       Foreground="White"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center" />
+                          </Border>
+
+                          <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" Spacing="7">
+                              <TextBlock Text="{Binding AuthorName}"
+                                         FontSize="13"
+                                         FontWeight="SemiBold"
+                                         VerticalAlignment="Center" />
+                              <Border Classes="badge teacher"
+                                      IsVisible="{Binding ShowBadge}"
+                                      VerticalAlignment="Center">
+                                <TextBlock Text="{Binding BadgeText}"
+                                           FontSize="9.5"
+                                           Foreground="#D2A8FF" />
+                              </Border>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                              <TextBlock Text="{Binding AuthorRoleText}"
+                                         IsVisible="{Binding ShowRole}"
+                                         FontSize="11"
+                                         Foreground="{DynamicResource MutedBrush}" />
+                              <TextBlock Text="·"
+                                         IsVisible="{Binding !IsTeacher}"
+                                         FontSize="11"
+                                         Foreground="{DynamicResource DimBrush}" />
+                              <TextBlock Text="{Binding CreatedDateText}"
+                                         FontSize="11"
+                                         Foreground="{DynamicResource MutedBrush}" />
+                            </StackPanel>
+                          </StackPanel>
+
+                          <StackPanel Grid.Column="2" VerticalAlignment="Top">
+                            <TextBlock Text="{Binding OverallScoreText}"
+                                       FontSize="18"
+                                       FontWeight="Bold"
+                                       HorizontalAlignment="Right" />
+                            <TextBlock Text="из 5"
+                                       FontSize="10"
+                                       Foreground="{DynamicResource DimBrush}"
+                                       HorizontalAlignment="Right" />
+                          </StackPanel>
+                        </Grid>
+
+                        <ItemsControl ItemsSource="{Binding Criteria}">
+                          <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                              <WrapPanel />
+                            </ItemsPanelTemplate>
+                          </ItemsControl.ItemsPanel>
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CriterionChipViewModel">
+                              <Border Classes="tag" Margin="0,0,4,0">
+                                <TextBlock Text="{Binding Text}"
+                                           FontSize="10.5"
+                                           Foreground="#9FB0C3" />
+                              </Border>
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <TextBlock Text="{Binding Text}"
+                                   FontSize="12.5"
+                                   Foreground="{DynamicResource MutedBrush}"
+                                   TextWrapping="Wrap" />
+                      </StackPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+
+              <Border IsVisible="{Binding ShowReviewsEmpty}"
+                      Background="{DynamicResource PanelBrush}"
+                      BorderBrush="{DynamicResource StrokeBrush}"
+                      BorderThickness="1"
+                      CornerRadius="6"
+                      Padding="28">
+                <StackPanel Spacing="6" HorizontalAlignment="Center">
+                  <TextBlock Text="Отзывов пока нет"
+                             FontSize="14"
+                             FontWeight="SemiBold"
+                             HorizontalAlignment="Center" />
+                  <TextBlock Text="Станьте первым, кто оценит этот проект."
+                             FontSize="12"
+                             Foreground="{DynamicResource MutedBrush}"
+                             HorizontalAlignment="Center" />
+                </StackPanel>
+              </Border>
+            </StackPanel>
+
+            <!-- ===== Вкладка «Комментарии» ===== -->
+            <StackPanel IsVisible="{Binding IsCommentsTab}" Spacing="10">
+              <ItemsControl ItemsSource="{Binding Comments}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:ProjectCommentViewModel">
+                    <Border Classes="row" Margin="0,0,0,8" Padding="14,12">
+                      <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                        <Border Width="32" Height="32"
+                                CornerRadius="16"
+                                ClipToBounds="True"
+                                Background="{Binding AvatarBrush}"
+                                VerticalAlignment="Top">
+                          <TextBlock Text="{Binding AuthorInitials}"
+                                     FontSize="11"
+                                     FontWeight="Bold"
+                                     Foreground="White"
+                                     HorizontalAlignment="Center"
+                                     VerticalAlignment="Center" />
+                        </Border>
+
+                        <StackPanel Grid.Column="1" Spacing="4">
+                          <StackPanel Orientation="Horizontal" Spacing="7">
+                            <TextBlock Text="{Binding AuthorName}"
+                                       FontSize="13"
+                                       FontWeight="SemiBold"
+                                       VerticalAlignment="Center" />
+                            <Border Classes="badge teacher"
+                                    IsVisible="{Binding ShowBadge}"
+                                    VerticalAlignment="Center">
+                              <TextBlock Text="{Binding BadgeText}"
+                                         FontSize="9.5"
+                                         Foreground="#D2A8FF" />
+                            </Border>
+                          </StackPanel>
+
+                          <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock Text="{Binding AuthorRoleText}"
+                                       IsVisible="{Binding ShowRole}"
+                                       FontSize="11"
+                                       Foreground="{DynamicResource MutedBrush}" />
+                            <TextBlock Text="·"
+                                       IsVisible="{Binding !IsTeacher}"
+                                       FontSize="11"
+                                       Foreground="{DynamicResource DimBrush}" />
+                            <TextBlock Text="{Binding CreatedDateText}"
+                                       FontSize="11"
+                                       Foreground="{DynamicResource MutedBrush}" />
+                          </StackPanel>
+
+                          <TextBlock Text="{Binding Text}"
+                                     FontSize="12.5"
+                                     Foreground="{DynamicResource MutedBrush}"
+                                     TextWrapping="Wrap" />
+                        </StackPanel>
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+
+              <Border IsVisible="{Binding ShowCommentsEmpty}"
+                      Background="{DynamicResource PanelBrush}"
+                      BorderBrush="{DynamicResource StrokeBrush}"
+                      BorderThickness="1"
+                      CornerRadius="6"
+                      Padding="28">
+                <StackPanel Spacing="6" HorizontalAlignment="Center">
+                  <TextBlock Text="Комментариев пока нет"
+                             FontSize="14"
+                             FontWeight="SemiBold"
+                             HorizontalAlignment="Center" />
+                  <TextBlock Text="Здесь появятся вопросы и замечания к проекту."
+                             FontSize="12"
+                             Foreground="{DynamicResource MutedBrush}"
+                             HorizontalAlignment="Center" />
+                </StackPanel>
+              </Border>
+            </StackPanel>
+
+          </StackPanel>
+        </StackPanel>
+
+        <!-- ===== Правая колонка ===== -->
+        <StackPanel Grid.Column="1"
+                    Spacing="16"
+                    IsVisible="{Binding IsLoaded}">
+
+          <!-- Рейтинг -->
+          <Border Classes="card">
+            <StackPanel Spacing="10">
+              <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Bottom">
+                <TextBlock Text="{Binding RatingText}"
+                           FontSize="30"
+                           FontWeight="Bold" />
+                <TextBlock Text="/ 5"
+                           FontSize="13"
+                           Foreground="{DynamicResource MutedBrush}"
+                           VerticalAlignment="Bottom"
+                           Margin="0,0,0,4" />
+              </StackPanel>
+
+              <StackPanel Orientation="Horizontal" Spacing="1">
+                <TextBlock Text="{Binding FilledStarsText}"
+                           FontSize="16"
+                           Foreground="{DynamicResource StarBrush}" />
+                <TextBlock Text="{Binding EmptyStarsText}"
+                           FontSize="16"
+                           Foreground="{DynamicResource DimBrush}" />
+              </StackPanel>
+
+              <TextBlock Text="{Binding ReviewsCountText}"
+                         FontSize="11.5"
+                         Foreground="{DynamicResource MutedBrush}" />
+
+              <ItemsControl ItemsSource="{Binding RatingBars}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:RatingBarViewModel">
+                    <Grid ColumnDefinitions="12,*,24"
+                          ColumnSpacing="8"
+                          Height="16">
+                      <TextBlock Text="{Binding Stars}"
+                                 FontSize="10.5"
+                                 Foreground="{DynamicResource MutedBrush}"
+                                 VerticalAlignment="Center" />
+                      <Border Grid.Column="1"
+                              Height="4"
+                              Background="#21262D"
+                              CornerRadius="2"
+                              VerticalAlignment="Center">
+                        <Border Height="4"
+                                Background="{DynamicResource StarBrush}"
+                                CornerRadius="2"
+                                HorizontalAlignment="Left"
+                                Width="{Binding Width}" />
+                      </Border>
+                      <TextBlock Grid.Column="2"
+                                 Text="{Binding Count}"
+                                 FontSize="10.5"
+                                 Foreground="{DynamicResource MutedBrush}"
+                                 TextAlignment="Right"
+                                 VerticalAlignment="Center" />
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+
+              <Border Height="1"
+                      Background="{DynamicResource Border2Brush}"
+                      Margin="0,4" />
+
+              <ItemsControl ItemsSource="{Binding Criteria}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:CriterionRowViewModel">
+                    <Grid ColumnDefinitions="*,Auto" Height="20">
+                      <TextBlock Text="{Binding Label}"
+                                 FontSize="11.5"
+                                 Foreground="{DynamicResource MutedBrush}"
+                                 VerticalAlignment="Center" />
+                      <TextBlock Grid.Column="1"
+                                 Text="{Binding ValueText}"
+                                 FontSize="11.5"
+                                 FontWeight="SemiBold"
+                                 VerticalAlignment="Center" />
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Border>
+
+          <!-- О проекте -->
+          <Border Classes="card">
+            <StackPanel Spacing="10">
+              <TextBlock Classes="sectionlabel"
+                         Text="О ПРОЕКТЕ" />
+
+              <Grid ColumnDefinitions="Auto,*"
+                    RowDefinitions="Auto,Auto,Auto,Auto"
+                    RowSpacing="8"
+                    ColumnSpacing="12">
+
+                <TextBlock Text="Автор"
+                           FontSize="11.5"
+                           Foreground="{DynamicResource MutedBrush}"
+                           VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1"
+                           Text="{Binding AuthorName}"
+                           FontSize="11.5"
+                           HorizontalAlignment="Right"
+                           TextTrimming="CharacterEllipsis"
+                           VerticalAlignment="Center" />
+
+                <TextBlock Grid.Row="1"
+                           Text="Опубликован"
+                           FontSize="11.5"
+                           Foreground="{DynamicResource MutedBrush}"
+                           VerticalAlignment="Center" />
+                <TextBlock Grid.Row="1"
+                           Grid.Column="1"
+                           Text="{Binding PublishedDateText}"
+                           FontSize="11.5"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Center" />
+
+                <TextBlock Grid.Row="2"
+                           Text="Стек"
+                           FontSize="11.5"
+                           Foreground="{DynamicResource MutedBrush}"
+                           VerticalAlignment="Center" />
+                <TextBlock Grid.Row="2"
+                           Grid.Column="1"
+                           Text="{Binding StackText}"
+                           FontSize="11.5"
+                           HorizontalAlignment="Right"
+                           TextTrimming="CharacterEllipsis"
+                           VerticalAlignment="Center" />
+
+                <TextBlock Grid.Row="3"
+                           Text="Ссылки"
+                           FontSize="11.5"
+                           Foreground="{DynamicResource MutedBrush}"
+                           VerticalAlignment="Center" />
+
+                <ItemsControl Grid.Row="3"
+                              Grid.Column="1"
+                              ItemsSource="{Binding Links}"
+                              IsVisible="{Binding HasLinks}"
+                              HorizontalAlignment="Right">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <StackPanel Orientation="Horizontal" Spacing="4" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ProjectLinkViewModel">
+                      <StackPanel Orientation="Horizontal" Spacing="4">
+                        <TextBlock Text="·"
+                                   IsVisible="{Binding HasSeparator}"
+                                   FontSize="11.5"
+                                   Foreground="{DynamicResource DimBrush}"
+                                   VerticalAlignment="Center" />
+                        <Button Classes="link"
+                                Content="{Binding Title}"
+                                Command="{Binding OpenCommand}" />
+                      </StackPanel>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock Grid.Row="3"
+                           Grid.Column="1"
+                           Text="—"
+                           IsVisible="{Binding !HasLinks}"
+                           FontSize="11.5"
+                           Foreground="{DynamicResource DimBrush}"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Center" />
+              </Grid>
+            </StackPanel>
+          </Border>
+
+          <!-- Загрузить и звезда -->
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <Button Classes="primary"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center">
+              <StackPanel Orientation="Horizontal" Spacing="7">
+                <Path Data="M12 3v12 M7 10l5 5 5-5 M5 21h14"
+                      Width="12" Height="12"
+                      Stretch="Uniform"
+                      VerticalAlignment="Center"
+                      Stroke="White"
+                      StrokeThickness="1.8" />
+                <TextBlock Text="Загрузить проект"
+                           FontSize="12.5"
+                           Foreground="White"
+                           VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+
+            <Button Grid.Column="1"
+                    Classes="star"
+                    Command="{Binding ToggleFavoriteCommand}"
+                    ToolTip.Tip="{Binding FavoriteToolTip}">
+              <TextBlock Text="{Binding FavoriteGlyph}"
+                         FontSize="17"
+                         Foreground="{Binding FavoriteForeground}"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Center" />
+            </Button>
+          </Grid>
+
+        </StackPanel>
+
+      </Grid>
+    </ScrollViewer>
+
+  </Grid>
+</UserControl>

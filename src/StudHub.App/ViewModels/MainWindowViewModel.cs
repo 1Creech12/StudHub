@@ -21,6 +21,11 @@ public partial class MainWindowViewModel : ViewModelBase
     /// <summary>Доменный пользователь — для ролей и признаков аккаунта.</summary>
     private User? _user;
 
+    /// <summary>Экран, с которого открыли карточку проекта — для кнопки «Назад».</summary>
+    private object? _previousPage;
+    private bool _previousShowcaseActive;
+    private bool _previousMyProjectsActive;
+
     [ObservableProperty]
     private object? _currentPage;
 
@@ -41,6 +46,9 @@ public partial class MainWindowViewModel : ViewModelBase
         Showcase = new ShowcaseViewModel(database);
         MyProjects = new MyProjectsViewModel(database, session);
         Login = new LoginViewModel(this);
+
+        Showcase.ProjectOpenRequested += projectId => _ = OpenProjectAsync(projectId);
+        MyProjects.ProjectOpenRequested += projectId => _ = OpenProjectAsync(projectId);
 
         Bookmarks.CollectionChanged += (_, _) => OnPropertyChanged(nameof(HasBookmarks));
 
@@ -70,9 +78,13 @@ public partial class MainWindowViewModel : ViewModelBase
     /// <summary>Подпись версии в статус-баре: «Alpha v0.0.1».</summary>
     public string AppVersionText => $"Alpha {AppVersion}";
 
-    public string CurrentSectionName => CurrentPage is LoginViewModel
-        ? "Вход"
-        : IsMyProjectsActive ? "Мои проекты" : "Витрина";
+    public string CurrentSectionName => CurrentPage switch
+    {
+        LoginViewModel => "Вход",
+        ProjectDetailViewModel => "Карточка проекта",
+        MyProjectsViewModel => "Мои проекты",
+        _ => "Витрина"
+    };
 
     /// <summary>На экране входа боковая панель скрыта — форма по центру окна.</summary>
     public bool IsSidebarVisible => CurrentPage is not LoginViewModel;
@@ -157,6 +169,44 @@ public partial class MainWindowViewModel : ViewModelBase
         await MyProjects.InitializeAsync();
     }
 
+    /// <summary>Открывает карточку проекта и запоминает, куда вернёт «Назад».</summary>
+    public async Task OpenProjectAsync(int projectId)
+    {
+        if (_session.CurrentUser is null)
+        {
+            return;
+        }
+
+        _previousPage = CurrentPage;
+        _previousShowcaseActive = IsShowcaseActive;
+        _previousMyProjectsActive = IsMyProjectsActive;
+
+        // Раздел, из которого открыли карточку, остаётся подсвеченным в меню.
+        var detail = new ProjectDetailViewModel(
+            _database,
+            _session,
+            projectId,
+            IsMyProjectsActive ? "Мои проекты" : "Витрина",
+            GoBackFromProject);
+
+        CurrentPage = detail;
+
+        await detail.InitializeAsync();
+    }
+
+    private void GoBackFromProject()
+    {
+        CurrentPage = _previousPage ?? Showcase;
+        IsShowcaseActive = _previousShowcaseActive;
+        IsMyProjectsActive = _previousMyProjectsActive;
+
+        // После карточки могли изменить избранное — обновляем вкладки.
+        if (CurrentPage is MyProjectsViewModel)
+        {
+            _ = MyProjects.InitializeAsync();
+        }
+    }
+
     [RelayCommand]
     private void SignOut()
     {
@@ -165,6 +215,9 @@ public partial class MainWindowViewModel : ViewModelBase
         CurrentUser = null;
         IsShowcaseActive = false;
         IsMyProjectsActive = false;
+        _previousPage = null;
+        _previousShowcaseActive = false;
+        _previousMyProjectsActive = false;
         Bookmarks.Clear();
         CurrentPage = Login;
     }
@@ -190,7 +243,10 @@ public partial class MainWindowViewModel : ViewModelBase
 
             foreach (var card in cards)
             {
-                Bookmarks.Add(ProjectCardViewModel.FromModel(card, isNew: false));
+                Bookmarks.Add(ProjectCardViewModel.FromModel(
+                    card,
+                    isNew: false,
+                    onOpen: projectId => _ = OpenProjectAsync(projectId)));
             }
         }
         catch
