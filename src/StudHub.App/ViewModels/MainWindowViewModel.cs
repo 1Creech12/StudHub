@@ -69,6 +69,24 @@ public partial class MainWindowViewModel : ViewModelBase
 
     public bool HasBookmarks => Bookmarks.Count > 0;
 
+    /// <summary>Короткое сообщение под закладками: результат перетаскивания.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasBookmarkMessage))]
+    [NotifyPropertyChangedFor(nameof(ShowBookmarkError))]
+    [NotifyPropertyChangedFor(nameof(ShowBookmarkSuccess))]
+    private string? _bookmarkMessage;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowBookmarkError))]
+    [NotifyPropertyChangedFor(nameof(ShowBookmarkSuccess))]
+    private bool _bookmarkMessageIsError;
+
+    public bool HasBookmarkMessage => !string.IsNullOrWhiteSpace(BookmarkMessage);
+
+    public bool ShowBookmarkError => HasBookmarkMessage && BookmarkMessageIsError;
+
+    public bool ShowBookmarkSuccess => HasBookmarkMessage && !BookmarkMessageIsError;
+
     /// <summary>Статус-бар: связь есть. Пока всегда true.</summary>
     public bool IsOnline => true;
 
@@ -218,8 +236,85 @@ public partial class MainWindowViewModel : ViewModelBase
         _previousPage = null;
         _previousShowcaseActive = false;
         _previousMyProjectsActive = false;
+        BookmarkMessage = null;
         Bookmarks.Clear();
         CurrentPage = Login;
+    }
+
+    /// <summary>
+    /// Добавляет проект в закладки (drag-and-drop в сайдбар). Правила —
+    /// в <see cref="BookmarkService"/>: только свои проекты и не больше 8.
+    /// </summary>
+    public async Task AddBookmarkAsync(int projectId)
+    {
+        if (_session.CurrentUser is not { } user)
+        {
+            return;
+        }
+
+        try
+        {
+            await using var context = _database.CreateContext();
+            var result = await new BookmarkService(context).AddAsync(user.Id, projectId);
+
+            if (!result.Success)
+            {
+                ShowBookmarkMessage(result.Error ?? "Не удалось добавить закладку.", isError: true);
+                return;
+            }
+
+            await LoadBookmarksAsync();
+            ShowBookmarkMessage("Проект добавлен в закладки.", isError: false);
+        }
+        catch
+        {
+            ShowBookmarkMessage("База данных недоступна — закладка не добавлена.", isError: true);
+        }
+    }
+
+    /// <summary>Убирает проект из закладок по крестику в сайдбаре.</summary>
+    private async Task RemoveBookmarkAsync(int projectId)
+    {
+        if (_session.CurrentUser is not { } user)
+        {
+            return;
+        }
+
+        try
+        {
+            await using var context = _database.CreateContext();
+            var result = await new BookmarkService(context).RemoveAsync(user.Id, projectId);
+
+            if (!result.Success)
+            {
+                ShowBookmarkMessage(result.Error ?? "Не удалось убрать закладку.", isError: true);
+                return;
+            }
+
+            await LoadBookmarksAsync();
+            ShowBookmarkMessage("Проект убран из закладок.", isError: false);
+        }
+        catch
+        {
+            ShowBookmarkMessage("База данных недоступна — закладка не убрана.", isError: true);
+        }
+    }
+
+    private int _bookmarkMessageVersion;
+
+    /// <summary>Показывает сообщение под закладками и убирает его через 4 секунды.</summary>
+    private async void ShowBookmarkMessage(string text, bool isError)
+    {
+        BookmarkMessage = text;
+        BookmarkMessageIsError = isError;
+
+        var version = ++_bookmarkMessageVersion;
+        await Task.Delay(TimeSpan.FromSeconds(4));
+
+        if (version == _bookmarkMessageVersion)
+        {
+            BookmarkMessage = null;
+        }
     }
 
     /// <summary>
@@ -246,7 +341,8 @@ public partial class MainWindowViewModel : ViewModelBase
                 Bookmarks.Add(ProjectCardViewModel.FromModel(
                     card,
                     isNew: false,
-                    onOpen: projectId => _ = OpenProjectAsync(projectId)));
+                    onOpen: projectId => _ = OpenProjectAsync(projectId),
+                    onRemoveBookmark: projectId => _ = RemoveBookmarkAsync(projectId)));
             }
         }
         catch

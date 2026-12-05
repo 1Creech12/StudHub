@@ -139,52 +139,95 @@
                 HorizontalContentAlignment="Center"
                 Margin="4,8,4,0" />
 
-        <!-- Закладки: свои проекты в порядке добавления -->
-        <ScrollViewer IsVisible="{Binding HasBookmarks}"
+        <!-- Закладки: свои проекты в порядке добавления, сюда же перетаскивают новые -->
+        <ScrollViewer IsVisible="{Binding IsAuthenticated}"
                       VerticalScrollBarVisibility="Auto"
                       Margin="0,18,0,8">
-          <StackPanel Spacing="4">
-            <TextBlock Classes="navlabel"
-                       Text="Закладки"
-                       Margin="12,0,12,6" />
+          <Border x:Name="BookmarksDropZone"
+                  Classes="bookmarks"
+                  MinHeight="140">
+            <StackPanel Spacing="4">
+              <TextBlock Classes="navlabel"
+                         Text="Закладки"
+                         Margin="12,0,12,6" />
 
-            <ItemsControl ItemsSource="{Binding Bookmarks}">
-              <ItemsControl.ItemTemplate>
-                <DataTemplate x:DataType="vm:ProjectCardViewModel">
-                  <Button Classes="fav"
-                          Command="{Binding OpenCommand}"
-                          HorizontalContentAlignment="Stretch"
-                          ToolTip.Tip="{Binding Title}">
-                    <Grid ColumnDefinitions="24,*" ColumnSpacing="8">
-                      <!-- Аватар создателя проекта; без изображения — кружок с инициалом. -->
-                      <Border Width="24" Height="24"
-                              CornerRadius="12"
-                              ClipToBounds="True"
-                              Background="{Binding AvatarBrush}">
-                        <Panel>
-                          <TextBlock Text="{Binding AuthorInitial}"
-                                     IsVisible="{Binding !HasAuthorAvatar}"
-                                     FontSize="10"
-                                     FontWeight="Bold"
-                                     Foreground="White"
-                                     HorizontalAlignment="Center"
-                                     VerticalAlignment="Center" />
-                          <Image Source="{Binding AuthorAvatarUrl, Converter={StaticResource UrlToBitmap}}"
-                                 IsVisible="{Binding HasAuthorAvatar}"
-                                 Stretch="UniformToFill" />
-                        </Panel>
-                      </Border>
-                      <TextBlock Grid.Column="1"
-                                 Text="{Binding Title}"
-                                 FontSize="12"
-                                 VerticalAlignment="Center"
-                                 TextTrimming="CharacterEllipsis" />
-                    </Grid>
-                  </Button>
-                </DataTemplate>
-              </ItemsControl.ItemTemplate>
-            </ItemsControl>
-          </StackPanel>
+              <ItemsControl ItemsSource="{Binding Bookmarks}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:ProjectCardViewModel">
+                    <Border Classes="bookmarkrow"
+                            ToolTip.Tip="{Binding Title}"
+                            Margin="0,0,0,2">
+                      <Grid ColumnDefinitions="*,22">
+                        <Button Classes="favrow"
+                                Command="{Binding OpenCommand}"
+                                HorizontalContentAlignment="Stretch">
+                          <Grid ColumnDefinitions="24,*" ColumnSpacing="8">
+                            <!-- Аватар создателя проекта; без изображения — кружок с инициалом. -->
+                            <Border Width="24" Height="24"
+                                    CornerRadius="12"
+                                    ClipToBounds="True"
+                                    Background="{Binding AvatarBrush}">
+                              <Panel>
+                                <TextBlock Text="{Binding AuthorInitial}"
+                                           IsVisible="{Binding !HasAuthorAvatar}"
+                                           FontSize="10"
+                                           FontWeight="Bold"
+                                           Foreground="White"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" />
+                                <Image Source="{Binding AuthorAvatarUrl, Converter={StaticResource UrlToBitmap}}"
+                                       IsVisible="{Binding HasAuthorAvatar}"
+                                       Stretch="UniformToFill" />
+                              </Panel>
+                            </Border>
+                            <TextBlock Grid.Column="1"
+                                       Text="{Binding Title}"
+                                       FontSize="12"
+                                       VerticalAlignment="Center"
+                                       TextTrimming="CharacterEllipsis" />
+                          </Grid>
+                        </Button>
+
+                        <!-- Крестик появляется при наведении на строку -->
+                        <Button Grid.Column="1"
+                                Classes="bookmarkremove"
+                                Command="{Binding RemoveBookmarkCommand}"
+                                ToolTip.Tip="Убрать из закладок">
+                          <Path Data="M6 6l12 12 M18 6L6 18"
+                                Width="9" Height="9"
+                                Stretch="Uniform"
+                                Stroke="{Binding $parent[Button].Foreground}"
+                                StrokeThickness="1.8" />
+                        </Button>
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+
+              <!-- Пустой список — подсказка, что сюда можно перетаскивать -->
+              <TextBlock Text="Перетащите свой проект сюда"
+                         IsVisible="{Binding !HasBookmarks}"
+                         FontSize="11"
+                         Foreground="{DynamicResource DimBrush}"
+                         TextWrapping="Wrap"
+                         Margin="12,2,12,6" />
+
+              <!-- Результат добавления или удаления закладки -->
+              <TextBlock Text="{Binding BookmarkMessage}"
+                         IsVisible="{Binding ShowBookmarkError}"
+                         FontSize="10.5"
+                         Foreground="#F85149"
+                         TextWrapping="Wrap"
+                         Margin="12,4,12,0" />
+              <TextBlock Text="{Binding BookmarkMessage}"
+                         IsVisible="{Binding ShowBookmarkSuccess}"
+                         FontSize="10.5"
+                         Foreground="{DynamicResource GreenTextBrush}"
+                         TextWrapping="Wrap"
+                         Margin="12,4,12,0" />
+            </StackPanel>
+          </Border>
         </ScrollViewer>
 
       </DockPanel>

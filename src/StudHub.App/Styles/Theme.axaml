@@ -100,6 +100,71 @@
     <Setter Property="Background" Value="#1F242C" />
   </Style>
 
+  <!-- закладки в сайдбаре: строка, открытие и крестик удаления -->
+  <Style Selector="Border.bookmarks">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="0,2,0,4" />
+  </Style>
+
+  <Style Selector="Border.bookmarks.dragover">
+    <Setter Property="Background" Value="#12233B" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentTextBrush}" />
+  </Style>
+
+  <Style Selector="Border.bookmarkrow">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="CornerRadius" Value="6" />
+  </Style>
+
+  <Style Selector="Border.bookmarkrow:pointerover">
+    <Setter Property="Background" Value="#1F242C" />
+  </Style>
+
+  <Style Selector="Button.favrow">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="8,5" />
+    <Setter Property="CornerRadius" Value="6" />
+  </Style>
+
+  <Style Selector="Button.favrow:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+
+  <Style Selector="Button.bookmarkremove">
+    <Setter Property="Width" Value="22" />
+    <Setter Property="Height" Value="22" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Opacity" Value="0" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+  </Style>
+
+  <!-- Крестик виден только при наведении на строку закладки -->
+  <Style Selector="Border.bookmarkrow:pointerover Button.bookmarkremove">
+    <Setter Property="Opacity" Value="1" />
+    <Setter Property="IsHitTestVisible" Value="True" />
+  </Style>
+
+  <Style Selector="Button.bookmarkremove:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#2D333B" />
+  </Style>
+
+  <Style Selector="Button.bookmarkremove:pointerover">
+    <Setter Property="Foreground" Value="#F85149" />
+  </Style>
+
   <Style Selector="Button.icon">
     <Setter Property="Width" Value="28" />
     <Setter Property="Height" Value="28" />
