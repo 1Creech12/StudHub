@@ -1,4 +1,6 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
+using StudHub.Data.Models;
 using StudHub.Data.Security;
 using StudHub.Domain.Entities;
 using StudHub.Domain.Enums;
@@ -48,6 +50,43 @@ public class AccountService
         }
 
         return OperationResult<User>.Ok(user);
+    }
+
+    /// <summary>
+    /// Все пользователи для админского экрана, при необходимости — поиск
+    /// по логину или имени без учёта регистра.
+    /// </summary>
+    public async Task<IReadOnlyList<UserListItem>> GetUsersAsync(
+        string? search = null,
+        CancellationToken cancellationToken = default)
+    {
+        var query = _db.Users.AsNoTracking();
+
+        var term = search?.Trim();
+
+        if (!string.IsNullOrEmpty(term))
+        {
+            query = query.Where(u =>
+                u.Login.Contains(term) ||
+                u.Name.Contains(term));
+        }
+
+        var rows = await query
+            .OrderBy(u => u.Name)
+            .ThenBy(u => u.Login)
+            .ToListAsync(cancellationToken);
+
+        return rows
+            .Select(u => new UserListItem
+            {
+                Id = u.Id,
+                Login = u.Login,
+                Name = u.Name,
+                Role = u.Role,
+                CreatedAt = u.CreatedAt,
+                AvatarUrl = u.AvatarUrl
+            })
+            .ToList();
     }
 
     /// <summary>Создание аккаунта администратором.</summary>
@@ -222,6 +261,125 @@ public class AccountService
         await _db.SaveChangesAsync(cancellationToken);
 
         return OperationResult.Ok();
+    }
+
+    /// <summary>
+    /// Удаляет аккаунт вместе с его проектами. Отзывы, комментарии,
+    /// избранное и закладки уходят каскадом, а рейтинги чужих проектов,
+    /// где пользователь оставлял отзывы, пересчитываются.
+    /// </summary>
+    public async Task<OperationResult> DeleteUserAsync(
+        int actorId,
+        int userId,
+        CancellationToken cancellationToken = default)
+    {
+        var actorError = await CheckAdminAsync(actorId, cancellationToken);
+        if (actorError is not null)
+        {
+            return OperationResult.Fail(actorError);
+        }
+
+        if (actorId == userId)
+        {
+            return OperationResult.Fail("Нельзя удалить собственный аккаунт.");
+        }
+
+        var user = await _db.Users
+            .FirstOrDefaultAsync(u => u.Id == userId, cancellationToken);
+
+        if (user is null)
+        {
+            return OperationResult.Fail("Пользователь не найден.");
+        }
+
+        if (user.Role == UserRole.Admin)
+        {
+            var admins = await _db.Users
+                .CountAsync(u => u.Role == UserRole.Admin, cancellationToken);
+
+            if (admins <= 1)
+            {
+                return OperationResult.Fail("Нельзя удалить последнего администратора.");
+            }
+        }
+
+        var projects = await _db.Projects
+            .Where(p => p.AuthorId == userId)
+            .ToListAsync(cancellationToken);
+
+        var projectIds = projects.Select(p => p.Id).ToList();
+
+        // Чужие проекты, рейтинг которых изменится после удаления отзывов.
+        var impactedProjectIds = await _db.Reviews
+            .Where(r => r.AuthorId == userId && !projectIds.Contains(r.ProjectId))
+            .Select(r => r.ProjectId)
+            .Distinct()
+            .ToListAsync(cancellationToken);
+
+        var ownTransaction = _db.Database.CurrentTransaction is null;
+        IDbContextTransaction? transaction = null;
+
+        if (ownTransaction)
+        {
+            transaction = await _db.Database.BeginTransactionAsync(cancellationToken);
+        }
+
+        try
+        {
+            if (projects.Count > 0)
+            {
+                _db.Projects.RemoveRange(projects);
+            }
+
+            _db.Users.Remove(user);
+            await _db.SaveChangesAsync(cancellationToken);
+
+            if (impactedProjectIds.Count > 0)
+            {
+                var impacted = await _db.Projects
+                    .Where(p => impactedProjectIds.Contains(p.Id) && !p.IsDeleted)
+                    .ToListAsync(cancellationToken);
+
+                foreach (var project in impacted)
+                {
+                    var reviews = await _db.Reviews
+                        .Where(r => r.ProjectId == project.Id)
+                        .ToListAsync(cancellationToken);
+
+                    var published = reviews.Where(r => !r.IsHidden).ToList();
+
+                    project.Rating = RatingCalculator.ProjectRating(published);
+                    project.ReviewsCount = published.Count;
+                    project.UpdatedAt = DateTime.UtcNow;
+                }
+
+                await _db.SaveChangesAsync(cancellationToken);
+            }
+
+            if (transaction is not null)
+            {
+                await transaction.CommitAsync(cancellationToken);
+            }
+
+            return OperationResult.Ok();
+        }
+        catch (DbUpdateException)
+        {
+            if (transaction is not null)
+            {
+                await transaction.RollbackAsync(cancellationToken);
+            }
+
+            return OperationResult.Fail(
+                "Не удалось удалить пользователя: у него остались связанные данные.");
+        }
+        finally
+        {
+            if (transaction is not null)
+            {
+                await transaction.DisposeAsync();
+            }
+        }
     }
 
     private async Task<string?> CheckAdminAsync(int actorId, CancellationToken cancellationToken)
