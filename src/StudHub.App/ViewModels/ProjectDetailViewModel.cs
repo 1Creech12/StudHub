@@ -56,6 +56,16 @@ public partial class ProjectDetailViewModel : ViewModelBase
     private ProjectDetailSection _activeSection = ProjectDetailSection.Description;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasOverlay))]
+    [NotifyPropertyChangedFor(nameof(HasReviewEditor))]
+    private ReviewEditorViewModel? _reviewEditor;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasOverlay))]
+    [NotifyPropertyChangedFor(nameof(HasCommentEditor))]
+    private CommentEditorViewModel? _commentEditor;
+
+    [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Subtitle))]
     [NotifyPropertyChangedFor(nameof(CoverLetter))]
     private string _title = string.Empty;
@@ -156,6 +166,13 @@ public partial class ProjectDetailViewModel : ViewModelBase
     public IReadOnlyList<CriterionRowViewModel> Criteria => _criteria;
 
     public bool HasError => !string.IsNullOrWhiteSpace(Error);
+
+    /// <summary>Поверх карточки открыта форма отзыва или комментария.</summary>
+    public bool HasOverlay => ReviewEditor is not null || CommentEditor is not null;
+
+    public bool HasReviewEditor => ReviewEditor is not null;
+
+    public bool HasCommentEditor => CommentEditor is not null;
 
     /// <summary>Данные загружены — можно показывать карточку.</summary>
     public bool IsLoaded => !IsLoading && !HasError;
@@ -318,14 +335,110 @@ public partial class ProjectDetailViewModel : ViewModelBase
     [RelayCommand]
     private void Back() => _goBack();
 
-    /// <summary>Своя карточка — открыть форму редактирования; чужая — форма отзыва ещё не реализована.</summary>
+    /// <summary>Своя карточка — открыть форму редактирования; чужая — форму отзыва.</summary>
     [RelayCommand]
-    private void PrimaryAction()
+    private async Task PrimaryActionAsync()
     {
         if (IsOwner)
         {
             EditRequested?.Invoke();
+            return;
         }
+
+        await OpenReviewAsync();
+    }
+
+    /// <summary>Поверх карточки — форма отзыва; существующий отзыв открывается для правки.</summary>
+    [RelayCommand]
+    private async Task OpenReviewAsync()
+    {
+        if (IsOwner)
+        {
+            return;
+        }
+
+        if (_session.CurrentUser is null)
+        {
+            Error = "Нужно войти в аккаунт, чтобы оставить отзыв.";
+            return;
+        }
+
+        var editor = new ReviewEditorViewModel(
+            _database,
+            _session,
+            _projectId,
+            CloseOverlay,
+            OnReviewSavedAsync);
+
+        ReviewEditor = editor;
+        await editor.InitializeAsync();
+    }
+
+    /// <summary>Поверх карточки — форма нового комментария.</summary>
+    [RelayCommand]
+    private void OpenComment()
+    {
+        if (_session.CurrentUser is null)
+        {
+            Error = "Нужно войти в аккаунт, чтобы написать комментарий.";
+            return;
+        }
+
+        CommentEditor = new CommentEditorViewModel(
+            _database,
+            _session,
+            _projectId,
+            Title,
+            CloseOverlay,
+            OnCommentSavedAsync);
+    }
+
+    private void CloseOverlay()
+    {
+        ReviewEditor = null;
+        CommentEditor = null;
+    }
+
+    private async Task OnReviewSavedAsync()
+    {
+        CloseOverlay();
+        await ReloadAsync();
+    }
+
+    private async Task OnCommentSavedAsync()
+    {
+        CloseOverlay();
+        await ReloadAsync();
+    }
+
+    /// <summary>Перечитывает карточку после отзыва или комментария, не сбрасывая вкладку.</summary>
+    private async Task ReloadAsync()
+    {
+        try
+        {
+            await using var context = _database.CreateContext();
+
+            var project = await new ProjectService(context).GetByIdAsync(_projectId);
+
+            if (project is null)
+            {
+                return;
+            }
+
+            ApplyProject(project);
+
+            var reviews = await new ReviewService(context).GetForProjectAsync(_projectId);
+            Replace(Reviews, reviews.Select(review => new ProjectReviewViewModel(review)));
+
+            var comments = await new CommentService(context).GetForProjectAsync(_projectId);
+            Replace(Comments, comments.Select(comment => new ProjectCommentViewModel(comment)));
+        }
+        catch
+        {
+            // Карточка уже показана — при сбое обновления оставляем прежние данные.
+        }
+
+        RefreshState();
     }
 
     [RelayCommand]
