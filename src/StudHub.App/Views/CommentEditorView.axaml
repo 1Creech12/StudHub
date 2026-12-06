@@ -1,0 +1,98 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:StudHub.App.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="520" d:DesignHeight="420"
+             x:Class="StudHub.App.Views.CommentEditorView"
+             x:DataType="vm:CommentEditorViewModel">
+
+  <Border Classes="modal"
+          Width="520"
+          HorizontalAlignment="Center"
+          VerticalAlignment="Center">
+    <Grid RowDefinitions="Auto,*,Auto">
+
+      <!-- ===== Заголовок ===== -->
+      <Grid ColumnDefinitions="*,Auto"
+            Margin="20,16,14,10">
+        <StackPanel Spacing="2" VerticalAlignment="Center">
+          <TextBlock Text="Новый комментарий"
+                     FontSize="15"
+                     FontWeight="SemiBold" />
+          <TextBlock Text="{Binding ProjectTitle}"
+                     FontSize="11.5"
+                     Foreground="{DynamicResource MutedBrush}"
+                     TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+
+        <Button Grid.Column="1"
+                Classes="icon"
+                Command="{Binding CloseCommand}"
+                ToolTip.Tip="Закрыть">
+          <Path Data="M6 6l12 12 M18 6L6 18"
+                Width="10" Height="10"
+                Stretch="Uniform"
+                Stroke="{Binding $parent[Button].Foreground}"
+                StrokeThickness="1.8" />
+        </Button>
+      </Grid>
+
+      <!-- ===== Содержимое ===== -->
+      <StackPanel Grid.Row="1"
+                  Margin="20,0,20,16"
+                  Spacing="12">
+
+        <Border IsVisible="{Binding HasError}"
+                Background="#2B1618"
+                BorderBrush="#F85149"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="14,10">
+          <TextBlock Text="{Binding Error}"
+                     FontSize="12"
+                     Foreground="#F85149"
+                     TextWrapping="Wrap" />
+        </Border>
+
+        <TextBox Text="{Binding Text}"
+                 MaxLength="10000"
+                 Height="150"
+                 AcceptsReturn="True"
+                 TextWrapping="Wrap"
+                 VerticalContentAlignment="Top"
+                 PlaceholderText="Вопрос или замечание к проекту…" />
+
+        <TextBlock Text="{Binding TextCountText}"
+                   FontSize="11"
+                   Foreground="{DynamicResource DimBrush}"
+                   HorizontalAlignment="Right" />
+      </StackPanel>
+
+      <!-- ===== Кнопки ===== -->
+      <Border Grid.Row="2"
+              Background="{DynamicResource PanelBrush}"
+              BorderBrush="{DynamicResource Border2Brush}"
+              BorderThickness="0,1,0,0"
+              Padding="16,12">
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Spacing="8">
+          <Button Classes="ghost"
+                  Content="Отмена"
+                  Command="{Binding CloseCommand}" />
+
+          <Button Classes="primary"
+                  Command="{Binding SaveCommand}"
+                  IsEnabled="{Binding CanSave}">
+            <TextBlock Text="Отправить"
+                       FontSize="12.5"
+                       Foreground="White"
+                       VerticalAlignment="Center" />
+          </Button>
+        </StackPanel>
+      </Border>
+
+    </Grid>
+  </Border>
+</UserControl>

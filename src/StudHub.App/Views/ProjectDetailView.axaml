@@ -3,12 +3,14 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:StudHub.App.ViewModels"
+             xmlns:views="using:StudHub.App.Views"
              xmlns:md="clr-namespace:Markdown.Avalonia;assembly=Markdown.Avalonia"
              mc:Ignorable="d" d:DesignWidth="1048" d:DesignHeight="776"
              x:Class="StudHub.App.Views.ProjectDetailView"
              x:DataType="vm:ProjectDetailViewModel">
 
-  <Grid RowDefinitions="64,*">
+  <Panel>
+    <Grid RowDefinitions="64,*">
 
     <!-- ===== Шапка раздела ===== -->
     <Border Grid.Row="0"
@@ -408,6 +410,23 @@
 
             <!-- ===== Вкладка «Комментарии» ===== -->
             <StackPanel IsVisible="{Binding IsCommentsTab}" Spacing="10">
+              <Button Classes="ghost"
+                      HorizontalAlignment="Left"
+                      Command="{Binding OpenCommentCommand}">
+                <StackPanel Orientation="Horizontal" Spacing="7">
+                  <Path Data="M12 5v14 M5 12h14"
+                        Width="11" Height="11"
+                        Stretch="Uniform"
+                        VerticalAlignment="Center"
+                        Stroke="{Binding $parent[Button].Foreground}"
+                        StrokeThickness="1.8" />
+                  <TextBlock Text="Написать комментарий"
+                             FontSize="12.5"
+                             VerticalAlignment="Center"
+                             Foreground="{Binding $parent[Button].Foreground}" />
+                </StackPanel>
+              </Button>
+
               <ItemsControl ItemsSource="{Binding Comments}">
                 <ItemsControl.ItemTemplate>
                   <DataTemplate x:DataType="vm:ProjectCommentViewModel">
@@ -703,5 +722,20 @@
       </Grid>
     </ScrollViewer>
 
-  </Grid>
+    </Grid>
+
+    <!-- ===== Модальные формы поверх карточки ===== -->
+    <Border Classes="overlay" IsVisible="{Binding HasOverlay}">
+      <Panel>
+        <Panel IsVisible="{Binding HasReviewEditor}">
+          <views:ReviewEditorView DataContext="{Binding ReviewEditor}" />
+        </Panel>
+
+        <Panel IsVisible="{Binding HasCommentEditor}">
+          <views:CommentEditorView DataContext="{Binding CommentEditor}" />
+        </Panel>
+      </Panel>
+    </Border>
+
+  </Panel>
 </UserControl>
