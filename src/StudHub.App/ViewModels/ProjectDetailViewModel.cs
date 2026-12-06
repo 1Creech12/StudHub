@@ -27,13 +27,6 @@ public enum ProjectDetailSection
 /// </summary>
 public partial class ProjectDetailViewModel : ViewModelBase
 {
-    /// <summary>Категории и типы приложений приходят тегами и показываются первыми.</summary>
-    private static readonly HashSet<string> SystemTagNames = new(StringComparer.OrdinalIgnoreCase)
-    {
-        "РПО", "КГиД", "ЭпК", "Мобильное", "Веб", "Десктоп",
-        "rpo", "kgid", "epk", "mobile", "web", "desktop"
-    };
-
     private static readonly IBrush FavoriteOnBrush = new SolidColorBrush(Color.Parse("#E3B341"));
     private static readonly IBrush FavoriteOffBrush = new SolidColorBrush(Color.Parse("#8B949E"));
 
@@ -146,6 +139,9 @@ public partial class ProjectDetailViewModel : ViewModelBase
 
     /// <summary>Раздел, из которого открыли карточку — для хлебной крошки.</summary>
     public string SourceName { get; }
+
+    /// <summary>Автор просит открыть форму редактирования; подписывается MainWindow.</summary>
+    public event Action? EditRequested;
 
     public ObservableCollection<ProjectReviewViewModel> Reviews { get; } = new();
 
@@ -322,6 +318,16 @@ public partial class ProjectDetailViewModel : ViewModelBase
     [RelayCommand]
     private void Back() => _goBack();
 
+    /// <summary>Своя карточка — открыть форму редактирования; чужая — форма отзыва ещё не реализована.</summary>
+    [RelayCommand]
+    private void PrimaryAction()
+    {
+        if (IsOwner)
+        {
+            EditRequested?.Invoke();
+        }
+    }
+
     [RelayCommand]
     private void ShowDescription() => ActiveSection = ProjectDetailSection.Description;
 
@@ -380,11 +386,11 @@ public partial class ProjectDetailViewModel : ViewModelBase
 
         // Системные теги (категория и тип приложения) идут первыми.
         var systemTags = project.Tags
-            .Where(tag => SystemTagNames.Contains(tag))
+            .Where(SystemTags.IsSystem)
             .ToList();
 
         var generalTags = project.Tags
-            .Where(tag => !SystemTagNames.Contains(tag))
+            .Where(tag => !SystemTags.IsSystem(tag))
             .ToList();
 
         _tags = systemTags.Concat(generalTags).ToList();

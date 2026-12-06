@@ -182,7 +182,7 @@
 
             <!-- Действия -->
             <StackPanel Orientation="Horizontal" Spacing="8">
-              <Button Classes="primary" Padding="14,0">
+              <Button Classes="primary" Padding="14,0" Command="{Binding PrimaryActionCommand}">
                 <StackPanel Orientation="Horizontal" Spacing="7">
                   <Path Data="M4 20h4L20 8a2.8 2.8 0 0 0-4-4L4 16z"
                         Width="12" Height="12"
