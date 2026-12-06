@@ -1,0 +1,548 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:StudHub.App.ViewModels"
+             xmlns:md="clr-namespace:Markdown.Avalonia;assembly=Markdown.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="1048" d:DesignHeight="776"
+             x:Class="StudHub.App.Views.ProjectFormView"
+             x:DataType="vm:ProjectFormViewModel">
+
+  <Grid RowDefinitions="64,Auto,*">
+
+    <!-- ===== Шапка формы ===== -->
+    <Border Grid.Row="0"
+            BorderBrush="{DynamicResource StrokeBrush}"
+            BorderThickness="0,0,0,1"
+            Padding="28,0">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel VerticalAlignment="Center" Spacing="2">
+          <TextBlock Text="{Binding HeaderTitle}"
+                     FontSize="16"
+                     FontWeight="SemiBold" />
+          <TextBlock Text="{Binding HeaderSubtitle}"
+                     FontSize="11.5"
+                     Foreground="{DynamicResource MutedBrush}" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="1"
+                    Orientation="Horizontal"
+                    Spacing="8"
+                    VerticalAlignment="Center">
+          <Button Classes="ghost"
+                  Content="Отмена"
+                  Command="{Binding CancelCommand}" />
+
+          <Button Classes="primary"
+                  Command="{Binding SaveCommand}"
+                  IsEnabled="{Binding CanSave}">
+            <TextBlock Text="{Binding SaveText}"
+                       FontSize="12.5"
+                       Foreground="White"
+                       VerticalAlignment="Center" />
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- ===== Строка состояния и режим ===== -->
+    <Border Grid.Row="1"
+            BorderBrush="{DynamicResource Border2Brush}"
+            BorderThickness="0,0,0,1"
+            Padding="28,0"
+            Height="48">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Orientation="Horizontal"
+                    Spacing="10"
+                    VerticalAlignment="Center">
+          <Border Classes="badge"
+                  Background="#21262D"
+                  BorderBrush="{DynamicResource StrokeBrush}"
+                  Padding="8,3">
+            <TextBlock Text="{Binding StatusText}"
+                       FontSize="10.5"
+                       Foreground="{DynamicResource MutedBrush}" />
+          </Border>
+          <TextBlock Text="{Binding StatusHint}"
+                     FontSize="11.5"
+                     Foreground="{DynamicResource MutedBrush}"
+                     VerticalAlignment="Center" />
+        </StackPanel>
+
+        <Border Grid.Column="1"
+                Classes="segmented"
+                VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal">
+            <Button Classes="segment"
+                    Classes.active="{Binding IsEditorMode}"
+                    Content="Редактор"
+                    Command="{Binding ShowEditorCommand}" />
+            <Button Classes="segment"
+                    Classes.active="{Binding IsPreviewMode}"
+                    Content="Предпросмотр"
+                    Command="{Binding ShowPreviewCommand}" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Border>
+
+    <!-- ===== Содержимое ===== -->
+    <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Disabled">
+      <Grid ColumnDefinitions="*,260"
+            ColumnSpacing="24"
+            Margin="28,20,28,28">
+
+        <StackPanel Grid.Column="0" Spacing="16">
+
+          <TextBlock Text="Загрузка…"
+                     IsVisible="{Binding IsLoading}"
+                     FontSize="12"
+                     Foreground="{DynamicResource MutedBrush}" />
+
+          <!-- Ошибка сохранения или загрузки -->
+          <Border IsVisible="{Binding HasError}"
+                  Background="#2B1618"
+                  BorderBrush="#F85149"
+                  BorderThickness="1"
+                  CornerRadius="6"
+                  Padding="16,12">
+            <TextBlock Text="{Binding Error}"
+                       FontSize="12.5"
+                       Foreground="#F85149"
+                       TextWrapping="Wrap" />
+          </Border>
+
+          <!-- В ProjectDetail нет Category/AppType, поэтому при редактировании их нужно выбрать заново. -->
+          <Border IsVisible="{Binding ShowMissingCategoryHint}"
+                  Background="#2B2416"
+                  BorderBrush="#D29922"
+                  BorderThickness="1"
+                  CornerRadius="6"
+                  Padding="14,10">
+            <TextBlock Text="Категория и тип приложения не подставились автоматически — выберите их перед сохранением."
+                       FontSize="12"
+                       Foreground="#E3B341"
+                       TextWrapping="Wrap" />
+          </Border>
+
+          <!-- ===== Редактор ===== -->
+          <StackPanel IsVisible="{Binding IsEditorMode}" Spacing="16">
+
+            <!-- Название -->
+            <StackPanel Spacing="6">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="Название"
+                           FontSize="12.5"
+                           FontWeight="Medium"
+                           VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1"
+                           Text="{Binding TitleCountText}"
+                           FontSize="11"
+                           Foreground="{DynamicResource DimBrush}"
+                           VerticalAlignment="Center" />
+              </Grid>
+              <TextBox Text="{Binding Title}"
+                       MaxLength="80"
+                       Height="34"
+                       PlaceholderText="Например, Avalonia-клиент для расписания" />
+            </StackPanel>
+
+            <!-- Краткое описание -->
+            <StackPanel Spacing="6">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="Краткое описание"
+                           FontSize="12.5"
+                           FontWeight="Medium"
+                           VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1"
+                           Text="{Binding ShortCountText}"
+                           FontSize="11"
+                           Foreground="{DynamicResource DimBrush}"
+                           VerticalAlignment="Center" />
+              </Grid>
+              <TextBox Text="{Binding ShortDescription}"
+                       MaxLength="160"
+                       Height="66"
+                       AcceptsReturn="True"
+                       TextWrapping="Wrap"
+                       VerticalContentAlignment="Top"
+                       PlaceholderText="О чём проект в одном-двух предложениях" />
+              <TextBlock Text="Показывается на карточке в витрине"
+                         FontSize="11"
+                         Foreground="{DynamicResource DimBrush}" />
+            </StackPanel>
+
+            <!-- Обложка -->
+            <StackPanel Spacing="6">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="Обложка"
+                           FontSize="12.5"
+                           FontWeight="Medium"
+                           VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1"
+                           Text="800 × 600"
+                           FontSize="11"
+                           Foreground="{DynamicResource DimBrush}"
+                           VerticalAlignment="Center" />
+              </Grid>
+
+              <Grid x:Name="CoverDropZone" Height="116">
+                <Rectangle Stroke="{DynamicResource StrokeBrush}"
+                           StrokeThickness="1"
+                           StrokeDashArray="4,3"
+                           RadiusX="6"
+                           RadiusY="6" />
+
+                <Grid ColumnDefinitions="110,*,Auto"
+                      ColumnSpacing="12"
+                      Margin="10">
+
+                  <Border Width="100"
+                          Height="75"
+                          CornerRadius="4"
+                          ClipToBounds="True"
+                          Background="{Binding CoverBrush}"
+                          VerticalAlignment="Center">
+                    <Panel>
+                      <TextBlock Text="{Binding CoverLetter}"
+                                 IsVisible="{Binding !HasCover}"
+                                 FontSize="34"
+                                 FontWeight="Bold"
+                                 Foreground="#33FFFFFF"
+                                 HorizontalAlignment="Center"
+                                 VerticalAlignment="Center" />
+                      <Image Source="{Binding CoverImage, Converter={StaticResource BytesToBitmap}}"
+                             IsVisible="{Binding HasCover}"
+                             Stretch="UniformToFill" />
+                    </Panel>
+                  </Border>
+
+                  <StackPanel Grid.Column="1"
+                              VerticalAlignment="Center"
+                              Spacing="4">
+                    <TextBlock Text="Перетащите изображение сюда"
+                               FontSize="12.5" />
+                    <TextBlock Text="PNG или JPG. Кадрируется до 4:3."
+                               FontSize="11"
+                               Foreground="{DynamicResource MutedBrush}" />
+                    <Button Classes="ghost"
+                            Content="Выбрать файл"
+                            Click="OnPickCoverClick"
+                            Height="28"
+                            Padding="10,0"
+                            HorizontalAlignment="Left"
+                            Margin="0,4,0,0" />
+                  </StackPanel>
+
+                  <Button Grid.Column="2"
+                          Classes="icon"
+                          Command="{Binding ClearCoverCommand}"
+                          IsVisible="{Binding HasCover}"
+                          ToolTip.Tip="Убрать обложку"
+                          VerticalAlignment="Top">
+                    <Path Data="M6 6l12 12 M18 6L6 18"
+                          Width="9" Height="9"
+                          Stretch="Uniform"
+                          Stroke="{Binding $parent[Button].Foreground}"
+                          StrokeThickness="1.8" />
+                  </Button>
+                </Grid>
+              </Grid>
+            </StackPanel>
+
+            <!-- Теги -->
+            <StackPanel Spacing="6">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="Теги"
+                           FontSize="12.5"
+                           FontWeight="Medium"
+                           VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1"
+                           Text="1–5"
+                           FontSize="11"
+                           Foreground="{DynamicResource DimBrush}"
+                           VerticalAlignment="Center" />
+              </Grid>
+
+              <Border Classes="tagfield">
+                <WrapPanel>
+                  <ItemsControl ItemsSource="{Binding Tags}"
+                                HorizontalAlignment="Left">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <WrapPanel />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:ProjectFormTagViewModel">
+                        <Border Classes="tag" Margin="0,0,4,2">
+                          <StackPanel Orientation="Horizontal" Spacing="5">
+                            <TextBlock Text="{Binding Text}"
+                                       FontSize="10.5"
+                                       Foreground="#9FB0C3"
+                                       VerticalAlignment="Center" />
+                            <Button Classes="tagremove"
+                                    Command="{Binding RemoveCommand}"
+                                    ToolTip.Tip="Убрать тег">
+                              <Path Data="M6 6l12 12 M18 6L6 18"
+                                    Width="8" Height="8"
+                                    Stretch="Uniform"
+                                    Stroke="{Binding $parent[Button].Foreground}"
+                                    StrokeThickness="2" />
+                            </Button>
+                          </StackPanel>
+                        </Border>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+
+                  <TextBox x:Name="TagInput"
+                           Text="{Binding TagInput}"
+                           PlaceholderText="Добавить тег..."
+                           MinWidth="150"
+                           Height="28"
+                           Background="Transparent"
+                           BorderThickness="0"
+                           Padding="4,0"
+                           VerticalContentAlignment="Center"
+                           KeyDown="OnTagInputKeyDown" />
+                </WrapPanel>
+              </Border>
+
+              <WrapPanel>
+                <ItemsControl ItemsSource="{Binding CategoryOptions}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <WrapPanel />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ProjectFormChipViewModel">
+                      <Button Classes="chip"
+                              Classes.active="{Binding IsSelected}"
+                              Content="{Binding Name}"
+                              Command="{Binding SelectCommand}"
+                              Margin="0,0,6,0" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Border Width="1"
+                        Height="20"
+                        Background="{DynamicResource StrokeBrush}"
+                        Margin="4,4,10,0" />
+
+                <ItemsControl ItemsSource="{Binding AppTypeOptions}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <WrapPanel />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ProjectFormChipViewModel">
+                      <Button Classes="chip"
+                              Classes.active="{Binding IsSelected}"
+                              Content="{Binding Name}"
+                              Command="{Binding SelectCommand}"
+                              Margin="0,0,6,0" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </WrapPanel>
+            </StackPanel>
+
+            <!-- Ссылки -->
+            <StackPanel Spacing="6">
+              <TextBlock Text="Ссылки"
+                         FontSize="12.5"
+                         FontWeight="Medium" />
+
+              <ItemsControl ItemsSource="{Binding Links}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:ProjectFormLinkViewModel">
+                    <Grid ColumnDefinitions="150,*,Auto"
+                          ColumnSpacing="8"
+                          Margin="0,0,0,8">
+                      <ComboBox ItemsSource="{Binding TitleOptions}"
+                                SelectedItem="{Binding Title}"
+                                Height="34"
+                                HorizontalAlignment="Stretch" />
+                      <TextBox Grid.Column="1"
+                               Text="{Binding Url}"
+                               Height="34"
+                               PlaceholderText="https://..." />
+                      <Button Grid.Column="2"
+                              Classes="icon"
+                              Command="{Binding RemoveCommand}"
+                              ToolTip.Tip="Удалить ссылку"
+                              VerticalAlignment="Center">
+                        <Path Data="M6 6l12 12 M18 6L6 18"
+                              Width="9" Height="9"
+                              Stretch="Uniform"
+                              Stroke="{Binding $parent[Button].Foreground}"
+                              StrokeThickness="1.8" />
+                      </Button>
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+
+              <Button Classes="ghost"
+                      Command="{Binding AddLinkCommand}"
+                      HorizontalAlignment="Left"
+                      Padding="10,0"
+                      Height="30">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <TextBlock Text="+"
+                             FontSize="14"
+                             VerticalAlignment="Center" />
+                  <TextBlock Text="Добавить ссылку"
+                             FontSize="12"
+                             VerticalAlignment="Center" />
+                </StackPanel>
+              </Button>
+            </StackPanel>
+
+            <!-- Полное описание -->
+            <StackPanel Spacing="6">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="Полное описание"
+                           FontSize="12.5"
+                           FontWeight="Medium"
+                           VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1"
+                           Text="{Binding FullCountText}"
+                           FontSize="11"
+                           Foreground="{DynamicResource DimBrush}"
+                           VerticalAlignment="Center" />
+              </Grid>
+
+              <Border Classes="editor">
+                <StackPanel>
+                  <Border Classes="editortoolbar">
+                    <StackPanel Orientation="Horizontal" Spacing="2">
+                      <Button Classes="tool" Click="OnBoldClick" ToolTip.Tip="Полужирный">
+                        <TextBlock Text="B" FontSize="12" FontWeight="Bold" />
+                      </Button>
+                      <Button Classes="tool" Click="OnItalicClick" ToolTip.Tip="Курсив">
+                        <TextBlock Text="I" FontSize="12" FontStyle="Italic" />
+                      </Button>
+                      <Button Classes="tool" Click="OnHeadingClick" ToolTip.Tip="Заголовок">
+                        <TextBlock Text="H2" FontSize="11" />
+                      </Button>
+                      <Button Classes="tool" Click="OnLinkClick" ToolTip.Tip="Ссылка">
+                        <Path Data="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1 M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"
+                              Width="12" Height="12"
+                              Stretch="Uniform"
+                              Stroke="{Binding $parent[Button].Foreground}"
+                              StrokeThickness="1.6" />
+                      </Button>
+                      <Button Classes="tool" Click="OnCodeClick" ToolTip.Tip="Код">
+                        <TextBlock Text="&lt;/&gt;" FontSize="10" />
+                      </Button>
+                      <Button Classes="tool" Click="OnBulletClick" ToolTip.Tip="Список">
+                        <TextBlock Text="•" FontSize="14" />
+                      </Button>
+                    </StackPanel>
+                  </Border>
+
+                  <TextBox x:Name="FullDescriptionBox"
+                           Text="{Binding FullDescription}"
+                           MaxLength="20000"
+                           AcceptsReturn="True"
+                           TextWrapping="Wrap"
+                           MinHeight="260"
+                           BorderThickness="0"
+                           Background="Transparent"
+                           VerticalContentAlignment="Top"
+                           FontFamily="Cascadia Mono, Consolas, monospace"
+                           FontSize="12"
+                           Padding="10" />
+                </StackPanel>
+              </Border>
+            </StackPanel>
+
+          </StackPanel>
+
+          <!-- ===== Предпросмотр ===== -->
+          <StackPanel IsVisible="{Binding IsPreviewMode}" Spacing="16">
+
+            <Border Height="200"
+                    CornerRadius="6"
+                    ClipToBounds="True"
+                    Background="{Binding CoverBrush}">
+              <Panel>
+                <TextBlock Text="{Binding CoverLetter}"
+                           IsVisible="{Binding !HasCover}"
+                           FontSize="96"
+                           FontWeight="Bold"
+                           Foreground="#22FFFFFF"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Bottom"
+                           Margin="0,0,18,-24" />
+                <Image Source="{Binding CoverImage, Converter={StaticResource BytesToBitmap}}"
+                       IsVisible="{Binding HasCover}"
+                       Stretch="UniformToFill" />
+              </Panel>
+            </Border>
+
+            <TextBlock Text="{Binding PreviewTitle}"
+                       FontSize="22"
+                       FontWeight="Bold"
+                       TextWrapping="Wrap" />
+
+            <TextBlock Text="{Binding PreviewShortDescription}"
+                       FontSize="13"
+                       Foreground="{DynamicResource MutedBrush}"
+                       TextWrapping="Wrap" />
+
+            <ItemsControl ItemsSource="{Binding Tags}"
+                          IsVisible="{Binding HasTags}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <WrapPanel />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:ProjectFormTagViewModel">
+                  <Border Classes="tag">
+                    <TextBlock Text="{Binding Text}"
+                               FontSize="10.5"
+                               Foreground="#9FB0C3" />
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <ItemsControl ItemsSource="{Binding Links}"
+                          IsVisible="{Binding HasLinks}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:ProjectFormLinkViewModel">
+                  <TextBlock Text="{Binding Url}"
+                             FontSize="11.5"
+                             Foreground="{DynamicResource AccentTextBrush}"
+                             TextTrimming="CharacterEllipsis"
+                             Margin="0,0,0,2" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <md:MarkdownScrollViewer Markdown="{Binding FullDescription}"
+                                      IsVisible="{Binding HasFullDescription}"
+                                      HorizontalAlignment="Stretch" />
+
+            <TextBlock Text="Полное описание пока не заполнено."
+                       IsVisible="{Binding !HasFullDescription}"
+                       FontSize="12.5"
+                       Foreground="{DynamicResource MutedBrush}" />
+          </StackPanel>
+
+        </StackPanel>
+
+        <!-- Правая колонка оставлена свободной, как в макете формы. -->
+        <StackPanel Grid.Column="1" />
+      </Grid>
+    </ScrollViewer>
+
+  </Grid>
+</UserControl>

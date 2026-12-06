@@ -30,6 +30,9 @@
     <DataTemplate DataType="vm:ProjectDetailViewModel">
       <views:ProjectDetailView />
     </DataTemplate>
+    <DataTemplate DataType="vm:ProjectFormViewModel">
+      <views:ProjectFormView />
+    </DataTemplate>
     <DataTemplate DataType="vm:LoginViewModel">
       <views:LoginView />
     </DataTemplate>

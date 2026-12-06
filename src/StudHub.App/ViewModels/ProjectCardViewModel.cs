@@ -82,6 +82,9 @@ public partial class ProjectCardViewModel : ViewModelBase
     /// <summary>Открыть карточку проекта. Команду задаёт экран, который показывает карточки.</summary>
     public IRelayCommand? OpenCommand { get; init; }
 
+    /// <summary>Открыть форму редактирования. Задаётся только для своих проектов.</summary>
+    public IRelayCommand? EditCommand { get; init; }
+
     /// <summary>Убрать проект из закладок. Задаётся только для списка в сайдбаре.</summary>
     public IRelayCommand? RemoveBookmarkCommand { get; init; }
 
@@ -216,7 +219,8 @@ public partial class ProjectCardViewModel : ViewModelBase
         bool isNew,
         bool isOwner = false,
         Action<int>? onOpen = null,
-        Action<int>? onRemoveBookmark = null)
+        Action<int>? onRemoveBookmark = null,
+        Action<int>? onEdit = null)
     {
         return new ProjectCardViewModel
         {
@@ -236,6 +240,9 @@ public partial class ProjectCardViewModel : ViewModelBase
             OpenCommand = onOpen is null
                 ? null
                 : new RelayCommand(() => onOpen(card.Id)),
+            EditCommand = onEdit is null
+                ? null
+                : new RelayCommand(() => onEdit(card.Id)),
             RemoveBookmarkCommand = onRemoveBookmark is null
                 ? null
                 : new RelayCommand(() => onRemoveBookmark(card.Id))

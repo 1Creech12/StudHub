@@ -26,6 +26,11 @@ public partial class MainWindowViewModel : ViewModelBase
     private bool _previousShowcaseActive;
     private bool _previousMyProjectsActive;
 
+    /// <summary>Экран, с которого открыли форму проекта — для «Отмены» и возврата после сохранения.</summary>
+    private object? _formReturnPage;
+    private bool _formReturnShowcaseActive;
+    private bool _formReturnMyProjectsActive;
+
     [ObservableProperty]
     private object? _currentPage;
 
@@ -49,6 +54,8 @@ public partial class MainWindowViewModel : ViewModelBase
 
         Showcase.ProjectOpenRequested += projectId => _ = OpenProjectAsync(projectId);
         MyProjects.ProjectOpenRequested += projectId => _ = OpenProjectAsync(projectId);
+        MyProjects.ProjectCreateRequested += () => _ = OpenProjectFormAsync(null);
+        MyProjects.ProjectEditRequested += projectId => _ = OpenProjectFormAsync(projectId);
 
         Bookmarks.CollectionChanged += (_, _) => OnPropertyChanged(nameof(HasBookmarks));
 
@@ -100,6 +107,7 @@ public partial class MainWindowViewModel : ViewModelBase
     {
         LoginViewModel => "Вход",
         ProjectDetailViewModel => "Карточка проекта",
+        ProjectFormViewModel => "Проект",
         MyProjectsViewModel => "Мои проекты",
         _ => "Витрина"
     };
@@ -207,6 +215,8 @@ public partial class MainWindowViewModel : ViewModelBase
             IsMyProjectsActive ? "Мои проекты" : "Витрина",
             GoBackFromProject);
 
+        detail.EditRequested += () => _ = OpenProjectFormAsync(projectId);
+
         CurrentPage = detail;
 
         await detail.InitializeAsync();
@@ -225,6 +235,69 @@ public partial class MainWindowViewModel : ViewModelBase
         }
     }
 
+    /// <summary>
+    /// Открывает форму создания (projectId = null) или редактирования.
+    /// Запоминает экран, куда вернуться по «Отмене» и после сохранения.
+    /// </summary>
+    public async Task OpenProjectFormAsync(int? projectId)
+    {
+        if (_session.CurrentUser is null || CurrentPage is ProjectFormViewModel)
+        {
+            return;
+        }
+
+        _formReturnPage = CurrentPage;
+        _formReturnShowcaseActive = IsShowcaseActive;
+        _formReturnMyProjectsActive = IsMyProjectsActive;
+
+        var form = new ProjectFormViewModel(
+            _database,
+            _session,
+            projectId,
+            GoBackFromForm,
+            OnProjectSavedAsync);
+
+        CurrentPage = form;
+
+        await form.InitializeAsync();
+    }
+
+    private void GoBackFromForm()
+    {
+        CurrentPage = _formReturnPage ?? MyProjects;
+        IsShowcaseActive = _formReturnShowcaseActive;
+        IsMyProjectsActive = _formReturnMyProjectsActive;
+
+        _ = RefreshPageAsync(CurrentPage);
+    }
+
+    private async Task OnProjectSavedAsync(int projectId)
+    {
+        CurrentPage = _formReturnPage ?? MyProjects;
+        IsShowcaseActive = _formReturnShowcaseActive;
+        IsMyProjectsActive = _formReturnMyProjectsActive;
+        _formReturnPage = null;
+
+        await RefreshPageAsync(CurrentPage);
+    }
+
+    /// <summary>После формы обновляет экран, на который вернулись.</summary>
+    private async Task RefreshPageAsync(object? page)
+    {
+        switch (page)
+        {
+            case ProjectDetailViewModel detail:
+                await detail.InitializeAsync();
+                break;
+            case MyProjectsViewModel:
+                await MyProjects.InitializeAsync();
+                break;
+            case ShowcaseViewModel:
+                await Showcase.InitializeAsync();
+                break;
+        }
+    }
+
     [RelayCommand]
     private void SignOut()
     {
@@ -236,6 +309,9 @@ public partial class MainWindowViewModel : ViewModelBase
         _previousPage = null;
         _previousShowcaseActive = false;
         _previousMyProjectsActive = false;
+        _formReturnPage = null;
+        _formReturnShowcaseActive = false;
+        _formReturnMyProjectsActive = false;
         BookmarkMessage = null;
         Bookmarks.Clear();
         CurrentPage = Login;

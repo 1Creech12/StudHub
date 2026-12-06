@@ -44,6 +44,12 @@ public partial class MyProjectsViewModel : ViewModelBase
     /// <summary>Экран просит открыть карточку проекта; подписывается MainWindow.</summary>
     public event Action<int>? ProjectOpenRequested;
 
+    /// <summary>Автор просит создать новый проект.</summary>
+    public event Action? ProjectCreateRequested;
+
+    /// <summary>Автор просит изменить свой проект.</summary>
+    public event Action<int>? ProjectEditRequested;
+
     public ObservableCollection<ProjectCardViewModel> Projects { get; } = new();
 
     public ObservableCollection<ReviewRowViewModel> Reviews { get; } = new();
@@ -99,7 +105,8 @@ public partial class MyProjectsViewModel : ViewModelBase
                     card,
                     isNew: false,
                     isOwner: true,
-                    onOpen: OpenProject)));
+                    onOpen: OpenProject,
+                    onEdit: projectId => ProjectEditRequested?.Invoke(projectId))));
 
             Replace(Reviews, reviews.Select(review => new ReviewRowViewModel(review)));
 
@@ -125,6 +132,9 @@ public partial class MyProjectsViewModel : ViewModelBase
     }
 
     private void OpenProject(int projectId) => ProjectOpenRequested?.Invoke(projectId);
+
+    [RelayCommand]
+    private void CreateProject() => ProjectCreateRequested?.Invoke();
 
     [RelayCommand]
     private void ShowProjects() => ActiveSection = MyProjectsSection.Projects;

@@ -89,7 +89,7 @@
                     Content="Открыть"
                     Command="{Binding OpenCommand}" />
 
-            <Button Classes="ghost" IsVisible="{Binding IsOwner}">
+            <Button Classes="ghost" IsVisible="{Binding IsOwner}" Command="{Binding EditCommand}">
               <StackPanel Orientation="Horizontal" Spacing="6">
                 <Path Data="M4 20h4L20 8a2.8 2.8 0 0 0-4-4L4 16z"
                       Width="12" Height="12"
@@ -213,7 +213,8 @@
         <Button Grid.Column="1"
                 Classes="primary"
                 VerticalAlignment="Center"
-                Padding="12,0">
+                Padding="12,0"
+                Command="{Binding CreateProjectCommand}">
           <StackPanel Orientation="Horizontal" Spacing="7">
             <Path Data="M12 5v14 M5 12h14"
                   Width="12" Height="12"
