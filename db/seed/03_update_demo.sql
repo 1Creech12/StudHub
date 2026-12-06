@@ -11,6 +11,30 @@
 SET NAMES utf8mb4;
 
 START TRANSACTION;
+-- ФИО пользователей в отдельных колонках (идемпотентно).
+UPDATE `users`
+SET `first_name` = NULL, `middle_name` = NULL, `surname` = NULL
+WHERE `login` = 'admin';
+
+UPDATE `users`
+SET `first_name` = 'Иван', `middle_name` = 'Сергеевич', `surname` = 'Петров'
+WHERE `login` = 'ivan_petrov';
+
+UPDATE `users`
+SET `first_name` = 'Мария', `middle_name` = 'Андреевна', `surname` = 'Смирнова'
+WHERE `login` = 'maria_s';
+
+UPDATE `users`
+SET `first_name` = 'Алексей', `middle_name` = 'Викторович', `surname` = 'Кузнецов'
+WHERE `login` = 'student1';
+
+UPDATE `users`
+SET `name` = 'Администратор'
+WHERE `login` = 'admin' AND (`name` IS NULL OR `name` = '' OR `name` = 'admin');
+
+UPDATE `users`
+SET `name` = TRIM(CONCAT_WS(' ', `first_name`, `middle_name`, `surname`))
+WHERE `login` IN ('ivan_petrov', 'maria_s', 'student1');
 
 -- ===========================================================================
 -- Актуализация демо-данных: описания, ссылки, отзывы, комментарии, проект 33.

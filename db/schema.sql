@@ -1,4 +1,4 @@
-﻿CREATE TABLE IF NOT EXISTS `__EFMigrationsHistory` (
+CREATE TABLE IF NOT EXISTS `__EFMigrationsHistory` (
     `MigrationId` varchar(150) CHARACTER SET utf8mb4 NOT NULL,
     `ProductVersion` varchar(32) CHARACTER SET utf8mb4 NOT NULL,
     CONSTRAINT `PK___EFMigrationsHistory` PRIMARY KEY (`MigrationId`)
@@ -50,6 +50,9 @@ BEGIN
         `login` varchar(32) CHARACTER SET utf8mb4 NOT NULL,
         `password_hash` varchar(100) CHARACTER SET utf8mb4 NOT NULL,
         `name` varchar(60) CHARACTER SET utf8mb4 NOT NULL,
+        `first_name` varchar(60) CHARACTER SET utf8mb4 NULL,
+        `middle_name` varchar(60) CHARACTER SET utf8mb4 NULL,
+        `surname` varchar(60) CHARACTER SET utf8mb4 NULL,
         `role` varchar(16) CHARACTER SET utf8mb4 NOT NULL,
         `avatar_url` varchar(500) CHARACTER SET utf8mb4 NULL,
         `bio` varchar(500) CHARACTER SET utf8mb4 NULL,
@@ -459,7 +462,7 @@ CREATE PROCEDURE MigrationsScript()
 BEGIN
     IF NOT EXISTS(SELECT 1 FROM `__EFMigrationsHistory` WHERE `MigrationId` = '20261203080630_AddBookmarks') THEN
 
-    CREATE TRIGGER trg_bookmarks_limit_before_insert BEFORE INSERT ON bookmarks FOR EACH ROW BEGIN IF (SELECT COUNT(*) FROM bookmarks WHERE user_id = NEW.user_id) >= 8 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Нельзя добавить больше 8 закладок'; END IF; END;
+    DO 0; -- Триггер создаётся в конце файла, вне хранимой процедуры.
 
     END IF;
 END //
@@ -574,7 +577,7 @@ CREATE PROCEDURE MigrationsScript()
 BEGIN
     IF NOT EXISTS(SELECT 1 FROM `__EFMigrationsHistory` WHERE `MigrationId` = '20261203094242_AddProjectRequiredTags') THEN
 
-    ALTER TABLE projects MODIFY COLUMN app_type varchar(16) NOT NULL;
+    ALTER TABLE projects MODIFY COLUMN app_type varchar(16) NULL;
 
     END IF;
 END //
@@ -661,14 +664,7 @@ BEGIN
     IF NOT EXISTS(SELECT 1 FROM `__EFMigrationsHistory` WHERE `MigrationId` = '20261203094242_AddProjectRequiredTags') THEN
 
 
-                    CREATE TRIGGER trg_projects_required_tags_insert
-                    AFTER INSERT ON projects FOR EACH ROW
-                    BEGIN
-                        INSERT IGNORE INTO project_tags (project_id, tag_id)
-                        SELECT NEW.id, t.id
-                        FROM tags t
-                        WHERE t.slug IN (NEW.category, NEW.app_type);
-                    END;
+    DO 0; -- Триггер создаётся в конце файла, вне хранимой процедуры.
                 
 
     END IF;
@@ -684,23 +680,7 @@ BEGIN
     IF NOT EXISTS(SELECT 1 FROM `__EFMigrationsHistory` WHERE `MigrationId` = '20261203094242_AddProjectRequiredTags') THEN
 
 
-                    CREATE TRIGGER trg_projects_required_tags_update
-                    AFTER UPDATE ON projects FOR EACH ROW
-                    BEGIN
-                        IF NEW.category <> OLD.category OR NEW.app_type <> OLD.app_type THEN
-                            DELETE pt
-                            FROM project_tags pt
-                            JOIN tags t ON t.id = pt.tag_id
-                            WHERE pt.project_id = NEW.id
-                              AND t.group_name IN ('category', 'app_type')
-                              AND t.slug NOT IN (NEW.category, NEW.app_type);
-
-                            INSERT IGNORE INTO project_tags (project_id, tag_id)
-                            SELECT NEW.id, t.id
-                            FROM tags t
-                            WHERE t.slug IN (NEW.category, NEW.app_type);
-                        END IF;
-                    END;
+    DO 0; -- Триггер создаётся в конце файла, вне хранимой процедуры.
                 
 
     END IF;
@@ -716,22 +696,7 @@ BEGIN
     IF NOT EXISTS(SELECT 1 FROM `__EFMigrationsHistory` WHERE `MigrationId` = '20261203094242_AddProjectRequiredTags') THEN
 
 
-                    CREATE TRIGGER trg_project_tags_single_required
-                    BEFORE INSERT ON project_tags FOR EACH ROW
-                    BEGIN
-                        IF (SELECT group_name FROM tags WHERE id = NEW.tag_id) IN ('category', 'app_type')
-                           AND EXISTS (
-                               SELECT 1
-                               FROM project_tags pt
-                               JOIN tags t ON t.id = pt.tag_id
-                               WHERE pt.project_id = NEW.project_id
-                                 AND t.group_name = (SELECT group_name FROM tags WHERE id = NEW.tag_id)
-                                 AND pt.tag_id <> NEW.tag_id)
-                        THEN
-                            SIGNAL SQLSTATE '45000'
-                                SET MESSAGE_TEXT = 'У проекта может быть только один тег этой группы';
-                        END IF;
-                    END;
+    DO 0; -- Триггер создаётся в конце файла, вне хранимой процедуры.
                 
 
     END IF;
@@ -756,7 +721,12 @@ CALL MigrationsScript();
 DROP PROCEDURE MigrationsScript;
 
 COMMIT;
+-- ---------------------------------------------------------------------------
+-- Триггеры. MySQL не разрешает CREATE TRIGGER внутри хранимой процедуры,
+-- поэтому они вынесены в конец файла. Определения соответствуют миграциям.
+-- ---------------------------------------------------------------------------
 
+<<<<<<< Updated upstream
 START TRANSACTION;
 
 DROP PROCEDURE IF EXISTS MigrationsScript;
@@ -804,3 +774,92 @@ DROP PROCEDURE MigrationsScript;
 
 COMMIT;
 
+-- ---------------------------------------------------------------------------
+-- Триггеры. MySQL не разрешает CREATE TRIGGER внутри хранимой процедуры,
+-- поэтому они вынесены в конец файла. Определения соответствуют миграциям.
+-- ---------------------------------------------------------------------------
+
+=======
+>>>>>>> Stashed changes
+DROP TRIGGER IF EXISTS `trg_bookmarks_limit_before_insert`;
+DELIMITER //
+CREATE TRIGGER `trg_bookmarks_limit_before_insert`
+BEFORE INSERT ON `bookmarks` FOR EACH ROW
+BEGIN
+    IF (SELECT COUNT(*) FROM `bookmarks` WHERE `user_id` = NEW.`user_id`) >= 8 THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Нельзя добавить больше 8 закладок';
+    END IF;
+END//
+DELIMITER ;
+
+DROP TRIGGER IF EXISTS `trg_projects_required_tags_insert`;
+DELIMITER //
+CREATE TRIGGER `trg_projects_required_tags_insert`
+AFTER INSERT ON `projects` FOR EACH ROW
+BEGIN
+    INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`)
+    SELECT NEW.`id`, t.`id`
+    FROM `tags` t
+    WHERE t.`slug` = NEW.`category`;
+
+    IF NEW.`app_type` IS NOT NULL THEN
+        INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`)
+        SELECT NEW.`id`, t.`id`
+        FROM `tags` t
+        WHERE t.`slug` = NEW.`app_type`;
+    END IF;
+END//
+DELIMITER ;
+
+DROP TRIGGER IF EXISTS `trg_projects_required_tags_update`;
+DELIMITER //
+CREATE TRIGGER `trg_projects_required_tags_update`
+AFTER UPDATE ON `projects` FOR EACH ROW
+BEGIN
+    IF NOT (NEW.`category` <=> OLD.`category`) OR NOT (NEW.`app_type` <=> OLD.`app_type`) THEN
+        DELETE pt
+        FROM `project_tags` pt
+        JOIN `tags` t ON t.`id` = pt.`tag_id`
+        WHERE pt.`project_id` = NEW.`id`
+          AND t.`group_name` IN ('category', 'app_type')
+          AND NOT (t.`slug` <=> NEW.`category`)
+          AND NOT (t.`slug` <=> NEW.`app_type`);
+
+        INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`)
+        SELECT NEW.`id`, t.`id`
+        FROM `tags` t
+        WHERE t.`slug` = NEW.`category`;
+
+        IF NEW.`app_type` IS NOT NULL THEN
+            INSERT IGNORE INTO `project_tags` (`project_id`, `tag_id`)
+            SELECT NEW.`id`, t.`id`
+            FROM `tags` t
+            WHERE t.`slug` = NEW.`app_type`;
+        END IF;
+    END IF;
+END//
+DELIMITER ;
+
+DROP TRIGGER IF EXISTS `trg_project_tags_single_required`;
+DELIMITER //
+CREATE TRIGGER `trg_project_tags_single_required`
+BEFORE INSERT ON `project_tags` FOR EACH ROW
+BEGIN
+    IF (SELECT group_name FROM `tags` WHERE `id` = NEW.`tag_id`) IN ('category', 'app_type')
+       AND EXISTS (
+           SELECT 1
+           FROM `project_tags` pt
+           JOIN `tags` t ON t.`id` = pt.`tag_id`
+           WHERE pt.`project_id` = NEW.`project_id`
+             AND t.`group_name` = (SELECT group_name FROM `tags` WHERE `id` = NEW.`tag_id`)
+             AND pt.`tag_id` <> NEW.`tag_id`)
+    THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'У проекта может быть только один тег этой группы';
+    END IF;
+END//
+<<<<<<< Updated upstream
+DELIMITER ;
+=======
+DELIMITER ;
+>>>>>>> Stashed changes

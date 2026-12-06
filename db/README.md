@@ -128,12 +128,25 @@ powershell -ExecutionPolicy Bypass -File db\scripts\restore.ps1 -File db\backups
 | `seed/01_admin.sql` | первый администратор |
 | `seed/02_demo_data.sql` | демо-витрина: пользователи, проекты, теги, отзывы, комментарии |
 | seed/03_update_demo.sql | обновление демо-данных существующей базы |
+| `migrations/20261207_user_fio_optional_app_type.sql` | ФИО в `users` отдельными колонками и необязательный `app_type` |
 | `scripts/setup.ps1` | всё сразу: контейнер + миграции + сиды |
 | `scripts/backup.ps1` | дамп `mysqldump` в `backups/` |
 | `scripts/restore.ps1` | восстановление из дампа |
 | `sqlserver/schema.sql` | та же схема на T-SQL для SQL Server — только ради ER-диаграммы в SSMS |
 
-`schema.sql` не выполняется вручную: источник истины — миграции. Обновить файл:
+`schema.sql` не выполняется вручную: источник истины — миграции. Патч
+`migrations/20261207_user_fio_optional_app_type.sql` применяется в `setup.ps1` после миграций
+и до сидов. Для уже существующей базы его можно выполнить вручную:
+
+```bash
+# Windows
+Get-Content db/migrations/20261207_user_fio_optional_app_type.sql | docker exec -i studhub-mysql mysql -ustudhub -pstudhub studhub
+
+# Linux / macOS
+docker exec -i studhub-mysql mysql -ustudhub -pstudhub studhub < db/migrations/20261207_user_fio_optional_app_type.sql
+```
+
+Обновить `schema.sql` из миграций:
 
 ```bash
 dotnet ef migrations script --project src/StudHub.Data --startup-project src/StudHub.App --output db/schema.sql --idempotent

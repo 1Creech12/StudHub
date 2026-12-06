@@ -1,4 +1,4 @@
-# Полная подготовка базы StudHub: контейнер, миграции, первый администратор и демо-данные.
+﻿# Полная подготовка базы StudHub: контейнер, миграции, первый администратор и демо-данные.
 # Запуск из корня репозитория:
 #   powershell -ExecutionPolicy Bypass -File db\scripts\setup.ps1
 # Повторный запуск безопасен: миграции идемпотентны, сид проверяет наличие админа,
@@ -61,6 +61,12 @@ Write-Step "Миграции EF Core"
 dotnet ef database update --project src\StudHub.Data --startup-project src\StudHub.App
 if ($LASTEXITCODE -ne 0) {
     throw "Миграции не применились."
+}
+
+Write-Step "ФИО в users и необязательный app_type"
+cmd /c "docker exec -i studhub-mysql mysql --default-character-set=utf8mb4 -ustudhub -pstudhub studhub < db\migrations\20261207_user_fio_optional_app_type.sql"
+if ($LASTEXITCODE -ne 0) {
+    throw "Не удалось применить db\migrations\20261207_user_fio_optional_app_type.sql"
 }
 
 if (-not $SkipSeed) {
